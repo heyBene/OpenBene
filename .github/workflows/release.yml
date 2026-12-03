@@ -43,18 +43,18 @@ jobs:
           channel: 'stable'
 
       - name: Get dependencies
-        working-directory: openbot-mobile-control
+        working-directory: apps/mobile-control
         run: flutter pub get
 
       - name: Build APK
-        working-directory: openbot-mobile-control
+        working-directory: apps/mobile-control
         run: flutter build apk --release
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: openbot-mobile-control/build/app/outputs/flutter-apk/app-release.apk
+          path: apps/mobile-control/build/app/outputs/flutter-apk/app-release.apk
 
   # 创建 GitHub Release
   create-release:

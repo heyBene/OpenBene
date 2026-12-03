@@ -44,7 +44,7 @@ python -c "from openbene import OpenBene; print('OK')"
 __version__ = "2.2.0"  # 更新版本号
 ```
 
-**Flutter App** (`openbot-mobile-control/pubspec.yaml`):
+**Flutter App** (`apps/mobile-control/pubspec.yaml`):
 
 ```yaml
 version: 2.2.0+1  # 更新版本号
@@ -167,7 +167,7 @@ python -c "from openbene import OpenBene; print('OK')"
 __version__ = "2.2.0"
 ```
 
-**Flutter App** (`openbot-mobile-control/pubspec.yaml`):
+**Flutter App** (`apps/mobile-control/pubspec.yaml`):
 
 ```yaml
 version: 2.2.0+1

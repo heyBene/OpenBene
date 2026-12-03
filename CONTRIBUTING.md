@@ -104,19 +104,24 @@ feat: Add realtime keyboard control
 
 ```
 OpenBene/
-├── openbene_sdk/           # Python SDK
-│   ├── src/                # 核心代码
+├── openbene_sdk/           # PC 端 Python SDK
+│   ├── src/openbene/       # 核心代码
 │   │   ├── connection.py   # WebSocket 连接
 │   │   ├── motor.py        # 电机控制
 │   │   ├── video.py        # 视频接收
 │   │   ├── sensors.py      # 传感器
 │   │   ├── recording.py    # 数据采集
 │   │   └── openbene.py     # 主类
-│   └── examples/           # 示例代码
-├── openbot-mobile-control/ # Existing Flutter mobile app
-├── apps/
-│   └── robot_app/          # Imported robot-side Flutter app
-└── openbot.ino             # Arduino 固件
+│   ├── examples/           # 示例代码
+│   └── tests/              # SDK 测试
+├── openbot/                # Arduino 固件（openbot.ino）
+├── apps/                   # 所有 App 与传输原型
+│   ├── mobile-control/     # Flutter 手机端 App
+│   ├── robot-app/          # 机器人侧 Flutter App
+│   ├── indoor-nav/         # AR 室内导航 Demo
+│   ├── zenoh-android/      # Zenoh Android SDK 与验证 App
+│   └── zenoh-ios/          # Zenoh iOS SDK、验证 App 与 PC 控制台
+└── docs/                   # 仓库级文档
 ```
 
 ### 需要帮助？

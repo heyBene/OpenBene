@@ -9,8 +9,8 @@ Canonical architecture and newcomer guidance:
 Current stable surfaces:
 
 - `openbene_sdk/` for PC-side Python control
-- `openbot-mobile-control/` for the current Flutter mobile app
-- `apps/robot_app/` for the imported robot-side Flutter app
+- `apps/mobile-control/` for the current Flutter mobile app
+- `apps/robot-app/` for the imported robot-side Flutter app
 - `openbot/` for the firmware baseline
 
 Core rule:

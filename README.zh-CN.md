@@ -31,7 +31,7 @@ OpenBene 主要提供这些能力：
   <img alt="OpenBene 应用展示" src="docs/showcase/robot_app-showcase.svg" width="100%">
 </p>
 
-这张预览展示了已经导入到 `apps/robot_app/` 的机器人侧界面：
+这张预览展示了已经导入到 `apps/robot-app/` 的机器人侧界面：
 
 - 连接状态与 `Server Address`
 - 实时 `Camera Preview`
@@ -49,9 +49,9 @@ RGB、深度、置信度、位姿和元数据装进一条消息，并把整段�
 
 | 组成 | 位置 | 技术栈 |
 | --- | --- | --- |
-| Android SDK 与验证 App | `zenoh_android/`，`feature/zenoh-android-transport` 分支 | Kotlin + 官方 `zenoh-kotlin-android` 1.10.2 JNI，Android 11+ |
-| iOS SDK 与验证 App | `zenoh_ios/`，`feature/zenoh-ios-transport` 分支 | Swift Package + SwiftUI + `zenoh-pico` 1.1.0，iOS 16+ |
-| PC 控制台 | `zenoh_ios/pc` | Python 3.10+、`eclipse-zenoh`、MCAP |
+| Android SDK 与验证 App | `apps/zenoh-android/`，`feature/zenoh-android-transport` 分支 | Kotlin + 官方 `zenoh-kotlin-android` 1.10.2 JNI，Android 11+ |
+| iOS SDK 与验证 App | `apps/zenoh-ios/`，`feature/zenoh-ios-transport` 分支 | Swift Package + SwiftUI + `zenoh-pico` 1.1.0，iOS 16+ |
+| PC 控制台 | `apps/zenoh-ios/pc` | Python 3.10+、`eclipse-zenoh`、MCAP |
 
 两端的 key 和二进制帧完全一致，一套控制台可以同时收 Android 手机和 iPhone：
 
@@ -69,11 +69,11 @@ openbene/{robot}/session    手机 -> PC   录制开始 / 停止
 PC 端一条命令同时拉起 router、控制台和预览页：
 
 ```powershell
-zenoh_ios\scripts\run-pc.cmd
+apps/zenoh-ios\scripts\run-pc.cmd
 ```
 
 ```bash
-python zenoh_ios/scripts/run_pc.py
+python apps/zenoh-ios/scripts/run_pc.py
 ```
 
 控制台在 <http://127.0.0.1:8080/>，可以看和做这些事：
@@ -81,7 +81,7 @@ python zenoh_ios/scripts/run_pc.py
 - RGB 按到达帧率实时预览，旁边是深度和置信度平面
 - `帧率`、`带宽`、已收帧数和 `frame_id` 跳号，链路质量一眼可见
 - `W A S D` 控制前后左右，`Q E` 走弧线，`空格` 停车；屏幕上的方向键和速度 / 转向滑杆等价
-- `开始录制` / `停止录制` 写出 MCAP 和 `*.mcap.meta.json` 汇总，文件在 `zenoh_ios/runs`
+- `开始录制` / `停止录制` 写出 MCAP 和 `*.mcap.meta.json` 汇总，文件在 `apps/zenoh-ios/runs`
 
 要并进 Flutter App，用 platform channel 把原生传输包一层：命令走 `MethodChannel`，
 画面走 `EventChannel`。
@@ -89,13 +89,13 @@ python zenoh_ios/scripts/run_pc.py
 ## 从这里开始
 
 - PC 端 Python 控制：[openbene_sdk/README.md](openbene_sdk/README.md)
-- 手机端 UI：[openbot-mobile-control/README.md](openbot-mobile-control/README.md)
-- 导入的机器人 App：[apps/robot_app/README.md](apps/robot_app/README.md)
+- 手机端 UI：[apps/mobile-control/README.md](apps/mobile-control/README.md)
+- 导入的机器人 App：[apps/robot-app/README.md](apps/robot-app/README.md)
 - 仓库地图与边界：[docs/architecture.md](docs/architecture.md)
 
 ## 工作区分层
 
-- 主线公开内容：`openbene_sdk/`、`openbot-mobile-control/`、`apps/robot_app/`、`openbot/`、`docs/`
+- 主线公开内容：`openbene_sdk/`、`apps/mobile-control/`、`apps/robot-app/`、`openbot/`、`docs/`
 - 应用目录：`apps/`，用于放置独立的 Flutter 应用
 - 辅助本地工作区：`openbene_mobility/`、`openbene_local/`
 
@@ -103,29 +103,33 @@ python zenoh_ios/scripts/run_pc.py
 
 ```text
 OpenBene/
-- docs/
-- openbene_sdk/
-- openbot/
-- openbot-mobile-control/
-- apps/
-  - robot_app/
-- zenoh_android/          # Zenoh Android SDK 与验证 App（功能分支）
-- zenoh_ios/              # Zenoh iOS SDK、验证 App 与 PC 控制台（功能分支）
-- openbene_mobility/
-- openbene_local/
+- openbene_sdk/            # PC 端 Python SDK
+- openbot/                 # 固件基线
+- apps/                    # 所有 App 与传输原型
+  - mobile-control/        #   Flutter 手机端 App（WebSocket 控制）
+  - robot-app/             #   机器人侧 Flutter App
+  - indoor-nav/            #   AR 室内导航 Demo
+    - android/             #     Android + ARCore，地图规划
+    - android-arindoornav/ #     Android 节点链版本
+    - ios/                 #     iOS + ARKit，OpenBotNavKit
+    - shared/              #     地图、可打印锚点、navcore 参考实现
+    - docs/                #     Demo 专属说明
+  - zenoh-android/         #   Zenoh 传输 SDK、Android 验证 App
+  - zenoh-ios/             #   Zenoh 传输 SDK、iOS 验证 App、PC 控制台
+- docs/                    # 仓库级文档与运行手册
 ```
 
 ## 文档
 
 - [docs/architecture.md](docs/architecture.md) - 架构与新手入口
 - [openbene_sdk/README.md](openbene_sdk/README.md) - SDK 文档
-- [apps/robot_app/README.md](apps/robot_app/README.md) - 导入的机器人 App 文档
-- [openbot-mobile-control/releases/README.md](openbot-mobile-control/releases/README.md) - Android 版本与发布说明
+- [apps/robot-app/README.md](apps/robot-app/README.md) - 导入的机器人 App 文档
+- [apps/mobile-control/releases/README.md](apps/mobile-control/releases/README.md) - Android 版本与发布说明
 - [docs/WINDOWS_BLE_CONTROL_RUNBOOK.md](docs/WINDOWS_BLE_CONTROL_RUNBOOK.md) - Windows BLE 控制流程
 - [docs/OPENBENE_SCOPE.md](docs/OPENBENE_SCOPE.md) - 公共范围边界
-- [zenoh_android/README.md](https://github.com/HeyBene/OpenBene/blob/feature/zenoh-android-transport/zenoh_android/README.md) - Android Zenoh SDK、验证 App 与 Windows 启动脚本
-- [zenoh_ios/README.md](https://github.com/HeyBene/OpenBene/blob/feature/zenoh-ios-transport/zenoh_ios/README.md) - iOS Zenoh SDK、验证 App 与 PC 控制台
-- [Zenoh 评估与实施计划](https://github.com/HeyBene/OpenBene/blob/docs/zenoh-transport-plan/docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - 为什么换、利弊与迁移步骤
+- [apps/zenoh-android/README.md](apps/zenoh-android/README.md) - Android Zenoh SDK、验证 App 与 Windows 启动脚本
+- [apps/zenoh-ios/README.md](apps/zenoh-ios/README.md) - iOS Zenoh SDK、验证 App 与 PC 控制台
+- [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - 为什么换、利弊与迁移步骤
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - 兼容指路页
 
 ## 许可证

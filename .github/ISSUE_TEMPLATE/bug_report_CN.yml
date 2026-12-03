@@ -15,8 +15,10 @@ body:
       description: 你遇到的问题主要发生在哪一部分？
       options:
         - openbene_sdk（Python SDK）
-        - openbot-mobile-control（移动端 App / Flutter）
-        - firmware / openbot.ino（固件 / Arduino / MCU）
+        - apps/mobile-control（手机端 App / Flutter）
+        - apps/indoor-nav（AR 室内导航 Demo）
+        - apps/zenoh-android 或 apps/zenoh-ios（传输原型）
+        - openbot/openbot.ino（固件 / Arduino / MCU）
         - docs（文档）
         - 其他（请在下方说明）
     validations:

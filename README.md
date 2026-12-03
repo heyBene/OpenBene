@@ -34,7 +34,7 @@ OpenBene focuses on reusable platform capabilities:
   <img alt="OpenBene app showcase" src="docs/showcase/robot_app-showcase.svg" width="100%">
 </p>
 
-This preview shows the imported robot app now living in `apps/robot_app/`:
+This preview shows the imported robot app now living in `apps/robot-app/`:
 
 - connection state and `Server Address`
 - live `Camera Preview`
@@ -53,9 +53,9 @@ message and records the whole session to MCAP.
 
 | Piece | Location | Stack |
 | --- | --- | --- |
-| Android SDK and probe app | `zenoh_android/` on `feature/zenoh-android-transport` | Kotlin, official `zenoh-kotlin-android` 1.10.2 JNI, Android 11+ |
-| iOS SDK and demo app | `zenoh_ios/` on `feature/zenoh-ios-transport` | Swift Package and SwiftUI, `zenoh-pico` 1.1.0, iOS 16+ |
-| PC console | `zenoh_ios/pc` | Python 3.10+, `eclipse-zenoh`, MCAP |
+| Android SDK and probe app | `apps/zenoh-android/` | Kotlin, official `zenoh-kotlin-android` 1.10.2 JNI, Android 11+ |
+| iOS SDK and demo app | `apps/zenoh-ios/` | Swift Package and SwiftUI, `zenoh-pico` 1.1.0, iOS 16+ |
+| PC console | `apps/zenoh-ios/pc` | Python 3.10+, `eclipse-zenoh`, MCAP |
 
 Both SDKs use the same keys and the same binary frames, so a single console serves
 an Android phone and an iPhone at the same time:
@@ -75,11 +75,11 @@ the console prints (for example `10.160.3.246:7447`). Start the PC side with one
 command, which launches the router, the console and the preview page:
 
 ```powershell
-zenoh_ios\scripts\run-pc.cmd
+apps/zenoh-ios\scripts\run-pc.cmd
 ```
 
 ```bash
-python zenoh_ios/scripts/run_pc.py
+python apps/zenoh-ios/scripts/run_pc.py
 ```
 
 The console serves <http://127.0.0.1:8080/> and shows:
@@ -87,7 +87,7 @@ The console serves <http://127.0.0.1:8080/> and shows:
 - a live RGB preview streamed at the arrival rate, with depth and confidence planes beside it
 - `FPS`, `MB/s`, received frames and `frame_id` gaps, so link quality is visible at a glance
 - `W A S D` to drive, `Q E` to arc, `Space` to stop; the on-screen pad and the speed / turn sliders do the same
-- `Start` / `Stop` recording, writing MCAP plus a `*.mcap.meta.json` summary into `zenoh_ios/runs`
+- `Start` / `Stop` recording, writing MCAP plus a `*.mcap.meta.json` summary into `apps/zenoh-ios/runs`
 
 To ship this inside the Flutter app, wrap the native transports behind a platform
 channel: `MethodChannel` for commands and `EventChannel` for frames.
@@ -95,13 +95,13 @@ channel: `MethodChannel` for commands and `EventChannel` for frames.
 ## Start Here
 
 - PC-side Python control: [openbene_sdk/README.md](openbene_sdk/README.md)
-- Mobile app UI: [openbot-mobile-control/README.md](openbot-mobile-control/README.md)
-- Imported robot app: [apps/robot_app/README.md](apps/robot_app/README.md)
+- Mobile app UI: [apps/mobile-control/README.md](apps/mobile-control/README.md)
+- Imported robot app: [apps/robot-app/README.md](apps/robot-app/README.md)
 - Repo map and migration boundaries: [docs/architecture.md](docs/architecture.md)
 
 ## Workspace Areas
 
-- Mainline public surfaces: `openbene_sdk/`, `openbot-mobile-control/`, `apps/robot_app/`, `openbot/`, `docs/`
+- Mainline public surfaces: `openbene_sdk/`, `apps/mobile-control/`, `apps/robot-app/`, `openbot/`, `docs/`
 - App area: `apps/` for self-contained Flutter projects
 - Auxiliary local workspaces: `openbene_mobility/`, `openbene_local/`
 
@@ -122,11 +122,11 @@ Before you start:
 
 ### 1. Prepare the phone app
 
-If you are working from source, the existing Flutter app lives in `openbot-mobile-control/`, and the imported robot app lives in `apps/robot_app/`.
+If you are working from source, the existing Flutter app lives in `apps/mobile-control/`, and the imported robot app lives in `apps/robot-app/`.
 
 If an Android build is included for your release, start here:
 
-- [openbot-mobile-control/releases/README.md](openbot-mobile-control/releases/README.md)
+- [apps/mobile-control/releases/README.md](apps/mobile-control/releases/README.md)
 
 Important:
 
@@ -190,37 +190,37 @@ Test-NetConnection -ComputerName <phone_ip> -Port 8765
 
 ```text
 OpenBene/
-- docs/                   # Public documentation and runbooks
-- openbene_sdk/           # Python SDK
-  - src/                  # Core SDK code
-  - examples/             # Example scripts
-  - tests/                # SDK tests
-- openbot/                # Firmware / hardware baseline
-- openbot-mobile-control/ # Existing Flutter mobile app
-- apps/
-  - robot_app/            # Imported robot-side Flutter app
-- zenoh_android/          # Zenoh Android SDK + probe app (feature branch)
-- zenoh_ios/              # Zenoh iOS SDK, demo app and PC console (feature branch)
-- openbene_mobility/      # Auxiliary local mobility workspace
-- openbene_local/         # Auxiliary scratch/private workspace
-- README.md               # English README (default)
-- README.zh-CN.md         # Simplified Chinese README
-- PROJECT_CONTEXT.md      # Compatibility pointer
-- CHANGELOG.md            # Changelog
+- openbene_sdk/            # PC-side Python SDK
+  - src/                   #   core SDK code
+  - examples/              #   example scripts
+  - tests/                 #   SDK tests
+- openbot/                 # Firmware baseline (openbot.ino)
+- apps/                    # Every app and transport prototype
+  - mobile-control/        #   Flutter mobile app (WebSocket control)
+  - robot-app/             #   Robot-side Flutter app
+  - indoor-nav/            #   AR indoor navigation demos
+    - android/             #     Android + ARCore, map planning
+    - android-arindoornav/ #     Android node-chain variant
+    - ios/                 #     iOS + ARKit, OpenBotNavKit
+    - shared/              #     maps, printable markers, navcore reference
+    - docs/                #     demo-specific notes
+  - zenoh-android/         #   Zenoh transport SDK, Android probe app
+  - zenoh-ios/             #   Zenoh transport SDK, iOS demo app, PC console
+- docs/                    # Repository-level documentation and runbooks
 ```
 
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md) - Canonical architecture and newcomer map
 - [openbene_sdk/README.md](openbene_sdk/README.md) - SDK documentation
-- [apps/robot_app/README.md](apps/robot_app/README.md) - Imported robot app documentation
-- [openbot-mobile-control/releases/README.md](openbot-mobile-control/releases/README.md) - Android build and release notes
+- [apps/robot-app/README.md](apps/robot-app/README.md) - Imported robot app documentation
+- [apps/mobile-control/releases/README.md](apps/mobile-control/releases/README.md) - Android build and release notes
 - [docs/WINDOWS_BLE_CONTROL_RUNBOOK.md](docs/WINDOWS_BLE_CONTROL_RUNBOOK.md) - Windows BLE control workflow
 - [docs/OPENBENE_SCOPE.md](docs/OPENBENE_SCOPE.md) - Public scope boundary
 - [docs/MOBILITY_SYNC_RULES.md](docs/MOBILITY_SYNC_RULES.md) - Rules for promoting internal mobility work into public OpenBene
-- [zenoh_android/README.md](https://github.com/HeyBene/OpenBene/blob/feature/zenoh-android-transport/zenoh_android/README.md) - Android Zenoh SDK, probe app and Windows console launcher
-- [zenoh_ios/README.md](https://github.com/HeyBene/OpenBene/blob/feature/zenoh-ios-transport/zenoh_ios/README.md) - iOS Zenoh SDK, demo app and PC console
-- [Zenoh assessment and plan](https://github.com/HeyBene/OpenBene/blob/docs/zenoh-transport-plan/docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - Why Zenoh, the tradeoffs and the migration plan
+- [apps/zenoh-android/README.md](apps/zenoh-android/README.md) - Android Zenoh SDK, probe app and Windows console launcher
+- [apps/zenoh-ios/README.md](apps/zenoh-ios/README.md) - iOS Zenoh SDK, demo app and PC console
+- [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - Why Zenoh, the tradeoffs and the migration plan
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - Compatibility pointer
 - [CHANGELOG.md](CHANGELOG.md) - Changelog
 

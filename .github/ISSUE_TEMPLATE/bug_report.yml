@@ -15,8 +15,10 @@ body:
       description: Which part is affected?
       options:
         - openbene_sdk (Python)
-        - openbot-mobile-control (Flutter app)
-        - firmware / openbot.ino (Arduino/MCU)
+        - apps/mobile-control (Flutter app)
+        - apps/indoor-nav (AR navigation demos)
+        - apps/zenoh-android or apps/zenoh-ios (transport prototypes)
+        - openbot/openbot.ino (Arduino/MCU)
         - docs
         - other
     validations:
