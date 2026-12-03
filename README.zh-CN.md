@@ -24,6 +24,8 @@ OpenBene 主要提供这些能力：
 - 视频、传感器和录制支持
 - 面向 ESP32 / OpenBot 的 BLE 手动控制工具
 - Zenoh 传输预览：Android / iOS SDK 与 PC 控制台，面向高频画面、深度与位姿
+- Android / iOS 的 AR 室内导航 Demo
+- OpenBot 底盘的固件基线
 
 ## 应用展示
 
@@ -38,6 +40,22 @@ OpenBene 主要提供这些能力：
 - `Sensor Data`，包括 `Frames Sent`、`Sensor Updates`、`Battery Level`、`Accelerometer` 和 `Gyroscope`
 - WebSocket、UDP 自动发现，以及 BLE / USB 控制链路
 
+## AR 室内导航
+
+`apps/indoor-nav/` 里是三个手机端 Demo，让 OpenBot 底盘自主开到楼内的固定目的地。
+它们共用同一份楼层地图、同一套打印锚点和同一套 BLE 协议，区别只在手机如何定位。
+
+| 版本 | 位置 | 导航方式 | 技术栈 |
+| --- | --- | --- | --- |
+| 地图版 | `apps/indoor-nav/android/` | 导入楼层地图 JSON，选房间，Dijkstra 规划，每次识别到锚点就修正漂移 | Kotlin、ARCore、ML Kit |
+| 节点链版 | `apps/indoor-nav/android-arindoornav/` | 现场采集一条节点链后复现，单锚点加 VIO，不需要地图 | Kotlin、ARCore、Flutter 外壳 |
+| iOS 版 | `apps/indoor-nav/ios/` | 同样的地图格式与路线规划，ARKit 图像锚点，另有跟随模式 | Swift、ARKit、OpenBotNavKit |
+
+公共资源在 `apps/indoor-nav/shared/`：Demo 楼层地图、4 张可打印的 200 mm 锚点，
+以及 `navcore`——路由、位姿估计、执行状态机、跟随和仿真的 Python 参考实现。
+
+地图格式、锚点约定和分平台构建说明见 [apps/indoor-nav/README.md](apps/indoor-nav/README.md)。
+
 ## Zenoh 传输（预览）
 
 第二条面向高频机器人数据的数据面。上面的 WebSocket 链路原样保留，Zenoh 负责把同一时刻的
@@ -49,8 +67,8 @@ RGB、深度、置信度、位姿和元数据装进一条消息，并把整段�
 
 | 组成 | 位置 | 技术栈 |
 | --- | --- | --- |
-| Android SDK 与验证 App | `apps/zenoh-android/`，`feature/zenoh-android-transport` 分支 | Kotlin + 官方 `zenoh-kotlin-android` 1.10.2 JNI，Android 11+ |
-| iOS SDK 与验证 App | `apps/zenoh-ios/`，`feature/zenoh-ios-transport` 分支 | Swift Package + SwiftUI + `zenoh-pico` 1.1.0，iOS 16+ |
+| Android SDK 与验证 App | `apps/zenoh-android/` | Kotlin + 官方 `zenoh-kotlin-android` 1.10.2 JNI，Android 11+ |
+| iOS SDK 与验证 App | `apps/zenoh-ios/` | Swift Package + SwiftUI + `zenoh-pico` 1.1.0，iOS 16+ |
 | PC 控制台 | `apps/zenoh-ios/pc` | Python 3.10+、`eclipse-zenoh`、MCAP |
 
 两端的 key 和二进制帧完全一致，一套控制台可以同时收 Android 手机和 iPhone：
@@ -91,12 +109,13 @@ python apps/zenoh-ios/scripts/run_pc.py
 - PC 端 Python 控制：[openbene_sdk/README.md](openbene_sdk/README.md)
 - 手机端 UI：[apps/mobile-control/README.md](apps/mobile-control/README.md)
 - 导入的机器人 App：[apps/robot-app/README.md](apps/robot-app/README.md)
+- AR 室内导航：[apps/indoor-nav/README.md](apps/indoor-nav/README.md)
 - 仓库地图与边界：[docs/architecture.md](docs/architecture.md)
 
 ## 工作区分层
 
-- 主线公开内容：`openbene_sdk/`、`apps/mobile-control/`、`apps/robot-app/`、`openbot/`、`docs/`
-- 应用目录：`apps/`，用于放置独立的 Flutter 应用
+- 主线公开内容：`openbene_sdk/`、`apps/`、`openbot/`、`docs/`
+- 应用目录：`apps/`，放置所有可运行的 App 与传输原型（Flutter、Kotlin、Swift）
 - 辅助本地工作区：`openbene_mobility/`、`openbene_local/`
 
 ## 结构图
@@ -130,6 +149,9 @@ OpenBene/
 - [apps/zenoh-android/README.md](apps/zenoh-android/README.md) - Android Zenoh SDK、验证 App 与 Windows 启动脚本
 - [apps/zenoh-ios/README.md](apps/zenoh-ios/README.md) - iOS Zenoh SDK、验证 App 与 PC 控制台
 - [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - 为什么换、利弊与迁移步骤
+- [apps/indoor-nav/README.md](apps/indoor-nav/README.md) - Android / iOS AR 室内导航 Demo
+- [docs/product/](docs/product/) - RTR 产品简报、产品定位与车队路线图
+- [docs/BRANCH_CONSOLIDATION_PLAN.md](docs/BRANCH_CONSOLIDATION_PLAN.md) - 分支如何合并成现在这套结构
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - 兼容指路页
 
 ## 许可证

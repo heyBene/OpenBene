@@ -27,6 +27,8 @@ OpenBene focuses on reusable platform capabilities:
 - Video, sensor, and recording support
 - BLE manual-control utilities for ESP32/OpenBot workflows
 - Zenoh transport preview: Android and iOS SDKs plus a PC console for high-rate frames
+- AR indoor navigation demos for Android and iOS
+- Firmware baseline for the OpenBot chassis
 
 ## App Showcase
 
@@ -40,6 +42,25 @@ This preview shows the imported robot app now living in `apps/robot-app/`:
 - live `Camera Preview`
 - `Sensor Data` with `Frames Sent`, `Sensor Updates`, `Battery Level`, `Accelerometer`, and `Gyroscope`
 - WebSocket, UDP auto-discovery, and BLE / USB control paths
+
+## Indoor Navigation (AR)
+
+`apps/indoor-nav/` holds three phone-side demos that drive an OpenBot chassis to a fixed
+indoor destination. All of them share one floor map, one set of printable markers and the
+same BLE protocol, and only differ in how they locate the phone.
+
+| Variant | Path | How it navigates | Stack |
+| --- | --- | --- | --- |
+| Map-driven | `apps/indoor-nav/android/` | Imports a floor-map JSON, picks a room, plans with Dijkstra, corrects drift on every anchor sighting | Kotlin, ARCore, ML Kit |
+| Node chain | `apps/indoor-nav/android-arindoornav/` | Records a node chain on site, then replays it; single anchor plus VIO, no map | Kotlin, ARCore, Flutter shell |
+| iOS | `apps/indoor-nav/ios/` | Same map format and route planning, ARKit image anchors, plus a follow mode | Swift, ARKit, OpenBotNavKit |
+
+Shared assets live in `apps/indoor-nav/shared/`: the demo floor map, four printable 200 mm
+markers, and `navcore`, a Python reference implementation of routing, pose estimation,
+the execution state machine, following and simulation.
+
+Start with [apps/indoor-nav/README.md](apps/indoor-nav/README.md) for the map format,
+anchor conventions and per-platform build notes.
 
 ## Zenoh Transport (preview)
 
@@ -97,12 +118,13 @@ channel: `MethodChannel` for commands and `EventChannel` for frames.
 - PC-side Python control: [openbene_sdk/README.md](openbene_sdk/README.md)
 - Mobile app UI: [apps/mobile-control/README.md](apps/mobile-control/README.md)
 - Imported robot app: [apps/robot-app/README.md](apps/robot-app/README.md)
+- AR indoor navigation: [apps/indoor-nav/README.md](apps/indoor-nav/README.md)
 - Repo map and migration boundaries: [docs/architecture.md](docs/architecture.md)
 
 ## Workspace Areas
 
-- Mainline public surfaces: `openbene_sdk/`, `apps/mobile-control/`, `apps/robot-app/`, `openbot/`, `docs/`
-- App area: `apps/` for self-contained Flutter projects
+- Mainline public surfaces: `openbene_sdk/`, `apps/`, `openbot/`, `docs/`
+- App area: `apps/` holds every runnable app and transport prototype (Flutter, Kotlin, Swift)
 - Auxiliary local workspaces: `openbene_mobility/`, `openbene_local/`
 
 ## Architecture
