@@ -154,6 +154,7 @@ OpenBene/
 - [apps/indoor-nav/README.md](apps/indoor-nav/README.md) - Android / iOS AR 室内导航 Demo
 - [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md) - OpenBot App 按钮逐个讲解，AI 阅读版
 - [docs/guides/](docs/guides/) - 每个 App 与 Demo 的教程索引，AI 阅读版
+- [docs/showcase/video-shooting-plan.zh-CN.md](docs/showcase/video-shooting-plan.zh-CN.md) - 四条展示视频的逐镜拍摄计划
 - [docs/product/](docs/product/) - RTR 产品简报、产品定位与车队路线图
 - [docs/BRANCH_CONSOLIDATION_PLAN.md](docs/BRANCH_CONSOLIDATION_PLAN.md) - 分支如何合并成现在这套结构
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - 兼容指路页
