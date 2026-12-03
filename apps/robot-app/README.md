@@ -1,5 +1,7 @@
 # Robot App
 
+> 📘 **机器人端 / 手柄 App 教程（AI 阅读版）**：[docs/guides/robot-app-guide.zh-CN.md](../../docs/guides/robot-app-guide.zh-CN.md)
+
 `robot_app` is the imported robot-side Flutter app inside OpenBene.
 It stays self-contained and talks to the PC SDK through the OpenBene protocol
 instead of being folded into `openbene_sdk/`.

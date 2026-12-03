@@ -1,5 +1,7 @@
 # OpenBot Mobile Control
 
+> 📘 **手机端控制 App 教程（AI 阅读版）**：[docs/guides/mobile-control-guide.zh-CN.md](../../docs/guides/mobile-control-guide.zh-CN.md)
+
 > 📱 **下载最新 APK**: [`releases/`](releases/) 文件夹  
 > 📱 **Download APK**: [`releases/`](releases/) folder
 

@@ -1,5 +1,7 @@
 # iOS 本地采集与锚点航线
 
+> 📘 **iOS AR 导航教程（AI 阅读版）**：[docs/guides/indoor-nav-ios-guide.zh-CN.md](../../../docs/guides/indoor-nav-ios-guide.zh-CN.md)
+
 Swift + ARKit + CoreBluetooth。地图由用户现场采集，以 JSON 文件保存在本机，不加载预设房间或预设地图。采集与执行共享同一套锚点坐标系。
 
 ## 构建

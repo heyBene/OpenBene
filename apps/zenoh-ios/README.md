@@ -1,5 +1,7 @@
 # OpenBene Zenoh iOS transport
 
+> 📘 **Zenoh iOS 教程（AI 阅读版）**：[docs/guides/zenoh-ios-guide.zh-CN.md](../../docs/guides/zenoh-ios-guide.zh-CN.md)
+
 独立的 iOS / iPadOS Zenoh 数据传输 SDK 与 PC 端接收、录制工具。工程位于
 `apps/zenoh-ios/`，不修改 `apps/mobile-control/` 或 `apps/robot-app/`，
 沿用 `apps/zenoh-android/` 定义的 key 与二进制帧格式。

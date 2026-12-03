@@ -1,5 +1,7 @@
 # OpenBene 定点室内导航 Demo（Android + iOS）
 
+> 📘 **分版本教程（AI 阅读版）**：[地图版](android/README.md) 的[教程](../../docs/guides/indoor-nav-android-guide.zh-CN.md) · [节点链版](android-arindoornav/README.md) 的[教程](../../docs/guides/indoor-nav-android-arindoornav-guide.zh-CN.md) · [iOS 版](ios/README.md) 的[教程](../../docs/guides/indoor-nav-ios-guide.zh-CN.md)
+
 在 OpenBot 的 tracking 基础上，用手机 AR 做有限程度的定点导航：机器人的手机上运行本工程的两个 App，识别贴在地面上的打印锚点（二维码 / 图像锚点），把 AR 世界坐标对齐到楼面地图，然后用 Dijkstra 规划房间路线、沿折线行驶，并通过蓝牙 LE 直接驱动 OpenBot 底盘。手机装在机器人上，所以「导航」是机器人自主开过去，App 同时用界面显示转向提示与地图位置。
 
 Android 侧现在有两个工程，方向不同，可以同时安装：

@@ -1,5 +1,7 @@
 # OpenBene Android Zenoh transport
 
+> 📘 **Zenoh Android 教程（AI 阅读版）**：[docs/guides/zenoh-android-guide.zh-CN.md](../../docs/guides/zenoh-android-guide.zh-CN.md)
+
 这是一个独立的 Android 原生实验工程，用来验证手机与 PC 之间的 Zenoh 链路。
 它不修改 `apps/mobile-control/` 或 `apps/robot-app/`，也不会接管现有 OpenBot
 USB/BLE 控制逻辑。

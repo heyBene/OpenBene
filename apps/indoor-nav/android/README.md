@@ -1,5 +1,7 @@
 # Android demo（Kotlin + ARCore + ML Kit）
 
+> 📘 **AR 地图导航教程（AI 阅读版）**：[docs/guides/indoor-nav-android-guide.zh-CN.md](../../../docs/guides/indoor-nav-android-guide.zh-CN.md)
+
 手机装在 OpenBot 上，ARCore 负责定位、ML Kit 负责读二维码，`nav/` 里的状态机沿折线驱动底盘；同一套链路还保留了 OpenBot 的跟随（tracking）模式，见下面的运行时提示。
 
 ## 构建

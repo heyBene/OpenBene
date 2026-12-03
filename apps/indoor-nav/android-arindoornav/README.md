@@ -1,5 +1,7 @@
 # OpenBene Android 锚点导航（ARCore）
 
+> 📘 **AR 节点链导航教程（AI 阅读版）**：[docs/guides/indoor-nav-android-arindoornav-guide.zh-CN.md](../../../docs/guides/indoor-nav-android-arindoornav-guide.zh-CN.md)
+
 以当前 iOS 版的现场采集和节点执行逻辑为基础：单张地面图像锚点 → 采集起点和有朝向的节点链 → 本机保存 → 再次识别同一锚点 → 按采集顺序复现位置与朝向。
 
 没有预设地图、地图导入、路径规划、自动反向路线、中途重设锚点或云端存储。旧的跟随模式保留，和节点导航分开。
