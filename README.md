@@ -119,6 +119,7 @@ channel: `MethodChannel` for commands and `EventChannel` for frames.
 - Mobile app UI: [apps/mobile-control/README.md](apps/mobile-control/README.md)
 - Imported robot app: [apps/robot-app/README.md](apps/robot-app/README.md)
 - AR indoor navigation: [apps/indoor-nav/README.md](apps/indoor-nav/README.md)
+- Beginner guide to the OpenBot app (AI reading version, Chinese): [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md)
 - Repo map and migration boundaries: [docs/architecture.md](docs/architecture.md)
 
 ## Workspace Areas
@@ -244,7 +245,7 @@ OpenBene/
 - [apps/zenoh-ios/README.md](apps/zenoh-ios/README.md) - iOS Zenoh SDK, demo app and PC console
 - [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - Why Zenoh, the tradeoffs and the migration plan
 - [apps/indoor-nav/README.md](apps/indoor-nav/README.md) - AR indoor navigation demos for Android and iOS
-- [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md) - Step-by-step guide to the OpenBot app (Chinese)
+- [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md) - OpenBot app button-by-button guide, AI reading version (Chinese)
 - [docs/product/](docs/product/) - RTR product brief, positioning, and fleet roadmap
 - [docs/BRANCH_CONSOLIDATION_PLAN.md](docs/BRANCH_CONSOLIDATION_PLAN.md) - How the branches were merged into one layout
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - Compatibility pointer

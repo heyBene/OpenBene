@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now contains the robot app's Dart sources.
 
 ### Added
+- OpenBot app beginner guide (`docs/guides/openbot-app-beginner-guide.zh-CN.md`), marked as an AI
+  reading version and built from the v0.9.0-PWM.1 APK's layouts and strings.
 - Community files (CONTRIBUTING.md, CODE_OF_CONDUCT.md)
 - Added a first session-aware real-time upload foundation for the LiDAR iOS app by introducing upload session descriptors plus a lightweight coordinator that can open a mapping session, stream accepted frames, and close the session without changing the local dataset-write source of truth in [UploadProtocol.swift](openbene-lidar-capture-ios/Lidarcapture/Lidarcapture/Transport/UploadProtocol.swift) and [CaptureUploadCoordinator.swift](openbene-lidar-capture-ios/Lidarcapture/Lidarcapture/Transport/CaptureUploadCoordinator.swift).
 
