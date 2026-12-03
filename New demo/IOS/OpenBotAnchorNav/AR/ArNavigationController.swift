@@ -2,570 +2,333 @@ import Foundation
 import Combine
 import ARKit
 import SceneKit
-import Vision
-import UIKit
+import OpenBotNavKit
 
-/// The AR half of the iOS demo: the phone rides on the OpenBot, ARKit keeps the
-/// pose, the printed sheets re-localise it and the route executor drives the
-/// robot to the selected room.
-///
-/// Marker fixes come from two sources, in order of accuracy:
-///
-/// 1. ARKit image anchors, using reference images built at run time from the
-///    same PNG sheets that are printed and taped to the floor;
-/// 2. the QR payload of the same sheet, decoded with Vision, where the corner
-///    pixels are turned into a floor quad by `MarkerGeometry`.
-final class ArNavigationController: NSObject, ObservableObject, ARSessionDelegate {
+/// Executes a locally recorded route; each leg is rotate, straight, then restore
+/// the node heading. Temporary tracking loss pauses the current target.
+final class ArNavigationController: ObservableObject {
+    let session: AnchorARSession
+    let map: RecordedMap
+    private var executor: WaypointExecutor
+    @Published private(set) var displayPoints: [RecordedWaypoint]
+    private let link: RobotLink
+    private let requiresConnection: Bool
+    private let routeLayer = SCNNode()
+    private var lastUiTime = -Double.infinity
+    private var drawnIndex: Int?
+    private let diagnostics = FollowDiagnostics(fileName: "navigation.jsonl", tag: "Navigation")
+    private var healthTimer: Timer?
+    private var lastFrameUptime = -Double.infinity
+    private var lastLogUptime = -Double.infinity
+    private var lastLoggedPhase: WaypointPhase?
+    private var returnImageStability = StableAnchorAlignment()
+    let followDriver: PersonFollowDriver
+    private var mock: MockRobotLink? { link as? MockRobotLink }
 
-    @Published private(set) var stateText = "starting the AR session"
+    @Published private(set) var stateText = "请先识别地图使用的锚点。"
     @Published private(set) var detailText = ""
     @Published private(set) var guidanceText = ""
+    @Published private(set) var robotPose: Pose2D?
     @Published private(set) var isLocalised = false
     @Published private(set) var isArmed = false
-    @Published private(set) var robotPose: Pose2D?
+    @Published private(set) var readyToStart = false
+    @Published private(set) var placementAdvice = ""
+    @Published private(set) var setupText = ""
+    @Published private(set) var progress = 0.0
     @Published private(set) var usedMarkers: [String] = []
-    @Published private(set) var progress: Double = 0.0
-    @Published private(set) var robotDescription: String
     @Published private(set) var followMode = false
     @Published private(set) var followAction = ""
-
-    let sceneView = ARSCNView(frame: .zero)
-
-    private let map: MapData
-    private let route: Route
-    private let steps: [GuidanceStep]
-    private let estimator: PoseEstimator
-    private let executor: RouteExecutor
-    private let link: RobotLink
-
-    private let routeLayer = SCNNode()
-    private let targetNode = SCNNode()
-    private let targetBeam = SCNNode()
-    private let visionQueue = DispatchQueue(label: "com.openbene.anchornav.qr")
-
-    private var lastFrameTime = 0.0
-    private var lastQrTime = -10.0
-    private var lastFollowScanTime = -10.0
-    private var lastUiTime = -10.0
-    private var lastRouteBuildTime = -10.0
-    private var lastLegIndex = -1
-    private var knownFloorY: Double?
-    private var qrBusy = false
-    private var pendingDetection: QrDetection?
-    private var lastStatus: ExecutorStatus?
-    private let followConfig = FollowConfig()
-    private var followBox: PersonBox?
-    private var followBoxTime = -10.0
-    private var followBusy = false
-    private var pendingFollowBox: (box: PersonBox, time: Double)?
-    private var lastFollowCommand: FollowCommand?
-
-    private struct QrDetection {
-        let payload: String
-        let corners: [[Double]]
-        let intrinsics: CameraIntrinsics
-        let cameraPose: RigidTransform
-        let deviceInAr: Pose2D
-        let timestampS: Double
+    @Published private(set) var pwm: NavigationPwmSettings
+    @Published private(set) var returnMode = false
+    @Published private(set) var returnNodeID: UUID
+    private var lastReachedManualID: UUID?
+    private var completedDistanceM = 0.0
+    var returnNodes: [RecordedWaypoint] {
+        (map.anchorStart == nil ? [] : [map.start]) + map.waypoints
     }
+    var selectedReturnID: UUID? { returnMode ? returnNodeID : nil }
+    let robotDescription: String
 
-    init(map: MapData, route: Route, steps: [GuidanceStep], link: RobotLink, robotDescription: String) {
+    init(map: RecordedMap, link: RobotLink, robotDescription: String, requiresConnection: Bool,
+         pwm: NavigationPwmSettings = .defaults) {
+        followDriver = PersonFollowDriver(link: requiresConnection ? link : nil, pwm: pwm)
         self.map = map
-        self.route = route
-        self.steps = steps
+        returnNodeID = map.waypoints.last?.id ?? map.start.id
+        displayPoints = map.executionPoints
         self.link = link
         self.robotDescription = robotDescription
-        self.estimator = PoseEstimator(mapData: map)
-        self.executor = RouteExecutor(mapData: map, estimator: estimator, link: link)
-        super.init()
-
-        sceneView.automaticallyUpdatesLighting = false
-        sceneView.session.delegate = self
-        sceneView.scene.rootNode.addChildNode(routeLayer)
-        sceneView.scene.rootNode.addChildNode(targetNode)
-        sceneView.scene.rootNode.addChildNode(targetBeam)
-        buildTargetNodes()
-        guidanceText = steps.first?.message ?? ""
+        self.requiresConnection = requiresConnection
+        self.pwm = pwm
+        session = AnchorARSession(anchor: map.anchor)
+        let config = Self.navigationConfig(pwm)
+        executor = WaypointExecutor(map: map, link: link, config: config)
+        session.onSceneReady = { [weak self] view in
+            guard let self = self else { return }
+            view.scene.rootNode.addChildNode(self.routeLayer)
+        }
+        session.onFrame = { [weak self] pose, normal, time in self?.frame(pose: pose, normal: normal, time: time) }
+        session.onCameraFrame = { [weak self] frame in
+            guard let self = self else { return }
+            self.followDriver.scan(frame, viewportSize: self.session.sceneView?.bounds.size ?? .zero)
+        }
+        session.onUnavailable = { [weak self] reason in
+            guard let self = self else { return }
+            self.isArmed = false
+            self.readyToStart = false
+            self.followDriver.stop(reason: reason)
+            self.lastUiTime = -Double.infinity
+            self.executor.stop(reason: reason)
+            self.stateText = reason
+            self.diagnostics.record(["event": "sessionEnded", "reason": reason])
+        }
+        session.onTrackingLimited = { [weak self] reason in
+            guard let self = self else { return }
+            if self.followMode { self.followDriver.trackingUnavailable(reason) }
+            else if self.isArmed {
+                self.executor.pauseForTracking(reason: reason)
+                self.isArmed = self.executor.active
+            }
+            self.readyToStart = false
+            self.stateText = reason
+            self.diagnostics.record(["event": "trackingLimited", "reason": reason,
+                                     "phase": self.executor.phase.rawValue, "target": self.executor.waypointIndex])
+        }
+        session.onTrackedImage = { [weak self] marker, time, floor in
+            self?.returnImage(marker: marker, timestamp: time, floorY: floor)
+        }
+        session.onImageNotTracked = { [weak self] in self?.returnImageStability.reset() }
     }
 
-    // ------------------------------------------------------------- life cycle
+    private static func navigationConfig(_ pwm: NavigationPwmSettings) -> WaypointConfig {
+        var config = pwm.waypointConfig(sonarInstalled: OpenBotBleLink.sonarInstalled)
+        config.requireReturnImage = true
+        return config
+    }
+
+    deinit { healthTimer?.invalidate() }
 
     func start() {
-        guard ARWorldTrackingConfiguration.isSupported else {
-            stateText = "this device does not support ARKit world tracking"
-            return
+        session.start()
+        if healthTimer == nil {
+            let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in self?.healthCheck() }
+            RunLoop.main.add(timer, forMode: .common); healthTimer = timer
         }
-        let configuration = ARWorldTrackingConfiguration()
-        configuration.worldAlignment = .gravity
-        configuration.planeDetection = [.horizontal]
-        configuration.maximumNumberOfTrackedImages = 4
-        configuration.detectionImages = referenceImages()
-        sceneView.session.run(configuration, options: [.resetTracking, .removeExistingAnchors])
-        stateText = "look at the entrance marker"
+    }
+
+    func applyPwm(_ value: NavigationPwmSettings) {
+        stopDriving()
+        pwm = value
+        followDriver.applyPwm(value)
+        executor = WaypointExecutor(map: map, link: link,
+            config: Self.navigationConfig(value))
+        refreshRoutePreview()
+        stateText = "PWM 已更新，请在所选路线出发处重新开始。"
     }
 
     func arm() {
-        if followMode {
-            isArmed = true
-            stateText = "follow mode: the robot drives towards the person in front of it"
+        guard !requiresConnection || link.telemetry.connected else {
+            stateText = "请等待底盘蓝牙连接就绪。"
             return
         }
-        guard estimator.aligned else { return }
-        do {
-            try executor.start(route, startLocationId: DemoSession.startLocationId)
-            isArmed = true
-            stateText = "driving"
-        } catch {
-            stateText = "cannot start the route: \(error)"
+        if followMode {
+            followDriver.startFollowing()
+            return
         }
+        guard map.hasCapturedRoute else {
+            stateText = "此旧地图没有采集轨迹，请重新采集后执行带状路线。"
+            return
+        }
+        do {
+            try executor.start(at: session.capturePose(), returningFrom: selectedReturnID)
+            returnImageStability.reset()
+            displayPoints = executor.points
+            completedDistanceM = executor.distanceRemainingM
+            drawnIndex = nil
+            isArmed = true
+            diagnostics.record(["event": "start", "returning": returnMode, "target": executor.waypointIndex])
+        } catch {
+            executor.stop(reason: error.localizedDescription)
+            stateText = error.localizedDescription
+            readyToStart = false
+        }
+    }
+
+    func stopDriving() {
+        isArmed = false
+        let reason = returnMode ? "已停车；返程需在所选节点附近手动开始。" : "已停车；去程需回到锚点旁出发位置手动开始。"
+        executor.stop(reason: reason)
+        returnImageStability.reset()
+        followDriver.stop()
+        link.stop()
+        stateText = reason
+        diagnostics.record(["event": "manualStop", "reason": reason])
     }
 
     func stopEverything() {
-        isArmed = false
-        executor.stop()
-        link.stop()
-        sceneView.session.pause()
+        stopDriving()
+        healthTimer?.invalidate(); healthTimer = nil
+        followDriver.setEnabled(false)
+        session.pause()
+        link.close()
     }
 
-    /// Switches between route navigation and the OpenBot tracking behaviour.
-    /// Follow mode needs no map, no marker and no localisation: the camera box
-    /// alone drives the robot.
     func setFollowMode(_ enabled: Bool) {
+        stopDriving()
         followMode = enabled
-        isArmed = false
-        executor.stop()
-        link.stop()
-        lastFollowCommand = nil
-        pendingFollowBox = nil
-        followBox = nil
-        followAction = enabled
-            ? "follow mode: put the operator in front of the camera, then tap Start driving"
-            : ""
-        stateText = enabled ? "follow mode" : "look at the entrance marker"
+        followDriver.setEnabled(enabled)
         routeLayer.isHidden = enabled
-        targetNode.isHidden = enabled
-        targetBeam.isHidden = enabled
+        followAction = enabled ? "请让跟随目标站到相机前方，再开始。" : ""
     }
 
-    private func referenceImages() -> Set<ARReferenceImage> {
-        var images = Set<ARReferenceImage>()
-        for marker in map.markers {
-            guard let url = Bundle.main.url(forResource: marker.arImage, withExtension: "png"),
-                  let image = UIImage(contentsOfFile: url.path),
-                  let cgImage = image.cgImage
-            else { continue }
-            let reference = ARReferenceImage(cgImage, orientation: .up, physicalWidth: CGFloat(marker.sizeM))
-            reference.name = marker.id
-            images.insert(reference)
+    func setReturnMode(_ enabled: Bool) {
+        guard !isArmed else { return }
+        stopDriving()
+        returnMode = enabled
+        if enabled, let last = lastReachedManualID, returnNodes.contains(where: { $0.id == last }) {
+            returnNodeID = last
         }
-        return images
+        refreshRoutePreview()
     }
 
-    // ------------------------------------------------------------ AR delegate
-
-    func session(_ session: ARSession, didFailWithError error: Error) {
-        stateText = "AR session failed: \(error.localizedDescription)"
-        link.stop()
+    func selectReturnNode(_ id: UUID) {
+        guard !isArmed else { return }
+        stopDriving()
+        returnNodeID = id
+        refreshRoutePreview()
     }
 
-    func sessionWasInterrupted(_ session: ARSession) {
-        stateText = "AR session interrupted, robot stopped"
-        link.stop()
+    private func refreshRoutePreview() {
+        executor = WaypointExecutor(map: map, link: link,
+            config: Self.navigationConfig(pwm))
+        completedDistanceM = 0
+        displayPoints = (try? RouteEntryPlanner.traversal(map: map, returningFrom: selectedReturnID).points) ?? map.executionPoints
+        drawnIndex = nil
+        readyToStart = false
+        progress = 0
+        stateText = returnMode ? "返程沿原路线返回锚点旁出发位姿；请确认所选节点与车的位置一致。" : "已切换去程；请回到锚点旁出发位置。"
+        guidanceText = stateText
+        placementAdvice = "等待位姿"
+        setupText = "等待锚点识别"
     }
 
-    func sessionInterruptionEnded(_ session: ARSession) {
-        stateText = "AR session resumed"
-    }
-
-    func session(_ session: ARSession, didUpdate frame: ARFrame) {
-        let now = frame.timestamp
-        let dt = lastFrameTime <= 0 ? 0.0 : min(0.5, max(0.0, now - lastFrameTime))
-        lastFrameTime = now
-
-        var trackingIsNormal = false
-        if case .normal = frame.camera.trackingState { trackingIsNormal = true }
-        if !trackingIsNormal && !followMode {
-            // The pose is not usable this frame: hold the wheels until it recovers.
-            // Follow mode only needs the camera image, so it keeps running.
-            link.stop()
-            return
-        }
-
+    private func frame(pose: Pose2D?, normal: Bool, time: Double) {
+        lastFrameUptime = ProcessInfo.processInfo.systemUptime
+        let connected = !requiresConnection || link.telemetry.connected
         if followMode {
-            updateFollow(frame: frame, nowS: now)
-            publishUi(now: now)
-            return
-        }
-
-        let cameraPose = RigidTransform(columnMajor4x4: floats(frame.camera.transform))
-        let devicePose = MarkerGeometry.deviceInAr(cameraPose: cameraPose)
-
-        updateFloorHeight(frame: frame)
-
-        var fix: (id: String, marker: Pose2D, device: Pose2D)?
-        let expected = executor.expectedMarkerId
-        for anchor in frame.anchors {
-            guard let imageAnchor = anchor as? ARImageAnchor, imageAnchor.isTracked else { continue }
-            guard let name = imageAnchor.referenceImage.name, let marker = try? map.marker(name) else { continue }
-            if let expected = expected, expected != marker.id, let current = fix, current.id == expected { continue }
-            let markerPose = MarkerGeometry.markerInAr(
-                fromImageAnchor: RigidTransform(columnMajor4x4: floats(imageAnchor.transform))
-            )
-            if fix == nil || marker.id == expected {
-                fix = (marker.id, markerPose, devicePose)
+            followDriver.observeFrame(trackingNormal: normal, timestampS: time)
+            isArmed = followDriver.active || followDriver.pending
+            followAction = followDriver.status
+        } else if isArmed {
+            // Delegate callbacks and the no-frame watchdog must share one
+            // clock. AR capture timestamps precede callback uptime slightly.
+            executor.tick(pose: pose, trackingNormal: normal, linkAvailable: connected, nowS: lastFrameUptime)
+            if executor.phase == .alignNode, let target = executor.target, target.isAutomatic != true {
+                lastReachedManualID = target.id
             }
-            knownFloorY = Double(imageAnchor.transform.columns.3.y)
+            if executor.phase == .arrived { lastReachedManualID = executor.target?.id }
+            if !executor.active { isArmed = false }
         }
-
-        if let detection = pendingDetection {
-            pendingDetection = nil
-            if let marker = map.markerForPayload(detection.payload) {
-                let markerPose = MarkerGeometry.markerPose(
-                    fromQuad: detection.corners,
-                    intrinsics: detection.intrinsics,
-                    cameraPose: detection.cameraPose,
-                    floorY: knownFloorY,
-                    ordered: true,
-                    deviceYawRad: detection.deviceInAr.yawRad
-                )
-                if let markerPose = markerPose, fix == nil || marker.id == expected {
-                    fix = (marker.id, markerPose, detection.deviceInAr)
-                }
-            }
+        let index = executor.waypointIndex + 1
+        if session.localised, drawnIndex != index {
+            drawnIndex = index
+            ARMapDrawing.draw(points: displayPoints, in: routeLayer,
+                              session: session, activeIndex: index)
         }
-
-        if let fix = fix {
-            applyFix(markerId: fix.id, markerPose: fix.marker, devicePose: fix.device, nowS: now)
+        guard time - lastUiTime > 0.10 else { return }
+        lastUiTime = time
+        robotPose = pose
+        isLocalised = session.localised
+        readyToStart = connected && normal && (followMode ? followDriver.available : (map.hasCapturedRoute && isLocalised &&
+            pose.map { RouteEntryPlanner.canEnter(map: map, from: $0, returningFrom: selectedReturnID) } == true))
+        if !followMode, isLocalised, normal, let pose = pose,
+           let advice = StartAlignment.advice(map: map, from: pose, returningFrom: selectedReturnID) {
+            placementAdvice = advice.summary
+            setupText = advice.setupText
+        } else if !followMode {
+            placementAdvice = isLocalised ? "识别到锚点后，请保持手机对准地面，等待稳定位姿。" : "请识别地图使用的定位图片。"
+            setupText = placementAdvice
         }
-
-        if now - lastQrTime > 0.25 {
-            lastQrTime = now
-            scanQr(frame: frame, cameraPose: cameraPose, devicePose: devicePose, nowS: now)
-        }
-
-        if isArmed {
-            let status = executor.tick(nowS: now, dtS: dt)
-            lastStatus = status
-            if status.state == .arrived || status.state == .failed {
-                isArmed = false
-            }
-        }
-
-        updateSceneNodes(now: now)
-        publishUi(now: now)
-    }
-
-    // -------------------------------------------------------------- nav logic
-
-    private func applyFix(markerId: String, markerPose: Pose2D, devicePose: Pose2D, nowS: Double) {
-        let observation = ArObservation(
-            markerId: markerId,
-            markerInAr: markerPose,
-            deviceInAr: devicePose,
-            timestampS: nowS
-        )
-        guard fixIsPlausible(observation) else { return }
-        try? estimator.align(observation)
-        executor.noteMarker(markerId)
-        if !usedMarkers.contains(markerId) { usedMarkers.append(markerId) }
-    }
-
-    /// Reject a fix that would teleport the robot; the QR estimate can be rough.
-    private func fixIsPlausible(_ observation: ArObservation) -> Bool {
-        guard let transform = estimator.mapFromAr, let current = estimator.pose else { return true }
-        let predicted = transform.compose(observation.deviceInAr)
-        return current.distanceTo(predicted) <= 3.0
-    }
-
-    private func updateFloorHeight(frame: ARFrame) {
-        if knownFloorY != nil { return }
-        for anchor in frame.anchors {
-            guard let plane = anchor as? ARPlaneAnchor, plane.alignment == .horizontal else { continue }
-            knownFloorY = Double(plane.transform.columns.3.y)
-            return
-        }
-    }
-
-    // ------------------------------------------------------------- follow mode
-
-    private func updateFollow(frame: ARFrame, nowS: Double) {
-        if let pending = pendingFollowBox {
-            pendingFollowBox = nil
-            followBox = pending.box
-            followBoxTime = pending.time
-        }
-        if nowS - lastFollowScanTime > 0.10 {
-            lastFollowScanTime = nowS
-            scanFollowTarget(frame: frame, nowS: nowS)
-        }
-        if isArmed {
-            tickFollow(nowS: nowS)
-        }
-    }
-
-    /// One wheel command per frame, exactly like follow.py does it.
-    private func tickFollow(nowS: Double) {
-        let ageS = nowS - followBoxTime
-        let box = ageS <= FollowController.boxTtlS ? followBox : nil
-        let command = FollowController.followCommand(
-            box: box,
-            config: followConfig,
-            sonarCm: link.telemetry.sonarCm,
-            secondsSinceSeen: ageS
-        )
-        lastFollowCommand = command
-        followAction = command.action
-        if command.left == 0.0 && command.right == 0.0 {
-            link.stop()
+        usedMarkers = session.localised ? [map.anchor.id] : []
+        if !followMode {
+            let total = completedDistanceM > 0 ? completedDistanceM : map.distanceM
+            progress = completedDistanceM > 0 && total > 0 ? min(1, max(0, 1 - executor.distanceRemainingM / total)) : 0
+            if executor.phase == .arrived { progress = 1 }
+            guidanceText = executor.message
+            if executor.phase != .idle {
+                stateText = executor.message
+            } else if !session.localised || !normal { stateText = session.message }
+            else if !map.hasCapturedRoute { stateText = "旧地图未保存轨迹，请重新采集以生成子节点航线。" }
+            else if pose != nil { stateText = placementAdvice }
         } else {
-            link.drive(left: command.left, right: command.right)
+            guidanceText = followAction
+            stateText = isArmed ? "正在跟随" : "跟随模式，等待开始。"
+        }
+        let poseText = pose.map { String(format: "x %.2f · y %.2f m · 朝向 %.1f°", $0.x, $0.y, $0.yawDeg) } ?? "位置尚未就绪"
+        let wheels = mock.map { String(format: "\n轮速指令 %.2f / %.2f", $0.lastLeft, $0.lastRight) }
+            ?? String(format: "\n轮速遥测 %.1f / %.1f（仅显示）", link.telemetry.rpmLeft, link.telemetry.rpmRight)
+        var controlText = ""
+        if let ble = link as? OpenBotBleLink {
+            if let command = ble.lastControlFrame, let sentAt = ble.lastControlWriteTime {
+                controlText = String(format: "\n最近提交蓝牙：%@（%.1f 秒前）", command, Date().timeIntervalSince(sentAt))
+            } else { controlText = "\n尚未提交控车帧" }
+            if let error = ble.lastWriteError { controlText += "\n蓝牙写入错误：" + error }
+        }
+        detailText = poseText + "\n" + robotDescription + (connected ? "" : "（未连接）") + wheels + controlText
+        logNavigation(pose)
+    }
+
+    private func healthCheck() {
+        guard isArmed, !followMode else { return }
+        if ProcessInfo.processInfo.systemUptime - lastFrameUptime > 0.6 {
+            executor.tick(pose: nil, trackingNormal: false,
+                          linkAvailable: !requiresConnection || link.telemetry.connected)
+            isArmed = executor.active
+            stateText = executor.message; guidanceText = executor.message
+            logNavigation(nil)
         }
     }
 
-    /// The person box comes from Vision's human rectangle detector, which needs
-    /// no bundled model and runs on the same camera image the QR scanner uses.
-    private func scanFollowTarget(frame: ARFrame, nowS: Double) {
-        guard !followBusy else { return }
-        followBusy = true
-        let pixelBuffer = frame.capturedImage
-        let width = Double(frame.camera.imageResolution.width)
-        let height = Double(frame.camera.imageResolution.height)
-
-        let request = VNDetectHumanRectanglesRequest { [weak self] request, error in
-            guard let self = self else { return }
-            defer { DispatchQueue.main.async { self.followBusy = false } }
-            if let error = error {
-                print("human rectangle detection failed: \(error)")
-                return
-            }
-            guard let results = request.results as? [VNHumanObservation], !results.isEmpty else { return }
-            let best = results.max {
-                $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height
-            }
-            guard let observation = best else { return }
-            let bounds = observation.boundingBox
-            let box = FollowController.boxFromPixels(
-                leftPx: Double(bounds.minX) * width,
-                topPx: (1.0 - Double(bounds.maxY)) * height,
-                rightPx: Double(bounds.maxX) * width,
-                bottomPx: (1.0 - Double(bounds.minY)) * height,
-                frameWidth: width,
-                frameHeight: height
-            )
-            DispatchQueue.main.async { self.pendingFollowBox = (box, nowS) }
+    private func returnImage(marker: Pose2D, timestamp: Double, floorY: Float) {
+        guard isArmed, returnMode, !followMode, executor.isReturnTerminal,
+              let current = try? session.capturePose(), current.distanceTo(map.executionStart.pose) <= 0.35 else { return }
+        if executor.canVerifyReturnImage {
+            returnImageStability.reset()
+            executor.beginReturnImageVerification(nowS: ProcessInfo.processInfo.systemUptime)
+            return // Confirmation must use frames captured after motion stops.
         }
-
-        visionQueue.async {
-            let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up, options: [:])
-            do {
-                try handler.perform([request])
-            } catch {
-                print("human rectangle request failed: \(error)")
-            }
+        guard executor.phase == .verifyingImage,
+              let stable = returnImageStability.observe(marker, timestampS: timestamp) else { return }
+        do {
+            let before = current
+            let corrected = try session.applyReturnImageAlignment(marker: stable, floorY: floorY)
+            executor.acceptReturnImagePose(corrected, nowS: ProcessInfo.processInfo.systemUptime)
+            returnImageStability.reset(); drawnIndex = nil
+            isArmed = executor.active
+            diagnostics.record(["event": "returnImageCorrection", "before": [before.x, before.y, before.yawDeg],
+                "corrected": [corrected.x, corrected.y, corrected.yawDeg], "count": executor.imageCorrectionCount,
+                "positionError": corrected.distanceTo(map.executionStart.pose), "reason": executor.message])
+        } catch {
+            executor.stop(reason: error.localizedDescription); isArmed = false
+            stateText = error.localizedDescription
         }
     }
 
-    // ------------------------------------------------------------- QR fallback
-
-    private func scanQr(frame: ARFrame, cameraPose: RigidTransform, devicePose: Pose2D, nowS: Double) {
-        guard !qrBusy else { return }
-        qrBusy = true
-        let pixelBuffer = frame.capturedImage
-        let intrinsics = cameraIntrinsics(frame: frame)
-        let width = Int(frame.camera.imageResolution.width)
-        let height = Int(frame.camera.imageResolution.height)
-
-        let request = VNDetectBarcodesRequest { [weak self] request, error in
-            guard let self = self else { return }
-            defer { DispatchQueue.main.async { self.qrBusy = false } }
-            if let error = error {
-                print("barcode detection failed: \(error)")
-                return
-            }
-            guard let results = request.results as? [VNBarcodeObservation] else { return }
-            for observation in results {
-                guard let payload = observation.payloadStringValue else { continue }
-                let corners = [observation.topLeft, observation.topRight, observation.bottomRight, observation.bottomLeft]
-                    .map { point -> [Double] in
-                        [Double(point.x) * Double(width), (1.0 - Double(point.y)) * Double(height)]
-                    }
-                let detection = QrDetection(
-                    payload: payload,
-                    corners: corners,
-                    intrinsics: intrinsics,
-                    cameraPose: cameraPose,
-                    deviceInAr: devicePose,
-                    timestampS: nowS
-                )
-                DispatchQueue.main.async { self.pendingDetection = detection }
-                break
-            }
+    private func logNavigation(_ pose: Pose2D?) {
+        guard !followMode else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        guard executor.phase != lastLoggedPhase || now - lastLogUptime >= 1 else { return }
+        lastLogUptime = now; lastLoggedPhase = executor.phase
+        var fields: [String: Any] = ["event": "state", "returning": returnMode, "phase": executor.phase.rawValue,
+            "target": executor.waypointIndex, "reason": executor.message, "headingError": executor.headingErrorDeg,
+            "distance": executor.distanceToTargetM, "recoveries": executor.recoveryCount,
+            "turn": executor.turnDiagnostics, "drivePwm": pwm.drivePwm,
+            "leftTurnPwm": pwm.leftTurnPwm, "rightTurnPwm": pwm.rightTurnPwm]
+        if let ble = link as? OpenBotBleLink {
+            fields["bleSubmitted"] = ble.lastControlFrame ?? "none"
+            fields["bleError"] = ble.lastWriteError ?? "none"
         }
-        request.symbologies = [.qr]
-
-        visionQueue.async {
-            let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up, options: [:])
-            do {
-                try handler.perform([request])
-            } catch {
-                print("vision request failed: \(error)")
-            }
-        }
+        if let pose = pose { fields["pose"] = ["x": pose.x, "y": pose.y, "yaw": pose.yawDeg] }
+        diagnostics.record(fields)
     }
 
-    private func cameraIntrinsics(frame: ARFrame) -> CameraIntrinsics {
-        let intrinsics = frame.camera.intrinsics
-        return CameraIntrinsics(
-            fx: Double(intrinsics.columns.0.x),
-            fy: Double(intrinsics.columns.1.y),
-            cx: Double(intrinsics.columns.2.x),
-            cy: Double(intrinsics.columns.2.y),
-            width: Int(frame.camera.imageResolution.width),
-            height: Int(frame.camera.imageResolution.height)
-        )
-    }
-
-    // ------------------------------------------------------------- AR overlay
-
-    private func buildTargetNodes() {
-        let ring = SCNTorus(ringRadius: 0.22, pipeRadius: 0.012)
-        ring.firstMaterial?.diffuse.contents = UIColor.systemTeal
-        ring.firstMaterial?.lightingModel = .constant
-        targetNode.geometry = ring
-
-        let beam = SCNCylinder(radius: 0.012, height: 1.2)
-        beam.firstMaterial?.diffuse.contents = UIColor.systemTeal.withAlphaComponent(0.5)
-        beam.firstMaterial?.lightingModel = .constant
-        targetBeam.geometry = beam
-    }
-
-    private func arPosition(ofMapPose pose: Pose2D) -> SCNVector3? {
-        guard let transform = estimator.mapFromAr else { return nil }
-        let ar = transform.inverse().compose(pose)
-        return SCNVector3(Float(ar.x), 0.02, Float(-ar.y))
-    }
-
-    private func updateSceneNodes(now: Double) {
-        let status = executor.status()
-        let visible = estimator.mapFromAr != nil
-        targetNode.isHidden = !visible || status.target == nil
-        targetBeam.isHidden = targetNode.isHidden
-
-        if let target = status.target, let position = arPosition(ofMapPose: target) {
-            targetNode.position = position
-            targetBeam.position = SCNVector3(position.x, position.y + 0.6, position.z)
-        }
-
-        let legChanged = status.legIndex != lastLegIndex
-        if legChanged || now - lastRouteBuildTime > 1.0 {
-            lastLegIndex = status.legIndex
-            lastRouteBuildTime = now
-            rebuildRouteLine(from: status.legIndex)
-        }
-    }
-
-    private func rebuildRouteLine(from legIndex: Int) {
-        routeLayer.childNodes.forEach { $0.removeFromParentNode() }
-        guard estimator.mapFromAr != nil else { return }
-        let legs = Array(route.legs.enumerated()).filter { $0.offset >= legIndex }
-        for (_, leg) in legs {
-            var previous: SCNVector3?
-            for point in leg.path {
-                guard let position = arPosition(ofMapPose: point) else { continue }
-                if let start = previous {
-                    routeLayer.addChildNode(segmentNode(from: start, to: position))
-                }
-                previous = position
-            }
-        }
-    }
-
-    private func segmentNode(from start: SCNVector3, to end: SCNVector3) -> SCNNode {
-        let dx = end.x - start.x
-        let dz = end.z - start.z
-        let length = CGFloat((dx * dx + dz * dz).squareRoot())
-        let box = SCNBox(width: 0.03, height: 0.004, length: max(length, 0.001), chamferRadius: 0)
-        box.firstMaterial?.diffuse.contents = UIColor.systemTeal.withAlphaComponent(0.65)
-        box.firstMaterial?.lightingModel = .constant
-        let node = SCNNode(geometry: box)
-        node.position = SCNVector3((start.x + end.x) * 0.5, start.y, (start.z + end.z) * 0.5)
-        node.eulerAngles = SCNVector3(0, atan2(dx, dz), 0)
-        return node
-    }
-
-    // --------------------------------------------------------------- publishing
-
-    private func publishUi(now: Double) {
-        guard now - lastUiTime >= 0.12 else { return }
-        lastUiTime = now
-
-        let status = lastStatus ?? executor.status()
-        isLocalised = estimator.aligned
-        robotPose = estimator.pose
-        progress = route.totalDistanceM > 0
-            ? min(1.0, max(0.0, (route.totalDistanceM - status.distanceRemainingM) / route.totalDistanceM))
-            : 0.0
-
-        let poseText: String
-        if let pose = estimator.pose {
-            poseText = String(format: "x %.2f m  y %.2f m  yaw %.0f deg", pose.x, pose.y, pose.yawDeg)
-        } else {
-            poseText = "not localised yet"
-        }
-
-        let fixText = estimator.aligned
-            ? String(format: "last marker %@, %d AR fixes", estimator.lastMarkerId ?? "-", estimator.arUpdates)
-            : "waiting for a marker fix"
-
-        let distanceText = String(
-            format: "remaining %.1f m, to waypoint %.1f m, drift %.1f m",
-            status.distanceRemainingM,
-            status.distanceToTargetM,
-            status.driftM
-        )
-
-        var robotLine = "robot: " + robotDescription
-        if let sonar = link.telemetry.sonarCm {
-            robotLine += String(format: ", sonar %.0f cm", sonar)
-        }
-        if link.telemetry.bumper != nil {
-            robotLine += "  BUMPER!"
-        }
-
-        if followMode {
-            let action = lastFollowCommand?.action ?? "put the operator in front of the camera"
-            stateText = "follow mode: " + action
-            detailText = poseText + "\n" + "follow mode: no marker localisation, the camera box drives the robot"
-                + "\n" + robotLine
-            guidanceText = action
-            return
-        }
-
-        let headline: String
-        switch status.state {
-        case .arrived, .failed, .blocked, .driving, .scanning, .needAnchor:
-            headline = status.state.rawValue + ": " + status.message
-        case .idle:
-            headline = estimator.aligned ? "localised. Tap Start driving." : "waiting for a marker fix"
-        }
-
-        stateText = headline
-        detailText = poseText + "\n" + fixText + "\n" + distanceText + "\n" + robotLine
-        guidanceText = currentGuidance(status.distanceRemainingM)
-    }
-
-    private func currentGuidance(_ remainingM: Double) -> String {
-        let travelled = max(0.0, route.totalDistanceM - remainingM)
-        var cumulative = 0.0
-        for step in steps {
-            cumulative += step.distanceM
-            if cumulative >= travelled { return step.message }
-        }
-        return steps.last?.message ?? ""
-    }
-
-    private func floats(_ matrix: simd_float4x4) -> [Double] {
-        let columns = [matrix.columns.0, matrix.columns.1, matrix.columns.2, matrix.columns.3]
-        return columns.flatMap { [Double($0.x), Double($0.y), Double($0.z), Double($0.w)] }
-    }
 }
