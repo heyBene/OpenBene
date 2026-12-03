@@ -41,11 +41,6 @@ apps/mobile-control/build/
 apps/mobile-control/android/.gradle/
 apps/mobile-control/android/app/build/
 apps/mobile-control/android/local.properties
-apps/mobile-control/ios/
-apps/mobile-control/linux/
-apps/mobile-control/macos/
-apps/mobile-control/windows/
-apps/mobile-control/web/
 
 # Xcode (LiDAR capture iOS app)
 openbene-lidar-capture-ios/**/*.xcodeproj/xcuserdata/

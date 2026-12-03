@@ -176,7 +176,7 @@ bot.stop()
 bot.disconnect()
 ```
 
-For detailed SDK documentation, see [openbene_sdk/README.md](../../../openbene_sdk/README.md).
+For detailed SDK documentation, see [openbene_sdk/README.md](../../openbene_sdk/README.md).
 
 ## Development
 
