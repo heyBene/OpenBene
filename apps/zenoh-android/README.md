@@ -116,7 +116,7 @@ App 里新增了两条链路，都不引入新依赖，用的全是系统 API（
 库，不需要安装 Rust，也不需要自己编译 NDK。
 
 ```powershell
-cd zenoh_android
+cd apps/zenoh-android
 .\gradlew.bat :app:assembleDebug
 ```
 

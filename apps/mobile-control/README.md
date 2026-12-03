@@ -5,7 +5,7 @@
 
 [![Version](https://img.shields.io/badge/version-1.0.8+9-blue.svg)](releases/)
 [![Flutter](https://img.shields.io/badge/Flutter-3.0+-02569B.svg)](https://flutter.dev/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](../../LICENSE)
 
 ---
 
@@ -129,7 +129,7 @@ apps/mobile-control/
 ├── ios/                   # iOS platform code
 └── test/                  # Unit tests
 
-../openbene_sdk/           # Python SDK (separate project)
+../../openbene_sdk/           # Python SDK (separate project)
 ├── src/                   # SDK source code
 ├── examples/              # Usage examples
 └── README.md              # SDK documentation
@@ -149,7 +149,7 @@ apps/mobile-control/
 
 ## Python SDK Integration
 
-This mobile app works with the OpenBene Python SDK located at [`../openbene_sdk/`](../openbene_sdk/).
+This mobile app works with the OpenBene Python SDK located at [`../../openbene_sdk/`](../../openbene_sdk/).
 
 ### Install Python SDK
 
@@ -176,7 +176,7 @@ bot.stop()
 bot.disconnect()
 ```
 
-For detailed SDK documentation, see [openbene_sdk/README.md](../openbene_sdk/README.md).
+For detailed SDK documentation, see [openbene_sdk/README.md](../../../openbene_sdk/README.md).
 
 ## Development
 

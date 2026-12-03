@@ -192,7 +192,7 @@ except:
 
 - **完整文档 / Full Documentation**: [README.md](README.md)
 - **更新日志 / Changelog**: [../CHANGELOG.md](../CHANGELOG.md)
-- **Python SDK 文档**: [../../openbene_sdk/README.md](../../openbene_sdk/README.md)
+- **Python SDK 文档**: [../../../openbene_sdk/README.md](../../../openbene_sdk/README.md)
 - **版本发布说明**: [../releases/README.md](../releases/README.md)
 
 ---

@@ -69,7 +69,7 @@ apps/mobile-control/
 ### Python SDK (独立项目 / Separate Project)
 - **../openbene_sdk/**: Python SDK用于PC端控制 / Python SDK for PC control
 - 支持自动发现和手动连接 / Supports auto-discovery and manual connection
-- 详细文档见 [openbene_sdk/README.md](../openbene_sdk/README.md)
+- 详细文档见 [openbene_sdk/README.md](../../openbene_sdk/README.md)
 
 ### 文档 / Documentation
 - **README.md**: 项目概览和快速链接 / Project overview

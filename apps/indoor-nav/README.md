@@ -5,7 +5,7 @@
 Android 侧现在有两个工程，方向不同，可以同时安装：
 
 * `apps/indoor-nav/android`（增强版）：导入楼层地图 JSON，选房间、Dijkstra 规划、多锚点纠偏；
-* `apps/indoor-nav/android-arindoornav`（对标原版 ARIndoorNav）：不导入地图，App 内现场采集一条节点链、之后复现这条链，单锚点 + VIO，没有规划与重定位。详见 [Android-ARIndoorNav/README.md](Android-ARIndoorNav/README.md)。
+* `android-arindoornav/`（对标原版 ARIndoorNav）：不导入地图，App 内现场采集一条节点链、之后复现这条链，单锚点 + VIO，没有规划与重定位。详见 [android-arindoornav/README.md](android-arindoornav/README.md)。
 
 两个 demo（Android 增强版与 iOS）共用同一套地图、同一套算法和同一份锚点贴纸，只在 AR 定位这一层不同：
 
@@ -43,9 +43,9 @@ apps/indoor-nav/
     markers/*.png           4 张可打印锚点贴纸（200 mm，二维码 + 箭头 + 定位角块）
     navcore/                Python 参考实现（路由、引导、位姿估计、执行状态机、跟随、仿真）
     tools/                  生成贴纸 / 生成图标 / 校验地图 / 同步资源 / 校验锚点数学 / 校验跟随参数
-  Android/                  Android 增强版工程（Kotlin + ARCore + ML Kit + 人脸检测）
-  Android-ARIndoorNav/      Android 对标原版 ARIndoorNav 的减法工程（单锚点 + 节点链，无地图）
-  IOS/                      iOS 工程（Swift + ARKit + Vision + CoreBluetooth + 人体检测）
+  android/                  Android 增强版工程（Kotlin + ARCore + ML Kit + 人脸检测）
+  android-arindoornav/      Android 对标原版 ARIndoorNav 的减法工程（单锚点 + 节点链，无地图）
+  ios/                      iOS 工程（Swift + ARKit + Vision + CoreBluetooth + 人体检测）
   _ref/qr-nav/              参考仓库的本地克隆，仅作对照，不参与构建
 ```
 
@@ -118,7 +118,7 @@ python shared/tools/verify_follow_parity.py
 
 ## Android 构建与运行
 
-1. 已在本机实际编译通过（Gradle 8.10.2 + AGP 8.5.0 + Kotlin 1.9.24 + JDK 17 + Android SDK 34），产物是 `Android/app/build/outputs/apk/debug/app-debug.apk`（约 63 MB）。命令行复现：
+1. 已在本机实际编译通过（Gradle 8.10.2 + AGP 8.5.0 + Kotlin 1.9.24 + JDK 17 + Android SDK 34），产物是 `android/app/build/outputs/apk/debug/app-debug.apk`（约 63 MB）。命令行复现：
 
    ```bash
    cd Android
@@ -136,12 +136,12 @@ python shared/tools/verify_follow_parity.py
 
 ### 对标原版 ARIndoorNav 的 Android 工程
 
-`Android-ARIndoorNav/` 是上面这个工程的减法副本：去掉地图 JSON、Dijkstra、多锚点重定位、二维码解码与 4 张 OpenBene 贴纸，锚点换成原版的两张参考图（`pi` 3 in 宽、`1` 5 in 宽），流程改成"现场采集一条节点链 → 之后复现这条链"。它同样在本机编译通过（产物 `Android-ARIndoorNav/app/build/outputs/apk/debug/app-debug.apk`，约 48 MB），包名 `com.openbene.arindoornav`，可与增强版同时安装。功能边界、操作步骤、打印尺寸、测试清单与已知限制见 [Android-ARIndoorNav/README.md](Android-ARIndoorNav/README.md)。
+`android-arindoornav/` 是上面这个工程的减法副本：去掉地图 JSON、Dijkstra、多锚点重定位、二维码解码与 4 张 OpenBene 贴纸，锚点换成原版的两张参考图（`pi` 3 in 宽、`1` 5 in 宽），流程改成"现场采集一条节点链 → 之后复现这条链"。它同样在本机编译通过（产物 `android-arindoornav/app/build/outputs/apk/debug/app-debug.apk`，约 48 MB），包名 `com.openbene.arindoornav`，可与增强版同时安装。功能边界、操作步骤、打印尺寸、测试清单与已知限制见 [android-arindoornav/README.md](android-arindoornav/README.md)。
 
 图像锚点数据库是 App 启动时用 `assets/markers/*.png` 现建的（`AugmentedImageDatabase.addImage`），不需要额外工具。如果想让 ARCore 用离线特征库（更稳），可以：
 
 ```bash
-arcoreimg build-db --input_images=shared/markers --output=Android/app/src/main/assets/markers.imgdb
+arcoreimg build-db --input_images=shared/markers --output=android/app/src/main/assets/markers.imgdb
 ```
 
 并把 `markers.imgdb` 改成用 `AugmentedImageDatabase.deserialize` 加载（`ArNavigationActivity.buildMarkerDatabase` 里留了位置）。
@@ -189,8 +189,8 @@ arcoreimg build-db --input_images=shared/markers --output=Android/app/src/main/a
 
 ## 已知限制与验证状态
 
-* Android 侧另有对标原版 ARIndoorNav 的减法工程 `Android-ARIndoorNav/`：本机编译通过（约 48 MB 的 debug APK），只验证到编译与打包，装机运行仍需现场验证；其功能边界与测试清单见该目录 README。
-* 本工程在 Windows 上开发：**Python 参考实现与全部 86 个测试、地图校验、资源同步、锚点数学、原生源码结构检查都在本机跑通**；**Android 工程已在本机用 Gradle 8.10.2 + AGP 8.5.0 + Kotlin 1.9.24 + JDK 17 实际编译通过**，产物为 `Android/app/build/outputs/apk/debug/app-debug.apk`。本机没有连接 Android 设备，所以还没有装机运行验证。iOS 工程（含跟随模式）在本机没有 Xcode 的情况下写成，内核另有 38 个 `swift test` 用例，**尚未编译**，请在 Xcode 里首次构建时留意报错。
+* Android 侧另有对标原版 ARIndoorNav 的减法工程 `android-arindoornav/`：本机编译通过（约 48 MB 的 debug APK），只验证到编译与打包，装机运行仍需现场验证；其功能边界与测试清单见该目录 README。
+* 本工程在 Windows 上开发：**Python 参考实现与全部 86 个测试、地图校验、资源同步、锚点数学、原生源码结构检查都在本机跑通**；**Android 工程已在本机用 Gradle 8.10.2 + AGP 8.5.0 + Kotlin 1.9.24 + JDK 17 实际编译通过**，产物为 `android/app/build/outputs/apk/debug/app-debug.apk`。本机没有连接 Android 设备，所以还没有装机运行验证。iOS 工程（含跟随模式）在本机没有 Xcode 的情况下写成，内核另有 38 个 `swift test` 用例，**尚未编译**，请在 Xcode 里首次构建时留意报错。
 * 有限定点导航：只支持地图里已有的房间与节点，没有避障重规划，没有动态障碍绕行；走廊里出现新障碍时靠声呐停车等待人工清障。
 * 二维码备用解算依赖印刷尺寸（`MarkerGeometry.DEFAULT_CODE_QUAD_SIZE_M = 0.12`，即含静区的二维码块宽）与相机内参，位置精度约 ±10-15%，航向在机器人正对贴纸时可信；图像锚点路径没有这个问题。两条路径的取舍与公式都写在 `shared/navcore/openbene_nav/marker_math.py` 的模块注释里。
 * 跟随模式只跟一个目标：控制器取画面里最大的框，多人同框时会来回切换；目标框高度当距离用，换相机倾角或换人之后要重新标定 `targetHeight`。

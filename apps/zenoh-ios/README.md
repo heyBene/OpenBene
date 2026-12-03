@@ -76,7 +76,7 @@ section: type(4) | length(4) | payload
 
 Swift Package 通过本地路径加入 Xcode：
 
-1. Xcode → File → Add Package Dependencies → Add Local… 选择 `zenoh_ios`。
+1. Xcode → File → Add Package Dependencies → Add Local… 选择 `apps/zenoh-ios`。
 2. 目标链接 `OpenBeneZenoh`（协议层）与 `OpenBeneZenohPico`（真实会话）。
 3. `Info.plist` 增加本地网络用途说明，真机首次连接时允许本地网络访问。
 
@@ -221,7 +221,7 @@ peer gossip 存在已知崩溃，推荐使用 zenohd。
 不接手机也能验证链路：`openbene-zenoh-demo` 用与 App 相同的发布路径发送合成帧。
 
 ```bash
-cd zenoh_ios
+cd apps/zenoh-ios
 swift run openbene-zenoh-demo publish --endpoint tcp/127.0.0.1:7447 --frames 30 --fps 10 --legacy-video
 swift run openbene-zenoh-demo subscribe --endpoint tcp/127.0.0.1:7447 --seconds 10
 swift run openbene-zenoh-demo version

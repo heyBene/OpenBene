@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Consolidated every long-lived branch into `main`. Zenoh iOS and Android transports now live in
+  `apps/zenoh-ios/` and `apps/zenoh-android/` instead of feature branches, and the AR indoor
+  navigation demos moved from `New demo/` to `apps/indoor-nav/` with lowercase subdirectories.
+- Reorganized the repository root: every app and transport prototype now lives under `apps/`,
+  next to the Python SDK (`openbene_sdk/`), firmware (`openbot/`), and shared docs (`docs/`).
+- Fixed the ignore rule that kept `apps/robot-app/lib/` out of version control, so a fresh clone
+  now contains the robot app's Dart sources.
+
 ### Added
 - Community files (CONTRIBUTING.md, CODE_OF_CONDUCT.md)
 - Added a first session-aware real-time upload foundation for the LiDAR iOS app by introducing upload session descriptors plus a lightweight coordinator that can open a mapping session, stream accepted frames, and close the session without changing the local dataset-write source of truth in [UploadProtocol.swift](openbene-lidar-capture-ios/Lidarcapture/Lidarcapture/Transport/UploadProtocol.swift) and [CaptureUploadCoordinator.swift](openbene-lidar-capture-ios/Lidarcapture/Lidarcapture/Transport/CaptureUploadCoordinator.swift).

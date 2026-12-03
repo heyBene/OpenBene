@@ -85,7 +85,7 @@ Official mobile control application for OpenBot robots. Stream real-time video a
    python sdk_demo.py
    ```
 
-详细的 SDK 文档请查看: [openbene_sdk/README.md](../../openbene_sdk/README.md)
+详细的 SDK 文档请查看: [openbene_sdk/README.md](../../../openbene_sdk/README.md)
 
 ## 📖 Documentation
 
@@ -106,7 +106,7 @@ Official mobile control application for OpenBot robots. Stream real-time video a
 ### Python SDK
 
 **详细文档 / Detailed Documentation:**
-请查看 [openbene_sdk/README.md](../../openbene_sdk/README.md)
+请查看 [openbene_sdk/README.md](../../../openbene_sdk/README.md)
 
 **快速参考 / Quick Reference:**
 
