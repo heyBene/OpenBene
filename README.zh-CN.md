@@ -150,6 +150,7 @@ OpenBene/
 - [apps/zenoh-ios/README.md](apps/zenoh-ios/README.md) - iOS Zenoh SDK、验证 App 与 PC 控制台
 - [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - 为什么换、利弊与迁移步骤
 - [apps/indoor-nav/README.md](apps/indoor-nav/README.md) - Android / iOS AR 室内导航 Demo
+- [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md) - OpenBot App 新手图文教程（连接、手柄、PWM）
 - [docs/product/](docs/product/) - RTR 产品简报、产品定位与车队路线图
 - [docs/BRANCH_CONSOLIDATION_PLAN.md](docs/BRANCH_CONSOLIDATION_PLAN.md) - 分支如何合并成现在这套结构
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - 兼容指路页
