@@ -9,6 +9,7 @@ Every application and transport prototype lives here, one directory per project.
 | `indoor-nav/` | AR indoor navigation demos for Android and iOS | Kotlin, Swift, Flutter |
 | `zenoh-android/` | Zenoh transport SDK and Android probe app | Kotlin |
 | `zenoh-ios/` | Zenoh transport SDK, iOS demo app and PC console | Swift, Python |
+| `voice-control/` | Fixed-command voice control, PC side (project charter) | Python |
 
 Each project keeps its own README and build files so it can be opened and built
 on its own. Shared protocol helpers stay in `openbene_sdk/`, and new apps land

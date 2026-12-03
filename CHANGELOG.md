@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now contains the robot app's Dart sources.
 
 ### Added
+- Standalone voice control project under `apps/voice-control/`: fixed-command resolver, safety
+  envelope, dry-run and WebSocket transports, unit tests, plus its architecture and milestone plan.
 - Beginner guides for every app and demo, marked as AI reading versions and kept under
   `docs/guides/`: the OpenBot v0.9.0-PWM.1 app, mobile-control, robot-app, the three indoor-nav
   variants, and the two Zenoh transport probes.

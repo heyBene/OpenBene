@@ -249,6 +249,7 @@ OpenBene/
 - [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md) - OpenBot app button-by-button guide, AI reading version (Chinese)
 - [docs/guides/](docs/guides/) - Guides for every app and demo, AI reading versions (Chinese)
 - [docs/showcase/video-shooting-plan.zh-CN.md](docs/showcase/video-shooting-plan.zh-CN.md) - Shot-by-shot plan for the four showcase videos (Chinese)
+- [apps/voice-control/README.md](apps/voice-control/README.md) - Standalone PC-side voice control project
 - [docs/product/](docs/product/) - RTR product brief, positioning, and fleet roadmap
 - [docs/BRANCH_CONSOLIDATION_PLAN.md](docs/BRANCH_CONSOLIDATION_PLAN.md) - How the branches were merged into one layout
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - Compatibility pointer
