@@ -1,5 +1,6 @@
 import ARKit
 import Combine
+import CoreVideo
 import Foundation
 import OpenBotNavKit
 import SceneKit
@@ -34,6 +35,7 @@ final class FollowSession: NSObject, ObservableObject {
     private var started = false
     private var busy = false
     private var lastScan: TimeInterval = -1
+    private var lastScanWall: TimeInterval = 0
     private var frameTime: TimeInterval = 0
     private var frameWallTime: TimeInterval = -1
     private var trackingNormal = false
@@ -199,6 +201,9 @@ final class FollowSession: NSObject, ObservableObject {
 
     private func tick() {
         guard started else { return }
+        // A stuck inference must not freeze the loop that keeps sending stop
+        // frames; release the one-in-flight slot after a second.
+        if busy, ProcessInfo.processInfo.systemUptime - lastScanWall > 1.0 { busy = false }
         let fresh = frameWallTime > 0 && ProcessInfo.processInfo.systemUptime - frameWallTime <= 0.5
         executor.tick(
             nowS: predictedNow,
@@ -334,6 +339,7 @@ extension FollowSession: ARSessionDelegate {
         guard viewport.width > 0, viewport.height > 0 else { return }
         busy = true
         lastScan = frame.timestamp
+        lastScanWall = ProcessInfo.processInfo.systemUptime
 
         let orientation = interfaceOrientation()
         let vision = visionOrientation(orientation)
