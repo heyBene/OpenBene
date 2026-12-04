@@ -11,6 +11,7 @@
 | AR 锚点导航（地图版） | `apps/indoor-nav/android/` | Kotlin + ARCore | [indoor-nav-android-guide.zh-CN.md](indoor-nav-android-guide.zh-CN.md) |
 | AR 节点链导航（Android） | `apps/indoor-nav/android-arindoornav/` | Kotlin + ARCore | [indoor-nav-android-arindoornav-guide.zh-CN.md](indoor-nav-android-arindoornav-guide.zh-CN.md) |
 | AR 锚点导航（iOS） | `apps/indoor-nav/ios/` | Swift + ARKit | [indoor-nav-ios-guide.zh-CN.md](indoor-nav-ios-guide.zh-CN.md) |
+| 纯净跟随拍摄版 | `apps/follow-cam/` | Swift + ARKit（iOS 16+） | [follow-cam-guide.zh-CN.md](follow-cam-guide.zh-CN.md) |
 | Zenoh Android 验证 App | `apps/zenoh-android/` | Kotlin | [zenoh-android-guide.zh-CN.md](zenoh-android-guide.zh-CN.md) |
 | Zenoh iOS 验证 App | `apps/zenoh-ios/` | SwiftUI | [zenoh-ios-guide.zh-CN.md](zenoh-ios-guide.zh-CN.md) |
 
@@ -19,3 +20,4 @@
 1. 只想把车开起来：先看 OpenBot 官方 App，或 `mobile-control` + `robot-app` 组合。
 2. 想做室内定点导航：按 Android 地图版 → Android 节点链 → iOS 的顺序。
 3. 只关心传输性能：看两个 Zenoh 教程。
+4. 要拍跟随镜头、画面里不能有框和按钮：看 FollowCam 教程。

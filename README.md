@@ -222,6 +222,7 @@ OpenBene/
 - apps/                    # Every app and transport prototype
   - mobile-control/        #   Flutter mobile app (WebSocket control)
   - robot-app/             #   Robot-side Flutter app
+  - follow-cam/            #   Clean landscape follow app for filming (iOS)
   - indoor-nav/            #   AR indoor navigation demos
     - android/             #     Android + ARCore, map planning
     - android-arindoornav/ #     Android node-chain variant
@@ -246,6 +247,7 @@ OpenBene/
 - [apps/zenoh-ios/README.md](apps/zenoh-ios/README.md) - iOS Zenoh SDK, demo app and PC console
 - [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - Why Zenoh, the tradeoffs and the migration plan
 - [apps/indoor-nav/README.md](apps/indoor-nav/README.md) - AR indoor navigation demos for Android and iOS
+- [apps/follow-cam/README.md](apps/follow-cam/README.md) - Clean full-screen follow app (person / dog / cat) for filming
 - [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md) - OpenBot app button-by-button guide, AI reading version (Chinese)
 - [docs/guides/](docs/guides/) - Guides for every app and demo, AI reading versions (Chinese)
 - [docs/showcase/video-shooting-plan.zh-CN.md](docs/showcase/video-shooting-plan.zh-CN.md) - Shot-by-shot plan for the four showcase videos (Chinese)
