@@ -7,6 +7,12 @@
 
 <p align="center"><strong>语言 / Languages:</strong> <a href="README.md">English</a> | 简体中文</p>
 
+<p align="center">
+  <a href="docs/demos.md"><strong>Demo 入口</strong></a> ·
+  <a href="docs/guides/">教程</a> ·
+  <a href="docs/showcase/video-shooting-plan.zh-CN.md">拍摄计划</a>
+</p>
+
 <p align="center"><strong>Phone as Body, PC as Brain</strong> - 面向 OpenBot 机器人工作流的公共平台层工具库。</p>
 
 > 范围说明：
@@ -26,6 +32,23 @@ OpenBene 主要提供这些能力：
 - Zenoh 传输预览：Android / iOS SDK 与 PC 控制台，面向高频画面、深度与位姿
 - Android / iOS 的 AR 室内导航 Demo
 - OpenBot 底盘的固件基线
+
+## Demo 入口
+
+想直接跑起来，从这里进。每个 Demo 都链到代码和教程；启动命令和平台要求在
+**[docs/demos.md](docs/demos.md)** 里。
+
+| Demo | 你能看到什么 | 平台 | 代码 |
+| --- | --- | --- | --- |
+| 手柄遥控 | 手柄直连手机，手动开小车，车头第一视角 | Android APK | [教程](docs/guides/openbot-app-beginner-guide.zh-CN.md) |
+| 手机控制 App | 手机连小车、推流、看传感器 | Flutter | [apps/mobile-control/](apps/mobile-control/README.md) |
+| 机器人端 App | Drive / Auto / Track 三种模式，带 HUD 和录制 | Flutter | [apps/robot-app/](apps/robot-app/README.md) |
+| 纯净跟随拍摄版 | 横屏全屏跟人 / 狗 / 猫，无框无 HUD | iOS 16+ | [apps/follow-cam/](apps/follow-cam/README.md) |
+| Zenoh 数据采集 | 手机画面与深度推到电脑实时预览并落盘 | Android / iOS + PC | [apps/zenoh-android/](apps/zenoh-android/README.md)、[apps/zenoh-ios/](apps/zenoh-ios/README.md) |
+| AR 室内导航 | 地图规划、节点链重放、ARKit 锚点 | Android / iOS | [apps/indoor-nav/](apps/indoor-nav/README.md) |
+| 语音控制（暂停） | PC 侧语音到指令原型，识别还没接 | Python | [apps/voice-control/](apps/voice-control/README.md) |
+
+所有 App 的逐按钮教程：[docs/guides/](docs/guides/)。
 
 ## 应用展示
 
@@ -143,6 +166,7 @@ OpenBene/
 ## 文档
 
 - [docs/architecture.md](docs/architecture.md) - 架构与新手入口
+- [docs/demos.md](docs/demos.md) - 可直接运行的 Demo 清单、启动命令与平台要求
 - [openbene_sdk/README.md](openbene_sdk/README.md) - SDK 文档
 - [apps/robot-app/README.md](apps/robot-app/README.md) - 导入的机器人 App 文档
 - [apps/mobile-control/releases/README.md](apps/mobile-control/releases/README.md) - Android 版本与发布说明
@@ -152,6 +176,7 @@ OpenBene/
 - [apps/zenoh-ios/README.md](apps/zenoh-ios/README.md) - iOS Zenoh SDK、验证 App 与 PC 控制台
 - [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - 为什么换、利弊与迁移步骤
 - [apps/indoor-nav/README.md](apps/indoor-nav/README.md) - Android / iOS AR 室内导航 Demo
+- [apps/follow-cam/README.md](apps/follow-cam/README.md) - 纯净跟随拍摄版（iOS），画面无框无 HUD
 - [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md) - OpenBot App 按钮逐个讲解，AI 阅读版
 - [docs/guides/](docs/guides/) - 每个 App 与 Demo 的教程索引，AI 阅读版
 - [docs/showcase/video-shooting-plan.zh-CN.md](docs/showcase/video-shooting-plan.zh-CN.md) - 四条展示视频的逐镜拍摄计划

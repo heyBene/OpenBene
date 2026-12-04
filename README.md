@@ -10,6 +10,12 @@
 
 <p align="center"><strong>Languages:</strong> English | <a href="README.zh-CN.md">Simplified Chinese</a></p>
 
+<p align="center">
+  <a href="docs/demos.md"><strong>Demos</strong></a> ·
+  <a href="docs/guides/">Guides</a> ·
+  <a href="docs/showcase/video-shooting-plan.zh-CN.md">Showcase plan</a>
+</p>
+
 <p align="center"><strong>Phone as Body, PC as Brain</strong> - a public platform-layer toolkit for OpenBot-style robots.</p>
 
 > Scope note:
@@ -29,6 +35,23 @@ OpenBene focuses on reusable platform capabilities:
 - Zenoh transport preview: Android and iOS SDKs plus a PC console for high-rate frames
 - AR indoor navigation demos for Android and iOS
 - Firmware baseline for the OpenBot chassis
+
+## Demos
+
+Jump straight into something that runs. Each entry links to the code and a walkthrough.
+Run commands and platform notes for all of them are in **[docs/demos.md](docs/demos.md)**.
+
+| Demo | What you get | Platform | Code |
+| --- | --- | --- | --- |
+| Gamepad drive | Gamepad paired to the phone, manual driving, first-person view | Android APK | [guide](docs/guides/openbot-app-beginner-guide.zh-CN.md) |
+| Phone control app | Connect, stream video and read sensors from a phone | Flutter | [apps/mobile-control/](apps/mobile-control/README.md) |
+| Robot-side app | Drive / Auto / Track modes with HUD and recording | Flutter | [apps/robot-app/](apps/robot-app/README.md) |
+| Clean follow cam | Full-screen follow for person / dog / cat, no box, no HUD | iOS 16+ | [apps/follow-cam/](apps/follow-cam/README.md) |
+| Zenoh capture | Phone RGB and depth to a PC console, recorded as MCAP | Android / iOS + PC | [apps/zenoh-android/](apps/zenoh-android/README.md), [apps/zenoh-ios/](apps/zenoh-ios/README.md) |
+| AR indoor navigation | Map planning, node-chain replay, ARKit anchors | Android / iOS | [apps/indoor-nav/](apps/indoor-nav/README.md) |
+| Voice control (paused) | PC-side voice-to-command prototype, recognition not wired yet | Python | [apps/voice-control/](apps/voice-control/README.md) |
+
+Chinese walkthroughs for every app: [docs/guides/](docs/guides/).
 
 ## App Showcase
 
@@ -237,6 +260,7 @@ OpenBene/
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md) - Canonical architecture and newcomer map
+- [docs/demos.md](docs/demos.md) - Runnable demos with launch commands and platform notes
 - [openbene_sdk/README.md](openbene_sdk/README.md) - SDK documentation
 - [apps/robot-app/README.md](apps/robot-app/README.md) - Imported robot app documentation
 - [apps/mobile-control/releases/README.md](apps/mobile-control/releases/README.md) - Android build and release notes
