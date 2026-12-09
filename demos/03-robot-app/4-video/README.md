@@ -1,36 +1,30 @@
-# 4. 视频：跟随的备用机位（V3 备用）
+# 4. 演示视频：Robot 与 Controller
 
-> 主用方案是 [`demos/04-follow-cam`](../../04-follow-cam/4-video/README.md)，画面没有框和 HUD。
-> 这个 App 的 TRACK 模式作为备用：没有可用 iPhone、或 FollowCam 没装好时用它拍。
+[![Robot 与 Controller 演示封面](robot-app-demo-cover.jpg)](robot-app-demo.mp4)
 
-## 演示录像
+点封面播放。GitHub 页面上会直接打开播放器，不需要下载。
 
-[`robot_and_controller__app_video.mp4`](robot_and_controller__app_video.mp4)
+## 视频内容
+
+同一套 App 的两个角色：装在车上的 **Robot**，拿在手里的 **Controller**。
+演示里能看到连接底盘、在 Manual 和 Auto 之间切换、Dual / Arrow / One-hand 三种控件布局，
+以及车头的实时画面和转向、后退操作。
+
+## 规格
 
 | 项目 | 值 |
 | --- | --- |
-| 内容 | Robot 角色与 Controller 角色的连接和操作演示 |
-| 规格 | 1920×1080、30fps、5 分 01 秒、约 270 MB |
-| 存储 | Git LFS（超过 GitHub 单文件 100 MB 上限，不能直接入库） |
+| 时长 | 5 分 01 秒 |
+| 分辨率 | 1920×1080 |
+| 播放文件 | `robot-app-demo.mp4`（12 MB，直接入库，网页可播放） |
+| 原始文件 | `robot_and_controller__app_video.mp4`（270 MB，Git LFS） |
 
-克隆仓库后如果只看到一个小文本文件，说明没装 Git LFS：
+## 需要原片时
+
+原始 270 MB 版本由 Git LFS 管理。克隆后如果看到的是一小段文本，执行：
 
 ```bash
 git lfs install
 git lfs pull
 ```
-
-## 用 TRACK 拍要注意
-
-| 问题 | 处理 |
-| --- | --- |
-| 画面有跟随框 | 后期裁掉，或用构图把目标放在框外 |
-| 有 HUD 读数 | 右上角 Hide 只能隐藏文字，框和底部控件还在 |
-| 和 A 机对齐 | 开拍前拍手，两台都录到 |
-
-## 镜头
-
-和 V3 一致：B 在车头 10–15cm 录主观视角，A 侧后跟拍。
-
-完整分镜见 [`docs/showcase/video-shooting-plan.zh-CN.md`](../../../docs/showcase/video-shooting-plan.zh-CN.md) 的 V3 一节。
 
