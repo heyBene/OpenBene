@@ -1,6 +1,7 @@
 # Demos
 
 > 这里是可以直接跑起来的 Demo 入口。每个 Demo 都标了平台、代码位置、教程和启动方式。
+> 第一次接触，先看 [新手从这里开始](guides/README.md)，按"你想做什么"选一条路线。
 > 拍展示视频的分镜与素材要求见 [showcase/video-shooting-plan.zh-CN.md](showcase/video-shooting-plan.zh-CN.md)。
 
 ## 一览

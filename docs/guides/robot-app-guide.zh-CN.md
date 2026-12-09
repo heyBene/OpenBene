@@ -1,126 +1,158 @@
-# 机器人端 / 手柄 App 教程（AI 阅读版）
+# 机器人端 App 教程：一台开车、一台遥控（AI 阅读版）
 
-> **文档标注：AI 阅读版。** 根据 `apps/robot-app` 的界面代码整理，界面图为示意。
 > 适用：`apps/robot-app`（`com.openbothci.robot_app`，0.1.0+1）
+> 你要花的时间：**40–60 分钟**，第一次建议两个人一起弄，或者一个人来回换手。
+> 读完这篇，你能做到：车上那台手机连上底盘，手里那台手机连上车上那台，推摇杆车会走。
 
-## 两种角色，先选对
+## 这是什么
 
-这个 App 同时能做两件事，启动后先选用哪一项：
+这个 App 一台设备能扮两个角色：
 
-| 角色 | 装在哪 | 做什么 |
+| 角色 | 装在哪 | 干什么 |
 | --- | --- | --- |
-| **Robot** | 装在**车上**的手机 | 开相机、连底盘、跑自动/跟随、把画面发给遥控端 |
-| **Controller** | 另一台手机/平板 | 当遥控器，通过蓝牙或 WiFi 连车上那台 |
+| **Robot** | 车上那台手机 | 连底盘、开相机、跑自动和跟随，把画面发给遥控端 |
+| **Controller** | 你手里那台手机或平板 | 当遥控器，通过蓝牙或 WiFi 连车上那台 |
 
-第一次启动会弹 **Quick Start Guide**，点 **Got it** 关闭即可，之后可以在设置里再看。
+它和 OpenBot 官方 App 的区别：官方 App 是一台手机又当遥控又当眼睛；这个是把"眼睛"和"手"分开，
+所以你可以站在远处看实时画面开车，也能让车上那台自己跑跟随。
 
-![界面示意图](images/robot-app.svg)
+## 做完你会看到
 
-## 一、Robot 角色
+1. Robot 那台的准备页，三行状态全是绿的。
+2. 进相机页后，DRIVE 模式下推摇杆，架空的轮子会动。
+3. Controller 那台显示已连接，推摇杆，车跟着动，画面同步。
 
-### 1. 准备页
+## 开始之前
 
-三行状态，全部变绿才能进相机：
-
-| 状态 | 含义 |
+| 你要有的东西 | 说明 |
 | --- | --- |
-| USB / BLE bridge | 底盘链路是否连上 |
-| Camera and telemetry | 相机和遥测是否初始化 |
-| Network server | 给遥控端用的服务是否起来 |
+| 两台设备 | 手机或平板都行；只有一台也能用，但只能玩 Robot 单机 |
+| 一根能传数据的 USB 线 | 底盘连车上那台手机 |
+| 两台设备在同一 WiFi（用 WiFi 遥控时） | 蓝牙遥控不需要 |
+| 小车电池有电 | 低于 6.8V 先充 |
 
-按钮：
+第一次一定把**车轮架空**，车翻过来或垫高。
 
-| 按钮 | 作用 |
-| --- | --- |
-| **Use USB** | 用数据线连底盘（推荐，稳定） |
-| **Use BLE** | 用蓝牙连底盘 |
-| **Enter Robot Camera** | 进入主界面，链路好了才亮 |
+安装方式（开发者）：在仓库里 `cd apps/robot-app` 然后 `flutter run`，分别装到两台设备。
+如果你拿到的是现成 APK，直接装即可。
 
-### 2. 主界面
+## 第 1 步：车上那台，选 Robot
 
-顶部三个模式标签：**AUTO / DRIVE / TRACK**。
+1. 打开 App。第一次会弹 **Quick Start Guide**，点 **Got it** 关掉。
+2. 在角色选择里选 **Robot**（这是默认角色）。
 
-| 模式 | 用途 |
-| --- | --- |
-| **DRIVE** | 手动/遥控驾驶，最常用 |
-| **AUTO** | AI 自动驾驶 |
-| **TRACK** | 先点选目标，再追踪 |
+**应该看到**：一个准备页，上面有三行状态，下面有三个按钮。
 
-画面上的 HUD 读数：`PING` 延迟、`SPEED` 速度、`STEERING` 转向、`REC` 录制、`SESSION` 时段、`BACKEND` 后端、`INF` 推理耗时、`LEFT/RIGHT` 左右轮、`VOLTAGE` 电压、`CONFIDENCE` 置信度、`DISTANCE` 距离。
+## 第 2 步：把底盘连到 Robot 这台
 
-底部大按钮：**START** / **STOP**；自动和追踪模式下是 **START AUTO / STOP AUTO**、**START TRACK / STOP TRACK**。
+1. 小车通电，USB 线连到这台手机。
+2. 点 **Use USB**（推荐）。没有线就点 **Use BLE**，先在系统蓝牙里配对底盘。
+3. 看三行状态：
 
-右上角可以 **Hide / Info** 切换 HUD 显示。
+| 状态 | 含义 | 变绿说明 |
+| --- | --- | --- |
+| USB / BLE bridge | 底盘链路 | 手机真的连上底盘了 |
+| Camera and telemetry | 相机和遥测 | 相机权限给了、能读到电压 |
+| Network server | 给遥控端的服务 | 可以被另一台连进来 |
 
-### 3. 设置抽屉
+**应该看到**：三行都变绿，**Enter Robot Camera** 按钮亮起。
 
-| 分区 | 内容 |
-| --- | --- |
-| Car Connection | 底盘连接状态 |
-| Controller Links | 有哪些遥控端连着 |
-| PC Status | 电脑是否连着 |
-| Collect data / Session | 数据采集与录制 |
-| Controller | `Gamepad` / `Phone` / `None` |
-| Speed mode | `Low` / `Normal` / `High` |
-| Model / Device | 模型、CPU / GPU / NNAPI |
-| Target type | Person / Dog / Cat / Bicycle / Car / Banana（仅追踪） |
+**如果不对**：
 
-## 二、Controller 角色（手柄/遥控）
+- 第一行不绿：换线；BLE 的话确认配对成功、给了"附近设备"权限。
+- 第二行不绿：给相机权限，关掉其他用相机的 App。
+- 第三行不绿：退出重进一次；确认没有别的程序占用端口。
 
-### 1. 选链路
+## 第 3 步：进相机页，架空试 DRIVE
 
-点 **Choose Link Type**：
+1. 点 **Enter Robot Camera**。
+2. 顶部标签选 **DRIVE**。
+3. 底部点 **START**。
+4. 在设置抽屉里把 **Speed mode** 设成 Low，**Controller** 设成 Phone（先用屏幕）。
+5. 屏幕上推摇杆，看轮子。
 
-| 方式 | 说明 |
-| --- | --- |
-| **Robot Phone via Bluetooth** | 蓝牙连车上那台手机，需要先在系统里配对 |
-| WebSocket | 填车上手机的地址，例如 `ws://192.168.1.23:8765`，也可以 **Scan QR Code** 扫码 |
+**应该看到**：轮子按你推的方向转；点 **STOP** 立刻停。
 
-### 2. 连接
+**如果方向反了**：先停车，检查电机线；不要靠软件硬掰。
 
-- 蓝牙：点 **Choose Robot Phone**，在列表里选车上那台。
-- WiFi：输入地址后点 **Connect**。
+## 第 4 步：手里那台，选 Controller
 
-### 3. 控制器设置
+1. 在另一台设备上打开同一个 App。
+2. 选 **Controller** 角色。
+3. 点 **Choose Link Type**，二选一：
 
-| 控件 | 作用 |
-| --- | --- |
-| **Driving Mode** | 驾驶模式 |
-| **Layout** | 控件布局预设 |
-| **Control Position** | 控件在屏幕上的位置 |
-| **Joystick** | 摇杆样式/大小 |
-| **Left Control / Right Control** | 左右控件分别设置 |
-| **Reset Both Controls** | 恢复默认 |
-| **STOP** | 立即停车 |
+| 方式 | 适合 | 怎么连 |
+| --- | --- | --- |
+| Robot Phone via Bluetooth | 两台挨得近、不想依赖 WiFi | 先在系统蓝牙里把两台配对，再点 **Choose Robot Phone** 选车上那台 |
+| WebSocket | 两台在同一 WiFi、距离远 | 填车上那台的地址，例如 `ws://192.168.1.23:8765`，或点 **Scan QR Code** 扫码 |
 
-### 4. 手柄
+地址在 Robot 那台的准备页/状态里能看到；不确定就回车上那台看一眼。
 
-实体手柄先和**这台手机**配对，再在 Controller 角色里选 `Gamepad`。手柄连的是手机，不是小车。
+## 第 5 步：连上并试车
 
-## 三、常见问题
+1. 点 **Connect**。
+2. 连上后，Robot 那台的 **Controller Links** 里会多出一条连接。
+3. 在 Controller 上先确认 **STOP** 按下去真能停。
+4. 再推摇杆，看轮子。
 
-| 现象 | 处理 |
-| --- | --- |
-| 摄像头黑屏 | 给相机权限；关掉其他占用相机的 App |
-| 底盘连不上 | USB 线要能传数据；BLE 需要位置/附近设备权限 |
-| 遥控端连不上 | 两台设备在同一 WiFi；地址和端口对；先确认 Robot 页 Network server 已启动 |
-| 车子自己动 | 立刻点 STOP；检查是否误开了 AUTO 或 TRACK |
-| 切换角色被拦 | App 会提示先停止当前运行，点 **Stop and Switch** |
+**应该看到**：画面同步、推杆车动、按 STOP 立刻停。
 
-## 上手清单
+**如果连不上**：确认两台在同一 WiFi、地址和端口对、Robot 那台的 Network server 是绿的；
+蓝牙方式确认系统里两台已经配对。
 
-1. 车上那台选 Robot，另一台选 Controller。
-2. Robot：Use USB（或 Use BLE）连底盘。
-3. 三项状态都正常后点 Enter Robot Camera。
-4. 选 DRIVE，架空，点 START 试方向。
-5. Controller：选链路（蓝牙或 WebSocket）→ 连接。
-6. 打开控制器设置，确认布局和位置，按 STOP 能停。
+## 第 6 步：停车、换角色
 
-## 真机截图清单（可选）
+- 要停：Controller 上按 **STOP**，或者 Robot 那台点 **STOP**。
+- 要换角色：App 会提示先停止当前运行，点 **Stop and Switch**。
+- 收工：先 STOP，再断开底盘、关 App。
 
-1. 角色选择页
-2. Robot 准备页（三项状态）
-3. Robot 相机页（DRIVE）
-4. Robot 设置抽屉
-5. Controller 链路选择
-6. 控制器设置页
+## 第一次成功清单
+
+- [ ] 车上那台 Robot，三行状态全绿
+- [ ] 进相机页，DRIVE + START，架空轮子会转
+- [ ] 另一台 Controller 连上（蓝牙或 WiFi）
+- [ ] 按 STOP 真能停
+- [ ] 推杆方向和轮子方向一致
+
+## 之后再玩
+
+**TRACK 跟随**：相机页顶部切 **TRACK** → 设置里选 **Target type**（Person / Dog / Cat / Bicycle / Car / Banana）→
+点画面里的目标 → 底部 **START TRACK**。第一次一定架空，手放在 STOP 上。
+
+**AUTO 自动驾驶**：切 **AUTO**，选模型和算力（CPU / GPU / NNAPI），点 **START AUTO**。车会自己开，先架空。
+
+**藏掉 HUD**：右上角 **Hide / Info** 切换。注意它只隐藏文字读数，检测框和底部控件还在。
+
+**录数据**：设置抽屉里的 **Collect data / Session**，只在 DRIVE 模式记录。
+
+## 速查表
+
+| 位置 | 控件 | 作用 |
+| --- | --- | --- |
+| 准备页 | Use USB / Use BLE | 连底盘 |
+| 准备页 | Enter Robot Camera | 三行绿了才能进 |
+| 相机页 | AUTO / DRIVE / TRACK | 三种模式 |
+| 相机页 | START / STOP | 开始 / 停车 |
+| 相机页 | Hide / Info | 隐藏读数 |
+| 设置 | Car Connection | 底盘状态 |
+| 设置 | Controller Links | 连着哪些遥控端 |
+| 设置 | PC Status | 电脑是否连着 |
+| 设置 | Controller | Gamepad / Phone / None |
+| 设置 | Speed mode | Low / Normal / High |
+| 设置 | Model / Device | 模型与 CPU / GPU / NNAPI |
+| 控制器 | Driving Mode | 驾驶模式 |
+| 控制器 | Layout / Control Position | 控件布局与位置 |
+| 控制器 | Joystick | 摇杆样式与大小 |
+| 控制器 | Reset Both Controls | 恢复默认 |
+| 控制器 | STOP | 立即停车 |
+
+## 卡住了
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 相机黑屏 | 权限或相机被占用 | 给权限、关其他相机 App |
+| 底盘连不上 | 线不行 / 没配对 | 换数据线；BLE 重新配对 |
+| 遥控端连不上 | 不同网 / 地址错 | 同一 WiFi、地址照抄、Network server 要绿 |
+| 车自己动 | 误开了 AUTO 或 TRACK | 立刻 STOP，切回 DRIVE |
+| 切角色被拦 | 还在运行 | 点 Stop and Switch |
+| 画面卡 | WiFi 差 | 靠近路由器，或改用蓝牙链路 |
