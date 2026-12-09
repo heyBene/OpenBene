@@ -62,8 +62,8 @@ flutter build apk --release
 
 **应该看到**：终端输出 `Success`，手机上自动打开 App。
 
-> 装完在系统"应用信息"里看到的版本号是 1.0.6，这是 Android 工程 `build.gradle.kts` 里写死的
-> `versionName`；功能对应 pubspec 的 1.0.8+9，不影响使用。
+> 手机 App 顶部写的是 `v1.0.8 build 2026-03-12`；Android 系统"应用信息"里的版本号是 1.0.6，
+> 这是 Android 工程 `build.gradle.kts` 里写死的 `versionName`。功能对应 pubspec 的 1.0.8+9，不影响使用。
 
 iOS 没有 APK，用 Xcode 打开 `ios/Runner.xcworkspace` 运行，第一次跑完去系统设置把 Local Network 打开。
 
@@ -88,15 +88,15 @@ iOS 没有 APK，用 Xcode 打开 `ios/Runner.xcworkspace` 运行，第一次跑
 1. 连上小车后，**Start Streaming** 才会变可点。
 2. 点它，进入相机页。
 
-**应该看到**：相机画面，右上角 **Streaming**。
+**应该看到**：相机画面，右上角显示 **Connecting**，电脑连上之后变成 **Streaming**。
 
-底部三个按钮：
+底部三个按钮，Sensors 和 Commands 右上角的红色数字是已经收到的传感器包数和指令条数：
 
 | 按钮 | 作用 |
 | --- | --- |
 | **Full** | 只看全屏画面 |
-| **Sensors** | 展开传感器（帧数、电量、加速度、陀螺仪） |
-| **Commands** | 看电脑发过来的指令 |
+| **Sensors** | 展开传感器（加速度、陀螺仪、电量、帧率），角上是收到的包数 |
+| **Commands** | 看电脑发过来的指令，角上是指令条数 |
 
 ## 第 4 步：记下 Server Address
 
