@@ -1,7 +1,8 @@
 # 4. 视频：手柄遥控 + 双视角（V1）
 
 > 完整分镜、拍摄日程和口径在 [`docs/showcase/video-shooting-plan.zh-CN.md`](../../../docs/showcase/video-shooting-plan.zh-CN.md) 的 V1 一节。
-> 另有一条 70 秒 Object Tracking 的英文配音稿：[tracking-demo-70s-en.md](tracking-demo-70s-en.md)。
+> 另有一条 70 秒 Object Tracking 的英文配音稿：[tracking-demo-70s-en.md](tracking-demo-70s-en.md)，
+> 可直接导入剪辑软件的字幕：[tracking-demo-70s-en.srt](tracking-demo-70s-en.srt)。
 
 ## 这条片要证明什么
 

@@ -1,0 +1,62 @@
+1
+00:00:00,000 --> 00:00:05,800
+First, open the official OpenBot app
+and go into Object Tracking mode.
+
+2
+00:00:06,400 --> 00:00:10,600
+This mode has built-in models
+such as YOLO,
+
+3
+00:00:10,800 --> 00:00:14,200
+and it can track a range of objects —
+
+4
+00:00:14,400 --> 00:00:18,000
+people, cats, dogs, bicycles, and more.
+
+5
+00:00:18,800 --> 00:00:23,000
+You can also set the confidence threshold,
+
+6
+00:00:23,200 --> 00:00:26,600
+for example 50% or 60%,
+
+7
+00:00:26,800 --> 00:00:31,600
+and choose between the front
+and the rear camera.
+
+8
+00:00:32,400 --> 00:00:36,600
+Once Auto mode is on, tracking begins:
+
+9
+00:00:36,800 --> 00:00:41,600
+the app automatically detects
+the target in view
+
+10
+00:00:41,800 --> 00:00:45,400
+and keeps tracking it.
+
+11
+00:00:46,200 --> 00:00:50,000
+If the chassis is connected,
+
+12
+00:00:50,200 --> 00:00:55,800
+it sends the matching motion commands
+to the chassis.
+
+13
+00:00:56,600 --> 00:01:01,800
+Next, you can see the chassis
+following the person
+
+14
+00:01:02,000 --> 00:01:07,000
+as they move, while the corresponding
+motion video is recorded.
