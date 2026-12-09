@@ -6,30 +6,30 @@
 
 ## 视频内容
 
-用官方 OpenBot App 的 Object Tracking 模式，全程由 App 自己录制，画面下方带英文旁白字幕。
+49 秒的英文讲解片，分三段：
 
-开头在 App 里打开 Object Tracking，把 Auto Mode 打开。模型下拉里能选 person、bicycle、car、
-motorcycle、airplane、bus、train、truck、boat 等类别，confidence 用加减号调，演示里用 60%；
-右上角两个图标分别切换摄像头和画面比例。
+1. **开场**（0–3 秒）：草地上小车对着前面的人，右上角小窗是手机端的实时识别框，左下角标题 `On-Device Object Tracking`。
+2. **设置五步**：Object Tracking Mode → Auto Mode → Model（内置 YOLO 等模型，人、宠物、车辆都能认）→ Confidence & Camera（置信度 50% → 60%，前后摄像头切换）→ Auto Mode & Motor Control（识别到目标就直接给底盘发运动指令）。
+3. **Live Chassis Following**：竖屏实拍，小车跟着人走，右上角是当时的实时识别画面。
 
-开跑之后，App 自动框住视野里的人：镜头贴近地面跟着车走时，右上角小窗显示识别结果
-（person 56.25% 这样的标签）。底盘连上后，车会跟着人往前走，先在走廊的水泥地上，
-再换到草地，全程和前面的人保持同一段距离。
+结尾是 OpenBot 的 logo 和仓库地址。
 
 ## 规格
 
 | 项目 | 值 |
 | --- | --- |
-| 时长 | 1 分 23 秒 |
-| 分辨率 | 720×1580（竖屏），30 fps |
+| 时长 | 49 秒 |
+| 分辨率 | 1920×1080，30 fps |
 | 播放文件 | `tracking-demo.mp4`（8 MB，直接入库，网页可播放） |
 
-GitHub 网页只预览 10 MB 以内的视频，超过就只给下载链接，所以这里的演示版压到了 8 MB。
-原片是 720×1580、60 fps、47 MB，留在本地备份，需要更高画质时再单独提供。
+GitHub 网页只预览 10 MB 以内的视频，超过就只给下载链接，所以网页版压到了 8 MB。
+原片 29.6 MB，留在本地备份。
 
 ## 字幕与旁白
 
-- 英文旁白稿：[tracking-demo-70s-en.md](tracking-demo-70s-en.md)
-- 可导入剪辑软件的字幕：[tracking-demo-70s-en.srt](tracking-demo-70s-en.srt)
+目录里还留着早先那版 83 秒竖屏片的素材：
 
-画面里已经烧了英文字幕，这两份文件是留给需要翻译或重新配音的场合用的。
+- `tracking-demo-70s-en.md`：英文旁白稿
+- `tracking-demo-70s-en.srt`：可导入剪辑软件的字幕
+
+它们对应的是旧版竖屏片，和上面这条 49 秒的片子不是同一版；这条的英文说明已经烧在画面里。
