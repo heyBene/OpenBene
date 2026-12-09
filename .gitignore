@@ -37,10 +37,10 @@ venv.bak/
 .pub-cache/
 .pub/
 .metadata
-apps/mobile-control/build/
-apps/mobile-control/android/.gradle/
-apps/mobile-control/android/app/build/
-apps/mobile-control/android/local.properties
+demos/02-mobile-control/2-app/build/
+demos/02-mobile-control/2-app/android/.gradle/
+demos/02-mobile-control/2-app/android/app/build/
+demos/02-mobile-control/2-app/android/local.properties
 
 # Xcode (LiDAR capture iOS app)
 openbene-lidar-capture-ios/**/*.xcodeproj/xcuserdata/
@@ -99,7 +99,7 @@ nerfcapture2nerf.py
 /tmp_route_planing*.txt
 
 # Release binaries should not be tracked in git
-apps/mobile-control/releases/*.apk
+demos/02-mobile-control/2-app/releases/*.apk
 
 # ROS2 / autonomy is kept local here and tracked in BeneMobility
 openbene_mobility/

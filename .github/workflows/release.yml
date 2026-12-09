@@ -43,18 +43,18 @@ jobs:
           channel: 'stable'
 
       - name: Get dependencies
-        working-directory: apps/mobile-control
+        working-directory: demos/02-mobile-control/2-app
         run: flutter pub get
 
       - name: Build APK
-        working-directory: apps/mobile-control
+        working-directory: demos/02-mobile-control/2-app
         run: flutter build apk --release
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: apps/mobile-control/build/app/outputs/flutter-apk/app-release.apk
+          path: demos/02-mobile-control/2-app/build/app/outputs/flutter-apk/app-release.apk
 
   # 创建 GitHub Release
   create-release:

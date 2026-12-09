@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Reorganized every application into `demos/<number>-<name>/`, one folder per demo, each with
+  `1-setup/`, `2-app/`, `3-docs/` and `4-video/`. Guides moved next to their app, and
+  `apps/` no longer exists.
 - Consolidated every long-lived branch into `main`. Zenoh iOS and Android transports now live in
   `apps/zenoh-ios/` and `apps/zenoh-android/` instead of feature branches, and the AR indoor
   navigation demos moved from `New demo/` to `apps/indoor-nav/` with lowercase subdirectories.

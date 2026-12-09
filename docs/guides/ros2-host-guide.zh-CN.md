@@ -79,7 +79,7 @@ flowchart TD
 
 复现第一步不是装 ROS，是确认你的手机 App 发布的是**标准 ROS 2 话题**。判断方法：App 连上后在上位机执行 `ros2 topic list | grep beneros`，能列出 `/beneros/camera/...` 等话题，`ros2 topic echo /beneros/imu/data --once` 能出数据，才算接入成功。
 
-注意：OpenBene 仓库现有的 `apps/zenoh-ios` / `apps/zenoh-android` 是**传输验证 Demo**，发的是自定义 ZPKD 封包（配套 PC 控制台），不是 ROS 消息，直接喂给 RTAB-Map 喂不进去。两条可行路线：
+注意：OpenBene 仓库现有的 `demos/05-zenoh-capture/2-app/ios` / `demos/05-zenoh-capture/2-app/android` 是**传输验证 Demo**，发的是自定义 ZPKD 封包（配套 PC 控制台），不是 ROS 消息，直接喂给 RTAB-Map 喂不进去。两条可行路线：
 
 - App 直接发布 ROS 序列化消息（与 Beneros 契约一致），上位机零桥接；
 - 或者沿用 Demo App 采集，在 PC 侧写一个桥接节点，把 ZPKD 解码成 `sensor_msgs/CompressedImage`、`sensor_msgs/Image`、`nav_msgs/Odometry`、`sensor_msgs/Imu`，再经 rmw_zenoh 发布。

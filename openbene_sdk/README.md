@@ -65,7 +65,7 @@ install app -> connect from PC -> control movement -> stream video -> collect da
 
 #### Step 1: Prepare phone and network
 
-1. Install latest mobile app from `../apps/mobile-control/releases/`.
+1. Install latest mobile app from `../demos/02-mobile-control/2-app/releases/`.
 2. Open app and keep it on the connection page.
 3. Confirm it shows `Waiting for PC...` and `Server Address: ws://<phone_ip>:8765`.
 4. Ensure phone and PC are on the same LAN.

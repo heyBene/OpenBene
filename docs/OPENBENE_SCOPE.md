@@ -7,8 +7,8 @@
 - `openbene_sdk/` core SDK
 - WebSocket / discovery / recording / sensor / video platform code
 - BLE control utilities that are generic to OpenBot / ESP32 manual control
-- `apps/mobile-control/` source code
-- `apps/robot-app/` source code
+- `demos/02-mobile-control/2-app/` source code
+- `demos/03-robot-app/2-app/` source code
 - `openbot/` firmware / hardware-side baseline
 - community / release / general platform docs
 

@@ -115,12 +115,14 @@ OpenBene/
 │   ├── examples/           # 示例代码
 │   └── tests/              # SDK 测试
 ├── openbot/                # Arduino 固件（openbot.ino）
-├── apps/                   # 所有 App 与传输原型
-│   ├── mobile-control/     # Flutter 手机端 App
-│   ├── robot-app/          # 机器人侧 Flutter App
-│   ├── indoor-nav/         # AR 室内导航 Demo
-│   ├── zenoh-android/      # Zenoh Android SDK 与验证 App
-│   └── zenoh-ios/          # Zenoh iOS SDK、验证 App 与 PC 控制台
+├── demos/                  # 每个 Demo 一个文件夹
+│   ├── 01-gamepad/         #   官方 App，手柄遥控
+│   ├── 02-mobile-control/  #   手机当桥，电脑控制
+│   ├── 03-robot-app/       #   机器人端 / 遥控端
+│   ├── 04-follow-cam/      #   纯净跟随拍摄版
+│   ├── 05-zenoh-capture/   #   Zenoh 采集与电脑端
+│   ├── 06-indoor-nav/      #   AR 室内导航
+│   └── 07-voice-control/   #   语音控制（暂停）
 └── docs/                   # 仓库级文档
 ```
 

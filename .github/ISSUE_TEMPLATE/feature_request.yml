@@ -14,9 +14,9 @@ body:
       label: Component
       options:
         - openbene_sdk (Python)
-        - apps/mobile-control (Flutter app)
-        - apps/indoor-nav (AR navigation demos)
-        - apps/zenoh-android or apps/zenoh-ios (transport prototypes)
+        - demos/02-mobile-control/2-app (Flutter app)
+        - demos/06-indoor-nav/2-app (AR navigation demos)
+        - demos/05-zenoh-capture/2-app/android or demos/05-zenoh-capture/2-app/ios (transport prototypes)
         - openbot/openbot.ino (Arduino/MCU)
         - docs
         - other

@@ -31,12 +31,12 @@
 
 | 你想做的事 | 从这里开始 | 需要多久 | 难度 |
 | --- | --- | --- | --- |
-| 第一次接触，只想让车动起来 | [OpenBot App 新手教程](openbot-app-beginner-guide.zh-CN.md) | 20–30 分钟 | ★ |
-| 用另一台手机当遥控器、看实时画面 | [机器人端 App 教程](robot-app-guide.zh-CN.md) | 40–60 分钟 | ★★ |
-| 手机连车，电脑用代码控制 | [手机端控制 App 教程](mobile-control-guide.zh-CN.md) | 30–40 分钟 | ★★ |
-| 拍"车跟着人/狗/猫走"的干净画面 | [FollowCam 教程](follow-cam-guide.zh-CN.md) | 需要先装好 App | ★★ |
-| 让车自己开到房间里 | [Android 地图版](indoor-nav-android-guide.zh-CN.md) · [Android 节点链](indoor-nav-android-arindoornav-guide.zh-CN.md) · [iOS 锚点版](indoor-nav-ios-guide.zh-CN.md) | 1–2 小时 | ★★★ |
-| 采集画面/深度，传到电脑存下来 | [Zenoh Android](zenoh-android-guide.zh-CN.md) · [Zenoh iOS](zenoh-ios-guide.zh-CN.md) | 1 小时 | ★★★ |
+| 第一次接触，只想让车动起来 | [OpenBot App 新手教程](../../demos/01-gamepad/3-docs/README.md) | 20–30 分钟 | ★ |
+| 用另一台手机当遥控器、看实时画面 | [机器人端 App 教程](../../demos/03-robot-app/3-docs/README.md) | 40–60 分钟 | ★★ |
+| 手机连车，电脑用代码控制 | [手机端控制 App 教程](../../demos/02-mobile-control/3-docs/README.md) | 30–40 分钟 | ★★ |
+| 拍"车跟着人/狗/猫走"的干净画面 | [FollowCam 教程](../../demos/04-follow-cam/3-docs/README.md) | 需要先装好 App | ★★ |
+| 让车自己开到房间里 | [Android 地图版](../../demos/06-indoor-nav/3-docs/android-map.md) · [Android 节点链](../../demos/06-indoor-nav/3-docs/android-node-chain.md) · [iOS 锚点版](../../demos/06-indoor-nav/3-docs/ios.md) | 1–2 小时 | ★★★ |
+| 采集画面/深度，传到电脑存下来 | [Zenoh Android](../../demos/05-zenoh-capture/3-docs/android.md) · [Zenoh iOS](../../demos/05-zenoh-capture/3-docs/ios.md) | 1 小时 | ★★★ |
 | 把机器人接进 ROS 2 | [ROS 2 接入流程](ros2-host-guide.zh-CN.md) | 半天以上 | ★★★★ |
 
 ## 每条路线大致长什么样
@@ -85,15 +85,15 @@
 
 | App | 位置 | 平台 | 教程 |
 | --- | --- | --- | --- |
-| OpenBot 官方 App（PWM 版） | 独立 APK `org.openbot.app.robot` | Android | [openbot-app-beginner-guide.zh-CN.md](openbot-app-beginner-guide.zh-CN.md) |
-| 手机端控制 App | `apps/mobile-control/` | Flutter（Android / iOS） | [mobile-control-guide.zh-CN.md](mobile-control-guide.zh-CN.md) |
-| 机器人端 / 手柄 App | `apps/robot-app/` | Flutter（Android / iOS） | [robot-app-guide.zh-CN.md](robot-app-guide.zh-CN.md) |
-| 纯净跟随拍摄版 | `apps/follow-cam/` | Swift + ARKit（iOS 16+） | [follow-cam-guide.zh-CN.md](follow-cam-guide.zh-CN.md) |
-| AR 锚点导航（地图版） | `apps/indoor-nav/android/` | Kotlin + ARCore | [indoor-nav-android-guide.zh-CN.md](indoor-nav-android-guide.zh-CN.md) |
-| AR 节点链导航（Android） | `apps/indoor-nav/android-arindoornav/` | Kotlin + ARCore | [indoor-nav-android-arindoornav-guide.zh-CN.md](indoor-nav-android-arindoornav-guide.zh-CN.md) |
-| AR 锚点导航（iOS） | `apps/indoor-nav/ios/` | Swift + ARKit | [indoor-nav-ios-guide.zh-CN.md](indoor-nav-ios-guide.zh-CN.md) |
-| Zenoh Android 验证 App | `apps/zenoh-android/` | Kotlin | [zenoh-android-guide.zh-CN.md](zenoh-android-guide.zh-CN.md) |
-| Zenoh iOS 验证 App | `apps/zenoh-ios/` | SwiftUI | [zenoh-ios-guide.zh-CN.md](zenoh-ios-guide.zh-CN.md) |
+| OpenBot 官方 App（PWM 版） | 独立 APK `org.openbot.app.robot` | Android | [openbot-app-beginner-guide.zh-CN.md](../../demos/01-gamepad/3-docs/README.md) |
+| 手机端控制 App | `demos/02-mobile-control/2-app/` | Flutter（Android / iOS） | [mobile-control-guide.zh-CN.md](../../demos/02-mobile-control/3-docs/README.md) |
+| 机器人端 / 手柄 App | `demos/03-robot-app/2-app/` | Flutter（Android / iOS） | [robot-app-guide.zh-CN.md](../../demos/03-robot-app/3-docs/README.md) |
+| 纯净跟随拍摄版 | `demos/04-follow-cam/2-app/` | Swift + ARKit（iOS 16+） | [follow-cam-guide.zh-CN.md](../../demos/04-follow-cam/3-docs/README.md) |
+| AR 锚点导航（地图版） | `demos/06-indoor-nav/2-app/android/` | Kotlin + ARCore | [indoor-nav-android-guide.zh-CN.md](../../demos/06-indoor-nav/3-docs/android-map.md) |
+| AR 节点链导航（Android） | `demos/06-indoor-nav/2-app/android-arindoornav/` | Kotlin + ARCore | [indoor-nav-android-arindoornav-guide.zh-CN.md](../../demos/06-indoor-nav/3-docs/android-node-chain.md) |
+| AR 锚点导航（iOS） | `demos/06-indoor-nav/2-app/ios/` | Swift + ARKit | [indoor-nav-ios-guide.zh-CN.md](../../demos/06-indoor-nav/3-docs/ios.md) |
+| Zenoh Android 验证 App | `demos/05-zenoh-capture/2-app/android/` | Kotlin | [zenoh-android-guide.zh-CN.md](../../demos/05-zenoh-capture/3-docs/android.md) |
+| Zenoh iOS 验证 App | `demos/05-zenoh-capture/2-app/ios/` | SwiftUI | [zenoh-ios-guide.zh-CN.md](../../demos/05-zenoh-capture/3-docs/ios.md) |
 | ROS 2 上位机接入 | `docs/ros2-host-guide.zh-CN.md` | Linux / Windows PC | [ros2-host-guide.zh-CN.md](ros2-host-guide.zh-CN.md) |
 
-所有 Demo 的启动方式和代码位置：[docs/demos.md](../demos.md)。
+所有 Demo 的启动方式和代码位置：[demos/README.md](../../demos/README.md)。

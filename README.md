@@ -11,7 +11,7 @@
 <p align="center"><strong>Languages:</strong> English | <a href="README.zh-CN.md">Simplified Chinese</a></p>
 
 <p align="center">
-  <a href="docs/demos.md"><strong>Demos</strong></a> ·
+  <a href="demos/README.md"><strong>Demos</strong></a> ·
   <a href="docs/guides/">Guides</a> ·
   <a href="docs/showcase/video-shooting-plan.zh-CN.md">Showcase plan</a>
 </p>
@@ -39,17 +39,17 @@ OpenBene focuses on reusable platform capabilities:
 ## Demos
 
 Jump straight into something that runs. Each entry links to the code and a walkthrough.
-Run commands and platform notes for all of them are in **[docs/demos.md](docs/demos.md)**.
+Run commands and platform notes for all of them are in **[demos/README.md](demos/README.md)**.
 
 | Demo | What you get | Platform | Code |
 | --- | --- | --- | --- |
-| Gamepad drive | Gamepad paired to the phone, manual driving, first-person view | Android APK | [guide](docs/guides/openbot-app-beginner-guide.zh-CN.md) |
-| Phone control app | Connect, stream video and read sensors from a phone | Flutter | [apps/mobile-control/](apps/mobile-control/README.md) |
-| Robot-side app | Drive / Auto / Track modes with HUD and recording | Flutter | [apps/robot-app/](apps/robot-app/README.md) |
-| Clean follow cam | Full-screen follow for person / dog / cat, no box, no HUD | iOS 16+ | [apps/follow-cam/](apps/follow-cam/README.md) |
-| Zenoh capture | Phone RGB and depth to a PC console, recorded as MCAP | Android / iOS + PC | [apps/zenoh-android/](apps/zenoh-android/README.md), [apps/zenoh-ios/](apps/zenoh-ios/README.md) |
-| AR indoor navigation | Map planning, node-chain replay, ARKit anchors | Android / iOS | [apps/indoor-nav/](apps/indoor-nav/README.md) |
-| Voice control (paused) | PC-side voice-to-command prototype, recognition not wired yet | Python | [apps/voice-control/](apps/voice-control/README.md) |
+| Gamepad drive | Gamepad paired to the phone, manual driving, first-person view | Android APK | [guide](demos/01-gamepad/3-docs/README.md) |
+| Phone control app | Connect, stream video and read sensors from a phone | Flutter | [demos/02-mobile-control/2-app/](demos/02-mobile-control/2-app/README.md) |
+| Robot-side app | Drive / Auto / Track modes with HUD and recording | Flutter | [demos/03-robot-app/2-app/](demos/03-robot-app/2-app/README.md) |
+| Clean follow cam | Full-screen follow for person / dog / cat, no box, no HUD | iOS 16+ | [demos/04-follow-cam/2-app/](demos/04-follow-cam/2-app/README.md) |
+| Zenoh capture | Phone RGB and depth to a PC console, recorded as MCAP | Android / iOS + PC | [demos/05-zenoh-capture/2-app/android/](demos/05-zenoh-capture/2-app/android/README.md), [demos/05-zenoh-capture/2-app/ios/](demos/05-zenoh-capture/2-app/ios/README.md) |
+| AR indoor navigation | Map planning, node-chain replay, ARKit anchors | Android / iOS | [demos/06-indoor-nav/2-app/](demos/06-indoor-nav/2-app/README.md) |
+| Voice control (paused) | PC-side voice-to-command prototype, recognition not wired yet | Python | [demos/07-voice-control/2-app/](demos/07-voice-control/2-app/README.md) |
 
 Chinese walkthroughs for every app: [docs/guides/](docs/guides/).
 
@@ -59,7 +59,7 @@ Chinese walkthroughs for every app: [docs/guides/](docs/guides/).
   <img alt="OpenBene app showcase" src="docs/showcase/robot_app-showcase.svg" width="100%">
 </p>
 
-This preview shows the imported robot app now living in `apps/robot-app/`:
+This preview shows the imported robot app now living in `demos/03-robot-app/2-app/`:
 
 - connection state and `Server Address`
 - live `Camera Preview`
@@ -68,21 +68,21 @@ This preview shows the imported robot app now living in `apps/robot-app/`:
 
 ## Indoor Navigation (AR)
 
-`apps/indoor-nav/` holds three phone-side demos that drive an OpenBot chassis to a fixed
+`demos/06-indoor-nav/2-app/` holds three phone-side demos that drive an OpenBot chassis to a fixed
 indoor destination. All of them share one floor map, one set of printable markers and the
 same BLE protocol, and only differ in how they locate the phone.
 
 | Variant | Path | How it navigates | Stack |
 | --- | --- | --- | --- |
-| Map-driven | `apps/indoor-nav/android/` | Imports a floor-map JSON, picks a room, plans with Dijkstra, corrects drift on every anchor sighting | Kotlin, ARCore, ML Kit |
-| Node chain | `apps/indoor-nav/android-arindoornav/` | Records a node chain on site, then replays it; single anchor plus VIO, no map | Kotlin, ARCore, Flutter shell |
-| iOS | `apps/indoor-nav/ios/` | Same map format and route planning, ARKit image anchors, plus a follow mode | Swift, ARKit, OpenBotNavKit |
+| Map-driven | `demos/06-indoor-nav/2-app/android/` | Imports a floor-map JSON, picks a room, plans with Dijkstra, corrects drift on every anchor sighting | Kotlin, ARCore, ML Kit |
+| Node chain | `demos/06-indoor-nav/2-app/android-arindoornav/` | Records a node chain on site, then replays it; single anchor plus VIO, no map | Kotlin, ARCore, Flutter shell |
+| iOS | `demos/06-indoor-nav/2-app/ios/` | Same map format and route planning, ARKit image anchors, plus a follow mode | Swift, ARKit, OpenBotNavKit |
 
-Shared assets live in `apps/indoor-nav/shared/`: the demo floor map, four printable 200 mm
+Shared assets live in `demos/06-indoor-nav/2-app/shared/`: the demo floor map, four printable 200 mm
 markers, and `navcore`, a Python reference implementation of routing, pose estimation,
 the execution state machine, following and simulation.
 
-Start with [apps/indoor-nav/README.md](apps/indoor-nav/README.md) for the map format,
+Start with [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md) for the map format,
 anchor conventions and per-platform build notes.
 
 ## Zenoh Transport (preview)
@@ -97,9 +97,9 @@ message and records the whole session to MCAP.
 
 | Piece | Location | Stack |
 | --- | --- | --- |
-| Android SDK and probe app | `apps/zenoh-android/` | Kotlin, official `zenoh-kotlin-android` 1.10.2 JNI, Android 11+ |
-| iOS SDK and demo app | `apps/zenoh-ios/` | Swift Package and SwiftUI, `zenoh-pico` 1.1.0, iOS 16+ |
-| PC console | `apps/zenoh-ios/pc` | Python 3.10+, `eclipse-zenoh`, MCAP |
+| Android SDK and probe app | `demos/05-zenoh-capture/2-app/android/` | Kotlin, official `zenoh-kotlin-android` 1.10.2 JNI, Android 11+ |
+| iOS SDK and demo app | `demos/05-zenoh-capture/2-app/ios/` | Swift Package and SwiftUI, `zenoh-pico` 1.1.0, iOS 16+ |
+| PC console | `demos/05-zenoh-capture/2-app/ios/pc` | Python 3.10+, `eclipse-zenoh`, MCAP |
 
 Both SDKs use the same keys and the same binary frames, so a single console serves
 an Android phone and an iPhone at the same time:
@@ -119,11 +119,11 @@ the console prints (for example `10.160.3.246:7447`). Start the PC side with one
 command, which launches the router, the console and the preview page:
 
 ```powershell
-apps/zenoh-ios\scripts\run-pc.cmd
+demos/05-zenoh-capture/2-app/ios\scripts\run-pc.cmd
 ```
 
 ```bash
-python apps/zenoh-ios/scripts/run_pc.py
+python demos/05-zenoh-capture/2-app/ios/scripts/run_pc.py
 ```
 
 The console serves <http://127.0.0.1:8080/> and shows:
@@ -131,7 +131,7 @@ The console serves <http://127.0.0.1:8080/> and shows:
 - a live RGB preview streamed at the arrival rate, with depth and confidence planes beside it
 - `FPS`, `MB/s`, received frames and `frame_id` gaps, so link quality is visible at a glance
 - `W A S D` to drive, `Q E` to arc, `Space` to stop; the on-screen pad and the speed / turn sliders do the same
-- `Start` / `Stop` recording, writing MCAP plus a `*.mcap.meta.json` summary into `apps/zenoh-ios/runs`
+- `Start` / `Stop` recording, writing MCAP plus a `*.mcap.meta.json` summary into `demos/05-zenoh-capture/2-app/ios/runs`
 
 To ship this inside the Flutter app, wrap the native transports behind a platform
 channel: `MethodChannel` for commands and `EventChannel` for frames.
@@ -139,17 +139,17 @@ channel: `MethodChannel` for commands and `EventChannel` for frames.
 ## Start Here
 
 - PC-side Python control: [openbene_sdk/README.md](openbene_sdk/README.md)
-- Mobile app UI: [apps/mobile-control/README.md](apps/mobile-control/README.md)
-- Imported robot app: [apps/robot-app/README.md](apps/robot-app/README.md)
-- AR indoor navigation: [apps/indoor-nav/README.md](apps/indoor-nav/README.md)
-- Beginner guide to the OpenBot app (AI reading version, Chinese): [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md)
+- Mobile app UI: [demos/02-mobile-control/2-app/README.md](demos/02-mobile-control/2-app/README.md)
+- Imported robot app: [demos/03-robot-app/2-app/README.md](demos/03-robot-app/2-app/README.md)
+- AR indoor navigation: [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md)
+- Beginner guide to the OpenBot app (AI reading version, Chinese): [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md)
 - All app guides (AI reading versions): [docs/guides/README.md](docs/guides/README.md)
 - Repo map and migration boundaries: [docs/architecture.md](docs/architecture.md)
 
 ## Workspace Areas
 
-- Mainline public surfaces: `openbene_sdk/`, `apps/`, `openbot/`, `docs/`
-- App area: `apps/` holds every runnable app and transport prototype (Flutter, Kotlin, Swift)
+- Mainline public surfaces: `openbene_sdk/`, `demos/`, `openbot/`, `docs/`
+- Demo area: `demos/` holds one folder per demo, each with setup, app, docs and video
 - Auxiliary local workspaces: `openbene_mobility/`, `openbene_local/`
 
 ## Architecture
@@ -169,11 +169,11 @@ Before you start:
 
 ### 1. Prepare the phone app
 
-If you are working from source, the existing Flutter app lives in `apps/mobile-control/`, and the imported robot app lives in `apps/robot-app/`.
+If you are working from source, the existing Flutter app lives in `demos/02-mobile-control/2-app/`, and the imported robot app lives in `demos/03-robot-app/2-app/`.
 
 If an Android build is included for your release, start here:
 
-- [apps/mobile-control/releases/README.md](apps/mobile-control/releases/README.md)
+- [demos/02-mobile-control/2-app/releases/README.md](demos/02-mobile-control/2-app/releases/README.md)
 
 Important:
 
@@ -242,40 +242,37 @@ OpenBene/
   - examples/              #   example scripts
   - tests/                 #   SDK tests
 - openbot/                 # Firmware baseline (openbot.ino)
-- apps/                    # Every app and transport prototype
-  - mobile-control/        #   Flutter mobile app (WebSocket control)
-  - robot-app/             #   Robot-side Flutter app
-  - follow-cam/            #   Clean landscape follow app for filming (iOS)
-  - indoor-nav/            #   AR indoor navigation demos
-    - android/             #     Android + ARCore, map planning
-    - android-arindoornav/ #     Android node-chain variant
-    - ios/                 #     iOS + ARKit, OpenBotNavKit
-    - shared/              #     maps, printable markers, navcore reference
-    - docs/                #     demo-specific notes
-  - zenoh-android/         #   Zenoh transport SDK, Android probe app
-  - zenoh-ios/             #   Zenoh transport SDK, iOS demo app, PC console
+- demos/                   # One folder per demo
+  - 01-gamepad/            #   Official app, gamepad driving
+  - 02-mobile-control/     #   Phone bridge for the Python SDK
+  - 03-robot-app/          #   Robot / controller Flutter app
+  - 04-follow-cam/         #   Clean follow cam for filming (iOS)
+  - 05-zenoh-capture/      #   Zenoh transport: Android, iOS, PC console
+  - 06-indoor-nav/         #   AR indoor navigation demos
+  - 07-voice-control/      #   Voice control prototype (paused)
+                           # Each demo: 1-setup / 2-app / 3-docs / 4-video
 - docs/                    # Repository-level documentation and runbooks
 ```
 
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md) - Canonical architecture and newcomer map
-- [docs/demos.md](docs/demos.md) - Runnable demos with launch commands and platform notes
+- [demos/README.md](demos/README.md) - Runnable demos with launch commands and platform notes
 - [openbene_sdk/README.md](openbene_sdk/README.md) - SDK documentation
-- [apps/robot-app/README.md](apps/robot-app/README.md) - Imported robot app documentation
-- [apps/mobile-control/releases/README.md](apps/mobile-control/releases/README.md) - Android build and release notes
+- [demos/03-robot-app/2-app/README.md](demos/03-robot-app/2-app/README.md) - Imported robot app documentation
+- [demos/02-mobile-control/2-app/releases/README.md](demos/02-mobile-control/2-app/releases/README.md) - Android build and release notes
 - [docs/WINDOWS_BLE_CONTROL_RUNBOOK.md](docs/WINDOWS_BLE_CONTROL_RUNBOOK.md) - Windows BLE control workflow
 - [docs/OPENBENE_SCOPE.md](docs/OPENBENE_SCOPE.md) - Public scope boundary
 - [docs/MOBILITY_SYNC_RULES.md](docs/MOBILITY_SYNC_RULES.md) - Rules for promoting internal mobility work into public OpenBene
-- [apps/zenoh-android/README.md](apps/zenoh-android/README.md) - Android Zenoh SDK, probe app and Windows console launcher
-- [apps/zenoh-ios/README.md](apps/zenoh-ios/README.md) - iOS Zenoh SDK, demo app and PC console
+- [demos/05-zenoh-capture/2-app/android/README.md](demos/05-zenoh-capture/2-app/android/README.md) - Android Zenoh SDK, probe app and Windows console launcher
+- [demos/05-zenoh-capture/2-app/ios/README.md](demos/05-zenoh-capture/2-app/ios/README.md) - iOS Zenoh SDK, demo app and PC console
 - [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - Why Zenoh, the tradeoffs and the migration plan
-- [apps/indoor-nav/README.md](apps/indoor-nav/README.md) - AR indoor navigation demos for Android and iOS
-- [apps/follow-cam/README.md](apps/follow-cam/README.md) - Clean full-screen follow app (person / dog / cat) for filming
-- [docs/guides/openbot-app-beginner-guide.zh-CN.md](docs/guides/openbot-app-beginner-guide.zh-CN.md) - OpenBot app button-by-button guide, AI reading version (Chinese)
+- [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md) - AR indoor navigation demos for Android and iOS
+- [demos/04-follow-cam/2-app/README.md](demos/04-follow-cam/2-app/README.md) - Clean full-screen follow app (person / dog / cat) for filming
+- [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md) - OpenBot app button-by-button guide, AI reading version (Chinese)
 - [docs/guides/](docs/guides/) - Guides for every app and demo, AI reading versions (Chinese)
 - [docs/showcase/video-shooting-plan.zh-CN.md](docs/showcase/video-shooting-plan.zh-CN.md) - Shot-by-shot plan for the four showcase videos (Chinese)
-- [apps/voice-control/README.md](apps/voice-control/README.md) - Standalone PC-side voice control project
+- [demos/07-voice-control/2-app/README.md](demos/07-voice-control/2-app/README.md) - Standalone PC-side voice control project
 - [docs/product/](docs/product/) - RTR product brief, positioning, and fleet roadmap
 - [docs/BRANCH_CONSOLIDATION_PLAN.md](docs/BRANCH_CONSOLIDATION_PLAN.md) - How the branches were merged into one layout
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - Compatibility pointer

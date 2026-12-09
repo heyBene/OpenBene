@@ -373,9 +373,9 @@ format(1) | payload_length(4) | jpeg_payload
 | `openbene_sdk/src/openbene/openbene.py` | 通过工厂选择 transport，保持公开 API | 中 |
 | `openbene_sdk/src/openbene/video.py` | 支持二进制帧和时间戳丢弃 | 中 |
 | `openbene_sdk/src/openbene/sensors.py` | 解析新的遥测 key 和消息格式 | 中 |
-| `apps/mobile-control/lib/services/network_service.dart` | 拆分传输层，解除单客户端限制 | 高 |
-| `apps/mobile-control/lib/services/camera_service.dart` | 输出二进制帧而非 Base64 JSON | 中 |
-| `apps/robot-app/lib/services/` | 同步传输适配和回退逻辑 | 高 |
+| `demos/02-mobile-control/2-app/lib/services/network_service.dart` | 拆分传输层，解除单客户端限制 | 高 |
+| `demos/02-mobile-control/2-app/lib/services/camera_service.dart` | 输出二进制帧而非 Base64 JSON | 中 |
+| `demos/03-robot-app/2-app/lib/services/` | 同步传输适配和回退逻辑 | 高 |
 | Android/iOS 原生目录 | Zenoh 绑定、权限、打包和生命周期 | 高 |
 | `docs/`、README、CHANGELOG | 协议、部署和兼容说明 | 低 |
 
