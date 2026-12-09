@@ -125,6 +125,16 @@ ros2 run rmw_zenoh_cpp rmw_zenohd    # 监听 TCP 7447
 
 **时间同步**：手机和上位机是两个时钟域，所有时间戳判断（数据是否过期、RGB 和深度是否配对）都依赖统一时钟。做法：一个常驻时间同步服务，周期性对齐手机与上位机时钟并记录 RTT 和不确定度。当同步无效时要能在诊断里报出来——我们历史上出现过时钟无效后图像链路掉到 0.5 Hz 而里程计正常的故障，症状非常有迷惑性，根因是时间戳不可信。
 
+### 时间同步的降级路径（分两段推进）
+
+时间同步服务是最容易拖慢复现进度的一环，别让它卡住整条链路。按两段推进：
+
+**第一段：先跑通不用 IMU 的 RGB-D 链路。** 建图时用 `use_imu:=false`，只依赖 RGB-D 配准和外部里程计。RTAB-Map 对图像用近似同步即可工作，你可以在这段里验证：话题频率、图像/深度配对、地图能否正常累积。验收：走一圈能闭合，地图无明显漂移；`ros2 topic hz` 达标；`ros2 topic echo /beneros/odom --once` 时间戳单调递增。
+
+**第二段：接入时钟同步后打开 IMU。** 同步服务的判据是 RTT 和不确定度都低于阈值，而不是"服务在跑"。打开 IMU 后重新核对：IMU 频率 ≥ 50 Hz、时间戳年龄 < 0.2 s、地图没有因为姿态融合变差。诊断里必须能看到时钟状态字段，同步失效时能触发降级或暂停建图。
+
+在两段之间，如果发现图像链路频率异常但 odom 正常，先怀疑时间戳而不要动传感器参数——这正是我们踩过的坑。
+
 ## 4. 阶段三：传感器端接入（数据契约）
 
 手机 App 要发布的数据清单如下。这张表是整个系统的接口地基，建议原样冻结进你和 App 的契约文档：
@@ -220,6 +230,39 @@ ros2 bag record -a -s mcap -o ~/rosbags/run1
 **定位模式**：复用建图阶段的 `.db`，以 localization 模式启动 RTAB-Map，不再更新地图。注意区分两个就绪信号：标定 ready 只说明地板/外参可用，**重定位成功**要看内点匹配——只看前者会带着错误位姿去导航。
 
 **Nav2**：在定位之上叠加。要重做的参数：机器人 footprint 和 inflation（按你的车体尺寸）、最大速度/加速度（按底盘实际能力限幅）。契约上：`/cmd_vel` Best Effort 10–20 Hz 稳定发布；执行层带超时停车（Beneros 用 300 ms，OpenBot 标准固件是 0.5 s 无指令自动停车，按你实际烧录的固件对齐）。
+
+**Nav2 参数骨架**：只需要改下面这几块，其余用 `nav2_bringup` 的默认值。数值是小型两轮底盘的保守起点，按你实测的尺寸和速度替换：
+
+```yaml
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: base_footprint
+
+controller_server:
+  ros__parameters:
+    controller_frequency: 10.0
+    FollowPath:
+      max_vel_x: 0.15          # 先给底盘最大速度的一半，跑稳再提
+      max_vel_theta: 0.8
+      acc_lim_x: 0.3
+      acc_lim_theta: 1.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      robot_radius: 0.12       # 车体最大外接圆半径 + 约 2 cm 余量
+      inflation_radius: 0.25
+      update_frequency: 5.0
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      robot_radius: 0.12
+      inflation_radius: 0.35
+```
+
+启动方式：`ros2 launch nav2_bringup navigation_launch.py params_file:=my_nav2.yaml`。先用 RViz/Foxglove 发一个很近的目标点（1 米内、无遮挡）验证闭环，再逐步放远。`robot_radius` 填小了会擦墙，填大了会进不了门——这两个数字值得实测一次。
 
 如果任务里有厘米级对准需求（比如充电回充对接），在 Nav2 到达预定点之后叠加一个 AprilTag 2 检测器做末段视觉锚定，比单纯依赖 SLAM 位姿可靠得多。检测节点由任务流程统一管理，不要手动起第二个同名实例。
 
