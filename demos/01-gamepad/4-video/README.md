@@ -1,34 +1,32 @@
-# 4. 视频：手柄遥控 + 双视角（V1）
+# 4. 演示视频：Object Tracking
 
-> 完整分镜、拍摄日程和口径在 [`docs/showcase/video-shooting-plan.zh-CN.md`](../../../docs/showcase/video-shooting-plan.zh-CN.md) 的 V1 一节。
-> 另有一条 70 秒 Object Tracking 的英文配音稿：[tracking-demo-70s-en.md](tracking-demo-70s-en.md)，
-> 可直接导入剪辑软件的字幕：[tracking-demo-70s-en.srt](tracking-demo-70s-en.srt)。
+[![Object Tracking 演示封面](tracking-demo-cover.jpg)](tracking-demo.mp4)
 
-## 这条片要证明什么
+点封面播放。GitHub 页面上会直接打开播放器，不需要下载。
 
-拿起手柄就能开，车头视角和第三人称画面同步。30–45 秒，16:9 + 9:16。
+## 视频内容
 
-## 机位
+用官方 OpenBot App 的 Object Tracking 模式，全程由 App 自己录制，画面下方带英文旁白字幕。
 
-| 机位 | 设备 | 用哪个 App | 拍什么 |
-| --- | --- | --- | --- |
-| A 主画面 | 摄影师手机 | 系统相机 | 手柄特写、拉远、低机位跟拍、收尾 |
-| B 车上机 | 车上手机 | OpenBot PWM v0.9.0-PWM.1 + 系统录屏 | 车头第一视角，做分屏/画中画 |
+开头在 App 里打开 Object Tracking，把 Auto Mode 打开。模型下拉里能选 person、bicycle、car、
+motorcycle、airplane、bus、train、truck、boat 等类别，confidence 用加减号调，演示里用 60%；
+右上角两个图标分别切换摄像头和画面比例。
 
-## 镜头
+开跑之后，App 自动框住视野里的人：镜头贴近地面跟着车走时，右上角小窗显示识别结果
+（person 56.25% 这样的标签）。底盘连上后，车会跟着人往前走，先在走廊的水泥地上，
+再换到草地，全程和前面的人保持同一段距离。
 
-| 镜号 | 时长 | 拍摄端 | 画面 |
-| --- | --- | --- | --- |
-| 1 | 0–2s | A | 手握手柄，拇指推摇杆，指示灯亮 |
-| 2 | 2–5s | A | 后拉露出草地上的小车 |
-| 3 | 5–9s | A | 离地 10–15cm 跟拍，车轮压过草叶 |
-| 4 | 9–14s | A + B 录屏 | 分屏：主画面 2/3、车视角 1/3 |
-| 5 | 14–18s | A + B 录屏 | 画中画：车视角缩右下 1/4 |
-| 6 | 18–21s | A | 车停下，留白给 logo |
+## 规格
 
-## 拍摄要点
+| 项目 | 值 |
+| --- | --- |
+| 时长 | 1 分 23 秒 |
+| 分辨率 | 720×1580（竖屏） |
+| 播放文件 | `tracking-demo.mp4`（18 MB，直接入库，网页可播放） |
 
-- 手柄走蓝牙连 B，底盘走 USB 连 B，两条通道不冲突。
-- 每条开拍前拍一下手，A 和 B 都录到，后期对齐。
-- B 开勿扰，关通知横幅，录屏 1080p30。
+## 字幕与旁白
 
+- 英文旁白稿：[tracking-demo-70s-en.md](tracking-demo-70s-en.md)
+- 可导入剪辑软件的字幕：[tracking-demo-70s-en.srt](tracking-demo-70s-en.srt)
+
+画面里已经烧了英文字幕，这两份文件是留给需要翻译或重新配音的场合用的。
