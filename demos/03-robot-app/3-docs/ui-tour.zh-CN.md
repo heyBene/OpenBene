@@ -88,6 +88,34 @@
 
 三种模式共用同一个 START / STOP，切换前会先停车，避免一边导航一边被手动指令打断。
 
+## 视频里的实际操作
+
+下面三张是从演示视频里截的静止画面，分别对应 Robot 的 TRACK、Controller 的布局设置和 One Hand 的实际驾驶。
+
+### Robot 选了 TRACK，中间就是车头视角
+
+![Robot 模式选中 TRACK](images/frame-robot-track.jpg)
+
+上方状态条是蓝牙、USB、电量，右边 Info；底部三个标签里 TRACK 高亮，下面是 START TRACK。
+这张截图里还没连底盘，所以电量显示 0%，连上之后这里会有读数。
+
+### Controller 的三种布局
+
+![Controller 布局设置](images/frame-controller-layouts.jpg)
+
+设置面板第一行是 **Dual / Arrow / One Hand** 三种布局。下面是 Control Position：
+左右控件各有上下左右的偏移按钮和 Reset，右下角可以一次重置两个控件。
+手指够不到、或者习惯把摇杆放高一点，就在这里挪。
+
+### One Hand 模式实际驾驶
+
+![One Hand 布局实拍](images/frame-onehand-live.jpg)
+
+上方 **WS Linked** 表示 Wi-Fi 已连，中间是车头实时画面，下面是单摇杆；顶部的红色计时条是录屏状态。
+这就是一只手拿手机、拇指放在下方摇杆上开车的样子。
+
+> 截图取自演示视频，已裁掉画面里的字幕区域。
+
 ## 为什么界面是这样
 
 这一版不是随便简化，三条结论来自 20 份问卷和 4 次访谈：
