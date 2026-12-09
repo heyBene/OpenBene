@@ -3,6 +3,23 @@
 > 主用方案是 [`demos/04-follow-cam`](../../04-follow-cam/4-video/README.md)，画面没有框和 HUD。
 > 这个 App 的 TRACK 模式作为备用：没有可用 iPhone、或 FollowCam 没装好时用它拍。
 
+## 演示录像
+
+[`robot_and_controller__app_video.mp4`](robot_and_controller__app_video.mp4)
+
+| 项目 | 值 |
+| --- | --- |
+| 内容 | Robot 角色与 Controller 角色的连接和操作演示 |
+| 规格 | 1920×1080、30fps、5 分 01 秒、约 270 MB |
+| 存储 | Git LFS（超过 GitHub 单文件 100 MB 上限，不能直接入库） |
+
+克隆仓库后如果只看到一个小文本文件，说明没装 Git LFS：
+
+```bash
+git lfs install
+git lfs pull
+```
+
 ## 用 TRACK 拍要注意
 
 | 问题 | 处理 |
