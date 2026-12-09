@@ -75,6 +75,19 @@ flowchart TD
 
 **版本配套原则**：上位机栈、手机 App、底盘固件是一个三件套，接口语义必须配套。升级其中一个时要确认和另外两个的话题、字段、时间戳语义仍然一致。这是整个项目里最容易踩的坑——我们自己的历史里就出现过因为 App 版本和文档基线不一致而误判数据能力的情况。
 
+### 复现前检查：App 端必须"说 ROS 语言"
+
+复现第一步不是装 ROS，是确认你的手机 App 发布的是**标准 ROS 2 话题**。判断方法：App 连上后在上位机执行 `ros2 topic list | grep beneros`，能列出 `/beneros/camera/...` 等话题，`ros2 topic echo /beneros/imu/data --once` 能出数据，才算接入成功。
+
+注意：OpenBene 仓库现有的 `apps/zenoh-ios` / `apps/zenoh-android` 是**传输验证 Demo**，发的是自定义 ZPKD 封包（配套 PC 控制台），不是 ROS 消息，直接喂给 RTAB-Map 喂不进去。两条可行路线：
+
+- App 直接发布 ROS 序列化消息（与 Beneros 契约一致），上位机零桥接；
+- 或者沿用 Demo App 采集，在 PC 侧写一个桥接节点，把 ZPKD 解码成 `sensor_msgs/CompressedImage`、`sensor_msgs/Image`、`nav_msgs/Odometry`、`sensor_msgs/Imu`，再经 rmw_zenoh 发布。
+
+**感知能力门槛**：RGB-D 主链需要 iPhone/iPad（ARKit LiDAR 提供深度、VIO 提供里程计）。OpenBot 走 Android 时只有 RGB + IMU，没有深度和 VIO——要在 RTAB-Map 里换单目或双目模式（精度和尺度都会变），或者外接深度相机。这是复现前要定下的架构选择。
+
+**端口清单**：上位机放行 TCP 7447（Zenoh）和 8765（Foxglove）；Windows 主机记得检查防火墙；底盘走 WiFi 路径还要放行 UDP 8888。手机和上位机必须同网段。
+
 ## 2. 阶段一：上位机装好 ROS 2 环境
 
 按你的系统二选一。
@@ -82,6 +95,14 @@ flowchart TD
 **Ubuntu 24.04 路线**：用 apt 装官方 Jazzy 包，至少包含：`ros-jazzy-ros-base`、`ros-jazzy-rmw-zenoh-cpp`、`ros-jazzy-rtabmap-ros`、`ros-jazzy-foxglove-bridge`、`ros-jazzy-image-transport`、`ros-jazzy-nav2-*`（做导航时）。国内网络建议配镜像源。
 
 **macOS（Apple Silicon）路线**：apt 不可用，用 [RoboStack](https://robostack.github.io)（conda-forge 的 ROS 发行版）装 Jazzy，我们验证过的环境是 macOS 15 / arm64 / Python 3.12 / Nav2 1.3.12。conda 装完后同样有完整的 `ros2` 命令行和包体系。
+
+```bash
+mamba create -n ros2-jazzy -c conda-forge -c robostack-jazzy \
+  ros-jazzy-ros-base ros-jazzy-rmw-zenoh-cpp ros-jazzy-rtabmap-ros \
+  ros-jazzy-foxglove-bridge ros-jazzy-image-transport \
+  ros-jazzy-nav2-bringup ros-jazzy-rosbag2-storage-mcap
+mamba activate ros2-jazzy
+```
 
 装完验收：新开终端 `ros2 --help` 能出帮助，`RMW_IMPLEMENTATION=rmw_zenoh_cpp ros2 topic list` 不报错。
 
@@ -92,6 +113,13 @@ flowchart TD
 这一层要解决三件事。
 
 **路由器**：上位机上起一个 Zenoh 路由器监听 TCP 7447，所有设备连它。要点：整个系统只需要一个路由器实例，重复启动会在报错里看到 `Address already in use`——那不代表数据没通。用 flock 之类的文件锁做单实例保护，终端关闭时自动清理退出。
+
+```bash
+export ROS_DOMAIN_ID=0
+export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+ros2 run rmw_zenoh_cpp rmw_zenohd    # 监听 TCP 7447
+# 验活：ss -ltn | grep 7447    （Windows: netstat -ano | findstr 7447）
+```
 
 **RMW 切换**：所有参与进程统一 `export RMW_IMPLEMENTATION=rmw_zenoh_cpp` 和 `export ROS_DOMAIN_ID=0`，写进 `.bashrc`。任何一边忘了切，就会出现「话题存在但互相收不到」的经典故障。
 
@@ -129,11 +157,34 @@ flowchart TD
 - **坐标系**：ROS 惯例 Z-up；光学 frame 的 z 朝前。手机内部是 Y-up，`base_link`（Y-up）到 `base_footprint`（Z-up）之间用一条标定好的静态 TF 转换，并且保证 `base_link→base_footprint` 只有一个发布者。
 - **产出**：建图结束时导出 `map.pgm/map.yaml` 和 RTAB-Map 数据库 `.db`——数据库是后面定位模式的输入，比 pgm 重要。
 
+**话题重映射**：RTAB-Map 默认订阅 `rgb/image` 这类通用名，App 发的是带命名空间的话题，必须逐条重映射：
+
+| RTAB-Map 输入 | 重映射到 |
+|---|---|
+| `rgb/image` | `/beneros/camera/wide/image_raw`（republish 解压后） |
+| `rgb/camera_info` | `/beneros/camera/wide/camera_info` |
+| `depth/image` | `/beneros/camera/depth/image` |
+| `depth/camera_info` | `/beneros/camera/depth/camera_info` |
+| `odom` | `/beneros/odom` |
+| `imu` | `/beneros/imu/data` |
+
+解压 relay 一键式写法：
+
+```bash
+ros2 run image_transport republish compressed raw --ros-args \
+  -r in/compressed:=/beneros/camera/wide/image_raw/compressed \
+  -r out:=/beneros/camera/wide/image_raw
+```
+
 验收：RTAB-Map 日志无输入超时告警，地图在 Foxglove 里随走随更新，闭环处无明显漂移。
 
 ## 6. 阶段五：可视化（Foxglove）
 
 上位机起 `foxglove-bridge`（WS 端口 8765），任何同网段设备打开 Foxglove Studio 连 `ws://<上位机IP>:8765`，配 Map / TF / Image 面板即可实时看到建图过程。
+
+```bash
+ros2 run foxglove_bridge foxglove_bridge --ros-args -p port:=8765
+```
 
 一个算力取舍的经验：在线建图时如果要保建图帧率，可以暂时不开 Foxglove；需要边看边建就接受频率略降。两者抢 CPU 的症状是图像频率先掉，排查时别误判成传感器问题。
 
@@ -158,11 +209,17 @@ ros2 topic echo /diagnostics --once
 
 **建立回归基准**：录一段 MCAP bag（`ros2 bag record -a`，≥ 60 s），之后每次改配置，用 `ros2 bag play <bag> --clock` 回放喂给 RTAB-Map，对比建图结果。这能把「我的改动有没有让建图变差」变成可重复验证的问题，而不是每次都推车实测。
 
+录 MCAP 需要 `ros-jazzy-rosbag2-storage-mcap`（apt/conda 同名包装上即可），录制命令：
+
+```bash
+ros2 bag record -a -s mcap -o ~/rosbags/run1
+```
+
 ## 8. 阶段七：从建图到定位与导航（进阶）
 
 **定位模式**：复用建图阶段的 `.db`，以 localization 模式启动 RTAB-Map，不再更新地图。注意区分两个就绪信号：标定 ready 只说明地板/外参可用，**重定位成功**要看内点匹配——只看前者会带着错误位姿去导航。
 
-**Nav2**：在定位之上叠加。要重做的参数：机器人 footprint 和 inflation（按你的车体尺寸）、最大速度/加速度（按底盘实际能力限幅）。契约上：`/cmd_vel` Best Effort 10–20 Hz 稳定发布；执行层带超时停车（我们用 300 ms 无更新即停车，Nav2 停发时底盘必须自己刹住）。
+**Nav2**：在定位之上叠加。要重做的参数：机器人 footprint 和 inflation（按你的车体尺寸）、最大速度/加速度（按底盘实际能力限幅）。契约上：`/cmd_vel` Best Effort 10–20 Hz 稳定发布；执行层带超时停车（Beneros 用 300 ms，OpenBot 标准固件是 0.5 s 无指令自动停车，按你实际烧录的固件对齐）。
 
 如果任务里有厘米级对准需求（比如充电回充对接），在 Nav2 到达预定点之后叠加一个 AprilTag 2 检测器做末段视觉锚定，比单纯依赖 SLAM 位姿可靠得多。检测节点由任务流程统一管理，不要手动起第二个同名实例。
 
@@ -177,6 +234,8 @@ ros2 topic echo /diagnostics --once
 **路径 A：micro-ROS（推荐，这套流程的主用路径）**。底盘 ESP32 跑 micro-ROS 固件接入家庭 WiFi，上位机起 micro-ROS Agent（UDP 8888，Fast DDS）。下行 `/cmd_vel` 直达底盘，上行遥测（电池、编码器、安全状态、心跳）完整回传，适合做导航。我们还在固件里做了自动配网：通过 BLE 把 WiFi 凭据写进底盘，免手动配网。
 
 **路径 B：手机 App 中转 BLE**。上位机把 `/cmd_vel` 经 Zenoh 发给手机 App，App 转成蓝牙指令驱动底盘。优点是零配置；缺点是多一跳、带宽窄、遥测能力有限，适合演示和遥控。
+
+OpenBot 标准固件的速度指令是 BLE 字符串 `c<左>,<右>`（-1 到 1 归一化），所以这条路径需要在主机侧加一个小转换节点：`geometry_msgs/Twist` → 左右轮速 → `c<l,r>` 字符串再经 Zenoh 发给 App。转换时注意电机方向（一侧常反装）和轮距换算。
 
 无论哪条路径，固件侧要有三条安全语义：`/cmd_vel` 超时停车（看门狗）；零速保活（连接建立但未给速度时持续发 0，保证反馈链路可被持续采样）；停车要有**回执确认**（我们定义 `stopped_feedback_confirmed`）——程序退出不等于车真的停了。
 
