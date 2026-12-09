@@ -40,7 +40,7 @@ OpenBene 主要提供这些能力：
 
 | Demo | 你能看到什么 | 平台 | 代码 |
 | --- | --- | --- | --- |
-| 手柄遥控 | 手柄直连手机，手动开小车，车头第一视角 | Android APK | [教程](demos/01-gamepad/3-docs/README.md) |
+| 手柄遥控 | 手柄直连手机，手动开小车，车头第一视角 | Android / iOS（官方 App） | [教程](demos/01-gamepad/3-docs/README.md) |
 | 手机控制 App | 手机连小车、推流、看传感器 | Flutter | [demos/02-mobile-control/2-app/](demos/02-mobile-control/2-app/README.md) |
 | 机器人端 App | Drive / Auto / Track 三种模式，带 HUD 和录制 | Flutter | [demos/03-robot-app/2-app/](demos/03-robot-app/2-app/README.md) |
 | 纯净跟随拍摄版 | 横屏全屏跟人 / 狗 / 猫，无框无 HUD | iOS 16+ | [demos/04-follow-cam/2-app/](demos/04-follow-cam/2-app/README.md) |

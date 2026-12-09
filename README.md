@@ -43,7 +43,7 @@ Run commands and platform notes for all of them are in **[demos/README.md](demos
 
 | Demo | What you get | Platform | Code |
 | --- | --- | --- | --- |
-| Gamepad drive | Gamepad paired to the phone, manual driving, first-person view | Android APK | [guide](demos/01-gamepad/3-docs/README.md) |
+| Gamepad drive | Gamepad paired to the phone, manual driving, first-person view | Android / iOS (official app) | [guide](demos/01-gamepad/3-docs/README.md) |
 | Phone control app | Connect, stream video and read sensors from a phone | Flutter | [demos/02-mobile-control/2-app/](demos/02-mobile-control/2-app/README.md) |
 | Robot-side app | Drive / Auto / Track modes with HUD and recording | Flutter | [demos/03-robot-app/2-app/](demos/03-robot-app/2-app/README.md) |
 | Clean follow cam | Full-screen follow for person / dog / cat, no box, no HUD | iOS 16+ | [demos/04-follow-cam/2-app/](demos/04-follow-cam/2-app/README.md) |

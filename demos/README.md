@@ -15,7 +15,7 @@
 
 | Demo | 一句话 | 平台 | 准备 | 代码 | 教程 | 拍摄 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 手柄遥控 | 手柄直连手机，手动开小车 | Android APK | [1-setup](01-gamepad/1-setup/README.md) | [2-app](01-gamepad/2-app/README.md) | [3-docs](01-gamepad/3-docs/README.md) | [4-video](01-gamepad/4-video/README.md) |
+| 01 手柄遥控 | 手柄直连手机，手动开小车 | Android / iOS（官方 App） | [1-setup](01-gamepad/1-setup/README.md) | [2-app](01-gamepad/2-app/README.md) | [3-docs](01-gamepad/3-docs/README.md) | [4-video](01-gamepad/4-video/README.md) |
 | 02 手机控制 | 手机当桥，电脑用代码开车 | Flutter | [1-setup](02-mobile-control/1-setup/README.md) | [2-app](02-mobile-control/2-app/README.md) | [3-docs](02-mobile-control/3-docs/README.md) | [4-video](02-mobile-control/4-video/README.md) |
 | 03 机器人端 | Robot / Controller 双角色，Drive/Auto/Track | Flutter | [1-setup](03-robot-app/1-setup/README.md) | [2-app](03-robot-app/2-app/README.md) | [3-docs](03-robot-app/3-docs/README.md) | [4-video](03-robot-app/4-video/README.md) |
 | 04 纯净跟随 | 横屏全屏跟人/狗/猫，无框无 HUD | iOS | [1-setup](04-follow-cam/1-setup/README.md) | [2-app](04-follow-cam/2-app/README.md) | [3-docs](04-follow-cam/3-docs/README.md) | [4-video](04-follow-cam/4-video/README.md) |
