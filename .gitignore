@@ -91,6 +91,7 @@ outputs/
 tmp/
 openbene_local/
 openbene_sdk/src/openbene/captured_data/
+openbene_sdk/examples/demo_data/
 
 # Local experimentation / one-off tools
 nerf_capture_receiver/
