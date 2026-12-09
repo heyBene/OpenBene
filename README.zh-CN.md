@@ -133,7 +133,7 @@ python demos/05-zenoh-capture/2-app/ios/scripts/run_pc.py
 - 手机端 UI：[demos/02-mobile-control/2-app/README.md](demos/02-mobile-control/2-app/README.md)
 - 导入的机器人 App：[demos/03-robot-app/2-app/README.md](demos/03-robot-app/2-app/README.md)
 - AR 室内导航：[demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md)
-- OpenBot App 新手图文教程（AI 阅读版）：[demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md)
+- OpenBot 入门图文教程：从开箱到用手柄开动：[demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md)
 - 全部 App 教程（AI 阅读版）：[docs/guides/README.md](docs/guides/README.md)
 - 仓库地图与边界：[docs/architecture.md](docs/architecture.md)
 
@@ -175,7 +175,7 @@ OpenBene/
 - [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - 为什么换、利弊与迁移步骤
 - [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md) - Android / iOS AR 室内导航 Demo
 - [demos/04-follow-cam/2-app/README.md](demos/04-follow-cam/2-app/README.md) - 纯净跟随拍摄版（iOS），画面无框无 HUD
-- [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md) - OpenBot App 按钮逐个讲解，AI 阅读版
+- [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md) - 开箱、充电、固件、连接、运动测试、手柄，六个图文步骤
 - [docs/guides/](docs/guides/) - 每个 App 与 Demo 的教程索引，AI 阅读版
 - [docs/showcase/video-shooting-plan.zh-CN.md](docs/showcase/video-shooting-plan.zh-CN.md) - 四条展示视频的逐镜拍摄计划
 - [demos/07-voice-control/2-app/README.md](demos/07-voice-control/2-app/README.md) - 独立的 PC 端语音控制项目

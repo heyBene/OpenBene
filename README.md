@@ -142,7 +142,7 @@ channel: `MethodChannel` for commands and `EventChannel` for frames.
 - Mobile app UI: [demos/02-mobile-control/2-app/README.md](demos/02-mobile-control/2-app/README.md)
 - Imported robot app: [demos/03-robot-app/2-app/README.md](demos/03-robot-app/2-app/README.md)
 - AR indoor navigation: [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md)
-- Beginner guide to the OpenBot app (AI reading version, Chinese): [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md)
+- Beginner walkthrough from unboxing to gamepad driving (Chinese, with photos): [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md)
 - All app guides (AI reading versions): [docs/guides/README.md](docs/guides/README.md)
 - Repo map and migration boundaries: [docs/architecture.md](docs/architecture.md)
 
@@ -269,7 +269,7 @@ OpenBene/
 - [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - Why Zenoh, the tradeoffs and the migration plan
 - [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md) - AR indoor navigation demos for Android and iOS
 - [demos/04-follow-cam/2-app/README.md](demos/04-follow-cam/2-app/README.md) - Clean full-screen follow app (person / dog / cat) for filming
-- [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md) - OpenBot app button-by-button guide, AI reading version (Chinese)
+- [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md) - Six illustrated steps from unboxing to gamepad driving (Chinese)
 - [docs/guides/](docs/guides/) - Guides for every app and demo, AI reading versions (Chinese)
 - [docs/showcase/video-shooting-plan.zh-CN.md](docs/showcase/video-shooting-plan.zh-CN.md) - Shot-by-shot plan for the four showcase videos (Chinese)
 - [demos/07-voice-control/2-app/README.md](demos/07-voice-control/2-app/README.md) - Standalone PC-side voice control project
