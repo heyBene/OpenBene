@@ -1,5 +1,7 @@
 # 4. 视频：数据采集 → 电脑（V2）
 
+> 选题说明：[topic.zh-CN.md](topic.zh-CN.md)
+
 > 完整分镜见 [`docs/showcase/video-shooting-plan.zh-CN.md`](../../../docs/showcase/video-shooting-plan.zh-CN.md) 的 V2 一节。
 
 ## 这条片要证明什么
