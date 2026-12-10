@@ -69,6 +69,13 @@ iOS 没有 APK，用 Xcode 打开 `ios/Runner.xcworkspace` 运行，第一次跑
 
 ## 第 2 步：手机连上小车
 
+打开 App，首页长这样：
+
+![手机首页](images/app-home.jpg)
+
+上半部分是电脑连接状态和 Server Address（电脑要连的地址），下半部分 **OpenBot Connection** 是手机到小车：
+选 USB 或 Bluetooth，再点 Connect。
+
 1. 小车通电，USB 线连到手机；没有线就选 **Bluetooth**。
 2. 选 **USB** 或 **Bluetooth**。
 3. 点 **Connect**。
@@ -89,6 +96,8 @@ iOS 没有 APK，用 Xcode 打开 `ios/Runner.xcworkspace` 运行，第一次跑
 2. 点它，进入相机页。
 
 **应该看到**：相机画面，右上角显示 **Connecting**，电脑连上之后变成 **Streaming**。
+
+![手机相机页](images/camera-page.jpg)
 
 底部三个按钮，Sensors 和 Commands 右上角的红色数字是已经收到的传感器包数和指令条数：
 
@@ -144,7 +153,9 @@ python full_demo.py
 - 弹出 **OpenBene Live View** 窗口，里面是车上的实时画面，角上叠着电量、加速度和帧率。
 - 手机 App 首页出现 **PC Connected**。
 
-![电脑上的实时画面](images/live-view.jpg)
+![电脑上的 OpenBene Live View 窗口](images/live-window.png)
+
+窗口左上角是加速度、陀螺仪和电量，右上角的 `REC 300` 表示正在录第 300 帧，最下面一行是按键提示。
 
 **如果连不上**：确认同一 WiFi、地址没抄错、端口 8765 没被别的程序占用、手机没锁屏。
 先在电脑上跑 `Test-NetConnection -ComputerName 192.168.1.161 -Port 8765`，`TcpTestSucceeded : True` 才说明网络通。
