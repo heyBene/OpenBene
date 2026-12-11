@@ -1,3 +1,4 @@
 demos/*/4-video/*.mp4 filter=lfs diff=lfs merge=lfs -text
 demos/03-robot-app/4-video/robot-app-demo.mp4 -filter -diff -merge
 demos/01-gamepad/4-video/tracking-demo.mp4 -filter -diff -merge
+demos/02-mobile-control/4-video/mobile-control-demo.mp4 -filter -diff -merge
