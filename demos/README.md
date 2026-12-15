@@ -1,5 +1,9 @@
 # Demos
 
+<p align="center"><strong>语言：</strong> <strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
+<p align="center"><a href="../README.md">主页</a> · <a href="../docs/新手入门教程.md">新手教程</a> · <strong>Demos</strong> · <a href="../docs/guides/README.md">教程索引</a></p>
+
 每个 Demo 一个文件夹，文件夹里固定四层，编号就是顺序：
 
 | 编号 | 放什么 |
@@ -18,7 +22,7 @@
 | 01 手柄遥控 | 手柄直连手机，手动开小车 | Android / iOS（官方 App） | [1-setup](01-gamepad/1-setup/README.md) | [2-app](01-gamepad/2-app/README.md) | [3-docs](01-gamepad/3-docs/README.md) | [4-video](01-gamepad/4-video/README.md) |
 | 02 手机控制 | 手机当桥，电脑用代码开车 | Flutter | [1-setup](02-mobile-control/1-setup/README.md) | [2-app](02-mobile-control/2-app/README.md) | [3-docs](02-mobile-control/3-docs/README.md) | [4-video](02-mobile-control/4-video/README.md) |
 | 03 机器人端 | Robot / Controller 双角色，Drive/Auto/Track | Flutter | [1-setup](03-robot-app/1-setup/README.md) | [2-app](03-robot-app/2-app/README.md) | [3-docs](03-robot-app/3-docs/README.md) | [4-video](03-robot-app/4-video/README.md) |
-| 04 纯净跟随 | 横屏全屏跟人/狗/猫，无框无 HUD | iOS | [1-setup](04-follow-cam/1-setup/README.md) | [2-app](04-follow-cam/2-app/README.md) | [3-docs](04-follow-cam/3-docs/README.md) | [4-video](04-follow-cam/4-video/README.md) |
+| 04 纯净跟随 | 横屏全屏跟人/狗/猫，无框无 HUD | iOS / Android | [1-setup](04-follow-cam/1-setup/README.md) | [2-app](04-follow-cam/2-app/README.md) | [3-docs](04-follow-cam/3-docs/README.md) | [4-video](04-follow-cam/4-video/README.md) |
 | 05 Zenoh 采集 | 手机画面/深度推到电脑并落盘 | Android / iOS + PC | [1-setup](05-zenoh-capture/1-setup/README.md) | [2-app](05-zenoh-capture/2-app/) | [3-docs](05-zenoh-capture/3-docs/README.md) | [4-video](05-zenoh-capture/4-video/README.md) |
 | 06 AR 导航 | 地图、节点链、ARKit 锚点三种走法 | Android / iOS | [1-setup](06-indoor-nav/1-setup/README.md) | [2-app](06-indoor-nav/2-app/) | [3-docs](06-indoor-nav/3-docs/README.md) | [4-video](06-indoor-nav/4-video/README.md) |
 | 07 语音控制 | 语音到指令的原型（暂停中） | Python | [1-setup](07-voice-control/1-setup/README.md) | [2-app](07-voice-control/2-app/README.md) | [3-docs](07-voice-control/3-docs/README.md) | [4-video](07-voice-control/4-video/README.md) |

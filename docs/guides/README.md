@@ -1,5 +1,9 @@
 # 新手从这里开始
 
+<p align="center"><strong>语言：</strong> <strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
+<p align="center"><a href="../../README.md">主页</a> · <a href="../新手入门教程.md">新手教程</a> · <a href="../../demos/README.md">Demos</a> · <strong>教程索引</strong></p>
+
 > 这份索引不是按钮清单，而是四张"路线图"：先选你现在想做的事，再照着那一条走。
 > 每篇教程都是同一个结构：这是什么 → 要准备什么 → 第 1 步、第 2 步…… → 成功的样子 → 卡住了怎么办。
 
@@ -31,7 +35,7 @@
 
 | 你想做的事 | 从这里开始 | 需要多久 | 难度 |
 | --- | --- | --- | --- |
-| 第一次接触，只想让车动起来 | [OpenBot App 新手教程](../../demos/01-gamepad/3-docs/README.md) | 20–30 分钟 | ★ |
+| 第一次接触，只想让车动起来 | [OpenBot 新手教程](../新手入门教程.md) · [详细图文版](../../demos/01-gamepad/3-docs/README.md) | 20–30 分钟 | ★ |
 | 用另一台手机当遥控器、看实时画面 | [机器人端 App 教程](../../demos/03-robot-app/3-docs/README.md) | 40–60 分钟 | ★★ |
 | 手机连车，电脑用代码控制 | [手机端控制 App 教程](../../demos/02-mobile-control/3-docs/README.md) | 30–40 分钟 | ★★ |
 | 拍"车跟着人/狗/猫走"的干净画面 | [FollowCam 教程](../../demos/04-follow-cam/3-docs/README.md) | 需要先装好 App | ★★ |
@@ -85,10 +89,10 @@
 
 | App | 位置 | 平台 | 教程 |
 | --- | --- | --- | --- |
-| OpenBot 官方 App（PWM 版） | 独立 APK `org.openbot.app.robot` | Android | [openbot-app-beginner-guide.zh-CN.md](../../demos/01-gamepad/3-docs/README.md) |
+| OpenBot 官方 App | `org.openbot.app.robot` | Android / iOS | [新手入门教程](../新手入门教程.md) · [详细图文版](../../demos/01-gamepad/3-docs/README.md) |
 | 手机端控制 App | `demos/02-mobile-control/2-app/` | Flutter（Android / iOS） | [mobile-control-guide.zh-CN.md](../../demos/02-mobile-control/3-docs/README.md) |
 | 机器人端 / 手柄 App | `demos/03-robot-app/2-app/` | Flutter（Android / iOS） | [robot-app-guide.zh-CN.md](../../demos/03-robot-app/3-docs/README.md) |
-| 纯净跟随拍摄版 | `demos/04-follow-cam/2-app/` | Swift + ARKit（iOS 16+） | [follow-cam-guide.zh-CN.md](../../demos/04-follow-cam/3-docs/README.md) |
+| 纯净跟随拍摄版 | `demos/04-follow-cam/2-app/` | iOS 16+ / Android 11+ | [follow-cam-guide.zh-CN.md](../../demos/04-follow-cam/3-docs/README.md) |
 | AR 锚点导航（地图版） | `demos/06-indoor-nav/2-app/android/` | Kotlin + ARCore | [indoor-nav-android-guide.zh-CN.md](../../demos/06-indoor-nav/3-docs/android-map.md) |
 | AR 节点链导航（Android） | `demos/06-indoor-nav/2-app/android-arindoornav/` | Kotlin + ARCore | [indoor-nav-android-arindoornav-guide.zh-CN.md](../../demos/06-indoor-nav/3-docs/android-node-chain.md) |
 | AR 锚点导航（iOS） | `demos/06-indoor-nav/2-app/ios/` | Swift + ARKit | [indoor-nav-ios-guide.zh-CN.md](../../demos/06-indoor-nav/3-docs/ios.md) |

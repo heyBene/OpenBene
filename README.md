@@ -8,115 +8,118 @@
   </a>
 </p>
 
-<p align="center"><strong>Languages:</strong> English | <a href="README.zh-CN.md">Simplified Chinese</a></p>
+<p align="center"><strong>语言：</strong> <strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 <p align="center">
+  <a href="#概览"><strong>概览</strong></a> ·
+  <a href="#新手教程"><strong>新手教程</strong></a> ·
   <a href="demos/README.md"><strong>Demos</strong></a> ·
-  <a href="docs/guides/">Guides</a> ·
-  <a href="docs/showcase/video-shooting-plan.zh-CN.md">Showcase plan</a>
+  <a href="docs/guides/README.md"><strong>教程与文档</strong></a>
 </p>
 
-<p align="center"><strong>Phone as Body, PC as Brain</strong> - a public platform-layer toolkit for OpenBot-style robots.</p>
+<p align="center"><strong>Phone as Body, PC as Brain</strong> —— 面向 OpenBot 机器人工作流的公共平台层工具库。</p>
 
-> Scope note:
-> `OpenBene` is the public platform-layer repository.
-> ROS2, mapping, localization, and other internal mobility work are promoted here selectively after cleanup.
-> See [docs/OPENBENE_SCOPE.md](docs/OPENBENE_SCOPE.md) for the boundary.
+> **范围说明**
+> `OpenBene` 是公开的平台层仓库。ROS2、建图、定位和其他内部 mobility 内容会在整理后按需下放。
+> 边界说明见 [docs/OPENBENE_SCOPE.md](docs/OPENBENE_SCOPE.md)。
 
-## Overview
+## 概览
 
-OpenBene focuses on reusable platform capabilities:
+OpenBene 把手机、电脑、OpenBot 底盘和多种 App 放进同一套可运行的工作流，主要提供：
 
-- Python SDK for robot control
-- Phone app workflows for OpenBot-style robots
-- WebSocket connectivity and discovery
-- Video, sensor, and recording support
-- BLE manual-control utilities for ESP32/OpenBot workflows
-- Zenoh transport preview: Android and iOS SDKs plus a PC console for high-rate frames
-- AR indoor navigation demos for Android and iOS
-- Firmware baseline for the OpenBot chassis
+| 方向 | 能做什么 | 入口 |
+| --- | --- | --- |
+| 新手入门 | 用官方 OpenBot App 从开箱、充电、连接做到手柄遥控 | [新手教程](docs/新手入门教程.md) |
+| 手机遥控与 App | 手柄遥控、手机端控制、机器人端 App、全屏跟随拍摄 | [Demos](demos/README.md) |
+| Python 控制 | 通过手机连接底盘，读取传感器、显示画面并录制数据 | [Python SDK](openbene_sdk/README.md) |
+| 数据传输 | WebSocket 控制链路，以及面向高频 RGB、深度和位姿的 Zenoh 传输 | [Zenoh 采集](demos/05-zenoh-capture/2-app/) |
+| 室内导航 | Android 地图版、Android 节点链版和 iOS ARKit 锚点版 | [AR 室内导航](demos/06-indoor-nav/2-app/README.md) |
+| 底盘固件 | OpenBot 固件基线，驱动电机、传感器和 BLE / USB 通信 | [openbot/](openbot/) |
+
+## 新手教程
+
+第一次拿到车，先看 **[《OpenBene 新手入门教程》](docs/新手入门教程.md)**。
+
+教程使用官方 OpenBot App，Android 和 iOS 都适用；中文页面顶部可以切换到英文。它会带你完成：
+
+1. 开箱清点和电池充电
+2. 确认或重烧官方固件
+3. 安装官方 OpenBot App，并用 USB 或蓝牙连接手机和小车
+4. 架空车轮测试前进、后退和停止
+5. 配对游戏手柄并开始遥控
+
+如果已经装好官方 App，也可以直接看更详细的 [官方 App 六步图文教程](demos/01-gamepad/3-docs/README.md) 或 [准备清单](demos/01-gamepad/1-setup/README.md)。
 
 ## Demos
 
-Jump straight into something that runs. Each entry links to the code and a walkthrough.
-Run commands and platform notes for all of them are in **[demos/README.md](demos/README.md)**.
+想直接跑一个现成的 Demo，从下表按用途选。所有 Demo 的启动方式、平台要求和目录说明见 **[demos/README.md](demos/README.md)**。
 
-| Demo | What you get | Platform | Code |
+| Demo | 你会得到什么 | 平台 | 教程 / 代码 |
 | --- | --- | --- | --- |
-| Gamepad drive | Gamepad paired to the phone, manual driving, first-person view | Android / iOS (official app) | [guide](demos/01-gamepad/3-docs/README.md) |
-| Phone control app | Connect, stream video and read sensors from a phone | Flutter | [demos/02-mobile-control/2-app/](demos/02-mobile-control/2-app/README.md) |
-| Robot-side app | Drive / Auto / Track modes with HUD and recording | Flutter | [demos/03-robot-app/2-app/](demos/03-robot-app/2-app/README.md) |
-| Clean follow cam | Full-screen follow for person / dog / cat, no box, no HUD | iOS 16+ | [demos/04-follow-cam/2-app/](demos/04-follow-cam/2-app/README.md) |
-| Zenoh capture | Phone RGB and depth to a PC console, recorded as MCAP | Android / iOS + PC | [demos/05-zenoh-capture/2-app/android/](demos/05-zenoh-capture/2-app/android/README.md), [demos/05-zenoh-capture/2-app/ios/](demos/05-zenoh-capture/2-app/ios/README.md) |
-| AR indoor navigation | Map planning, node-chain replay, ARKit anchors | Android / iOS | [demos/06-indoor-nav/2-app/](demos/06-indoor-nav/2-app/README.md) |
-| Voice control (paused) | PC-side voice-to-command prototype, recognition not wired yet | Python | [demos/07-voice-control/2-app/](demos/07-voice-control/2-app/README.md) |
+| 手柄遥控 | 手柄连接手机，手动驾驶并查看车头视角 | Android / iOS（官方 App） | [教程](demos/01-gamepad/3-docs/README.md) |
+| 手机控制 App | 手机连小车、推流、控制并读取传感器 | Flutter | [代码与说明](demos/02-mobile-control/2-app/README.md) |
+| 机器人端 App | Drive / Auto / Track 三种模式，带 HUD 和录制 | Flutter | [代码与说明](demos/03-robot-app/2-app/README.md) |
+| 纯净跟随拍摄版 | 横屏全屏跟人 / 狗 / 猫，无框无 HUD | iOS 16+ / Android 11+ | [iOS](demos/04-follow-cam/2-app/README.md) · [Android](demos/04-follow-cam/2-app/android/README.md) |
+| Zenoh 数据采集 | 把手机 RGB、深度和位姿推到电脑预览并录制为 MCAP | Android / iOS + PC | [Android](demos/05-zenoh-capture/2-app/android/README.md) · [iOS](demos/05-zenoh-capture/2-app/ios/README.md) |
+| AR 室内导航 | 地图规划、节点链重放、ARKit 锚点三种走法 | Android / iOS | [说明](demos/06-indoor-nav/2-app/README.md) |
+| 语音控制（暂停） | PC 侧语音到指令原型，识别尚未接通 | Python | [代码与说明](demos/07-voice-control/2-app/README.md) |
 
-Chinese walkthroughs for every app: [docs/guides/](docs/guides/).
+所有 App 的逐项教程和按目标选择的路线见 **[教程索引](docs/guides/README.md)**。
 
-## App Showcase
+## 应用展示
 
 <p align="center">
-  <img alt="OpenBene app showcase" src="docs/showcase/robot_app-showcase.svg" width="100%">
+  <img alt="OpenBene 应用展示" src="docs/showcase/robot_app-showcase.svg" width="100%">
 </p>
 
-This preview shows the imported robot app now living in `demos/03-robot-app/2-app/`:
+这张预览展示了位于 `demos/03-robot-app/2-app/` 的机器人端 App：
 
-- connection state and `Server Address`
-- live `Camera Preview`
-- `Sensor Data` with `Frames Sent`, `Sensor Updates`, `Battery Level`, `Accelerometer`, and `Gyroscope`
-- WebSocket, UDP auto-discovery, and BLE / USB control paths
+- 连接状态与 `Server Address`
+- 实时 `Camera Preview`
+- `Sensor Data`：`Frames Sent`、`Sensor Updates`、`Battery Level`、`Accelerometer`、`Gyroscope`
+- WebSocket、UDP 自动发现以及 BLE / USB 控制链路
 
-## Indoor Navigation (AR)
+## AR 室内导航
 
-`demos/06-indoor-nav/2-app/` holds three phone-side demos that drive an OpenBot chassis to a fixed
-indoor destination. All of them share one floor map, one set of printable markers and the
-same BLE protocol, and only differ in how they locate the phone.
+`demos/06-indoor-nav/2-app/` 里有三个手机端 Demo，目标是让 OpenBot 底盘开到楼内固定位置。三者共用同一份楼层地图、同一套可打印锚点和同一套 BLE 协议，区别在于手机如何定位。
 
-| Variant | Path | How it navigates | Stack |
+| 版本 | 位置 | 导航方式 | 技术栈 |
 | --- | --- | --- | --- |
-| Map-driven | `demos/06-indoor-nav/2-app/android/` | Imports a floor-map JSON, picks a room, plans with Dijkstra, corrects drift on every anchor sighting | Kotlin, ARCore, ML Kit |
-| Node chain | `demos/06-indoor-nav/2-app/android-arindoornav/` | Records a node chain on site, then replays it; single anchor plus VIO, no map | Kotlin, ARCore, Flutter shell |
-| iOS | `demos/06-indoor-nav/2-app/ios/` | Same map format and route planning, ARKit image anchors, plus a follow mode | Swift, ARKit, OpenBotNavKit |
+| 地图版 | `demos/06-indoor-nav/2-app/android/` | 导入楼层地图 JSON，选择房间，用 Dijkstra 规划，每次识别到锚点就修正漂移 | Kotlin、ARCore、ML Kit |
+| 节点链版 | `demos/06-indoor-nav/2-app/android-arindoornav/` | 现场记录一条节点链再重放；单锚点加 VIO，不需要地图 | Kotlin、ARCore、Flutter 外壳 |
+| iOS 版 | `demos/06-indoor-nav/2-app/ios/` | 使用相同的地图格式和路线规划，支持 ARKit 图像锚点及跟随模式 | Swift、ARKit、OpenBotNavKit |
 
-Shared assets live in `demos/06-indoor-nav/2-app/shared/`: the demo floor map, four printable 200 mm
-markers, and `navcore`, a Python reference implementation of routing, pose estimation,
-the execution state machine, following and simulation.
+公共资源位于 `demos/06-indoor-nav/2-app/shared/`，包括 Demo 楼层地图、4 张可打印的 200 mm 锚点，以及 `navcore`：路由、位姿估计、执行状态机、跟随与仿真的 Python 参考实现。
 
-Start with [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md) for the map format,
-anchor conventions and per-platform build notes.
+地图格式、锚点约定和分平台构建说明见 [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md)。
 
-## Zenoh Transport (preview)
+## Zenoh 传输（预览）
 
-A second data plane for high-rate robot traffic. The WebSocket path above stays in
-place; Zenoh carries synchronized RGB, depth, confidence, pose and metadata in one
-message and records the whole session to MCAP.
+Zenoh 是面向高频机器人数据的第二条数据面。WebSocket 链路保持可用；Zenoh 把同一时刻的 RGB、深度、置信度、位姿和元数据装进一条消息，并把整段会话录为 MCAP。
 
 <p align="center">
-  <img alt="OpenBene Zenoh console" src="docs/showcase/zenoh-console.svg" width="100%">
+  <img alt="OpenBene Zenoh 控制台" src="docs/showcase/zenoh-console.svg" width="100%">
 </p>
 
-| Piece | Location | Stack |
+| 组成 | 位置 | 技术栈 |
 | --- | --- | --- |
-| Android SDK and probe app | `demos/05-zenoh-capture/2-app/android/` | Kotlin, official `zenoh-kotlin-android` 1.10.2 JNI, Android 11+ |
-| iOS SDK and demo app | `demos/05-zenoh-capture/2-app/ios/` | Swift Package and SwiftUI, `zenoh-pico` 1.1.0, iOS 16+ |
-| PC console | `demos/05-zenoh-capture/2-app/ios/pc` | Python 3.10+, `eclipse-zenoh`, MCAP |
+| Android SDK 与验证 App | `demos/05-zenoh-capture/2-app/android/` | Kotlin、官方 `zenoh-kotlin-android` 1.10.2 JNI、Android 11+ |
+| iOS SDK 与验证 App | `demos/05-zenoh-capture/2-app/ios/` | Swift Package、SwiftUI、`zenoh-pico` 1.1.0、iOS 16+ |
+| PC 控制台 | `demos/05-zenoh-capture/2-app/ios/pc` | Python 3.10+、`eclipse-zenoh`、MCAP |
 
-Both SDKs use the same keys and the same binary frames, so a single console serves
-an Android phone and an iPhone at the same time:
+两端使用相同的 key 和二进制帧，所以一套控制台能同时接收 Android 手机和 iPhone：
 
 ```text
-openbene/{robot}/cmd        PC -> phone   drive / stop
-openbene/{robot}/status     phone -> PC   presence, 2 s heartbeat
-openbene/{robot}/sensors    phone -> PC   accelerometer, gyroscope, battery
-openbene/{robot}/telemetry  phone -> PC   voltage, wheel RPM, sonar
-openbene/{robot}/video      phone -> PC   ZFRM: 20-byte header + JPEG
-openbene/{robot}/frame      phone -> PC   ZPKD: RGB + depth + confidence + pose + metadata
-openbene/{robot}/session    phone -> PC   recording start / stop
+openbene/{robot}/cmd        PC -> 手机   drive / stop
+openbene/{robot}/status     手机 -> PC   在线状态，2 秒心跳
+openbene/{robot}/sensors    手机 -> PC   加速度、陀螺仪、电量
+openbene/{robot}/telemetry  手机 -> PC   电压、轮速、声呐
+openbene/{robot}/video      手机 -> PC   ZFRM：20 字节头 + JPEG
+openbene/{robot}/frame      手机 -> PC   ZPKD：RGB + 深度 + 置信度 + 位姿 + 元数据
+openbene/{robot}/session    手机 -> PC   录制开始 / 停止
 ```
 
-Start the phone side by installing the probe app, then point it at the PC address
-the console prints (for example `10.160.3.246:7447`). Start the PC side with one
-command, which launches the router, the console and the preview page:
+在手机端安装验证 App，然后填入控制台打印的 PC 地址（例如 `10.160.3.246:7447`）。PC 端用一条命令启动 router、控制台和预览页：
 
 ```powershell
 demos/05-zenoh-capture/2-app/ios\scripts\run-pc.cmd
@@ -126,84 +129,54 @@ demos/05-zenoh-capture/2-app/ios\scripts\run-pc.cmd
 python demos/05-zenoh-capture/2-app/ios/scripts/run_pc.py
 ```
 
-The console serves <http://127.0.0.1:8080/> and shows:
+控制台地址为 <http://127.0.0.1:8080/>，可以：
 
-- a live RGB preview streamed at the arrival rate, with depth and confidence planes beside it
-- `FPS`, `MB/s`, received frames and `frame_id` gaps, so link quality is visible at a glance
-- `W A S D` to drive, `Q E` to arc, `Space` to stop; the on-screen pad and the speed / turn sliders do the same
-- `Start` / `Stop` recording, writing MCAP plus a `*.mcap.meta.json` summary into `demos/05-zenoh-capture/2-app/ios/runs`
+- 按到达帧率实时查看 RGB，并在旁边查看深度和置信度平面
+- 查看 `FPS`、`MB/s`、已收帧数和 `frame_id` 跳号
+- 用 `W A S D` 控制前后左右、`Q E` 走弧线、`Space` 停车；屏幕方向键和速度 / 转向滑杆等价
+- 点击 `Start` / `Stop` 录制，把 MCAP 和 `*.mcap.meta.json` 摘要写入 `demos/05-zenoh-capture/2-app/ios/runs`
 
-To ship this inside the Flutter app, wrap the native transports behind a platform
-channel: `MethodChannel` for commands and `EventChannel` for frames.
+如果要并入 Flutter App，可用 platform channel 包装原生传输：命令走 `MethodChannel`，画面走 `EventChannel`。
 
-## Start Here
+## 快速开始：Python SDK
 
-- PC-side Python control: [openbene_sdk/README.md](openbene_sdk/README.md)
-- Mobile app UI: [demos/02-mobile-control/2-app/README.md](demos/02-mobile-control/2-app/README.md)
-- Imported robot app: [demos/03-robot-app/2-app/README.md](demos/03-robot-app/2-app/README.md)
-- AR indoor navigation: [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md)
-- Beginner walkthrough from unboxing to gamepad driving (Chinese, with photos): [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md)
-- All app guides (AI reading versions): [docs/guides/README.md](docs/guides/README.md)
-- Repo map and migration boundaries: [docs/architecture.md](docs/architecture.md)
+上面的新手教程是官方 App 路线。如果你要用 Python 控制小车，需要改用 `demos/02-mobile-control/2-app/` 里的手机端控制 App。
 
-## Workspace Areas
-
-- Mainline public surfaces: `openbene_sdk/`, `demos/`, `openbot/`, `docs/`
-- Demo area: `demos/` holds one folder per demo, each with setup, app, docs and video
-- Auxiliary local workspaces: `openbene_mobility/`, `openbene_local/`
-
-## Architecture
-
-```text
-PC (Python SDK) -> WebSocket -> Phone App -> USB/BLE -> Robot Controller -> Motors
-```
-
-## Quick Start
-
-Before you start:
+开始之前确认：
 
 - Python `3.8+`
-- phone and PC on the same local network
-- the phone app shows `Waiting for PC...`
-- the phone app shows a valid `Server Address`
+- 手机和电脑位于同一局域网
+- 手机 App 已显示 `Waiting for PC...`
+- 手机 App 已显示有效的 `Server Address`
 
-### 1. Prepare the phone app
+### 1. 准备手机 App
 
-If you are working from source, the existing Flutter app lives in `demos/02-mobile-control/2-app/`, and the imported robot app lives in `demos/03-robot-app/2-app/`.
+从源码构建时，手机端控制 App 位于 `demos/02-mobile-control/2-app/`，机器人端 App 位于 `demos/03-robot-app/2-app/`。
 
-If an Android build is included for your release, start here:
+如果发布版本附带 Android 构建，可先看 [demos/02-mobile-control/2-app/releases/README.md](demos/02-mobile-control/2-app/releases/README.md)。
 
-- [demos/02-mobile-control/2-app/releases/README.md](demos/02-mobile-control/2-app/releases/README.md)
+注意：
 
-Important:
+- 始终使用 App 界面显示的 Server Address。
+- iOS 需要开启 Local Network 权限。
 
-- Always use the server address shown inside the app UI.
-- On iOS, confirm Local Network permission is enabled for the app.
-
-### 2. Install the Python SDK
+### 2. 安装 Python SDK
 
 ```bash
 cd openbene_sdk
 pip install -e .
 ```
 
-### 3. Run the full demo
+### 3. 运行完整 Demo
 
 ```bash
 cd openbene_sdk/examples
 python full_demo.py
 ```
 
-The demo can guide you through:
+它会依次演示手动输入手机 IP、自动发现、运动控制、视频预览、传感器读取和数据记录。
 
-- manual phone IP connection
-- auto-discovery connection
-- motion control
-- video preview
-- sensor reading
-- data recording
-
-### 4. Try the basic examples
+### 4. 运行基础示例
 
 ```bash
 python basic_control.py
@@ -215,84 +188,69 @@ python test_udp_discovery.py
 python diagnose.py <phone_ip>
 ```
 
-For Windows BLE manual control to ESP32/OpenBot firmware:
+Windows 下通过 BLE 手动控制 ESP32 / OpenBot 固件见 [docs/WINDOWS_BLE_CONTROL_RUNBOOK.md](docs/WINDOWS_BLE_CONTROL_RUNBOOK.md)。
 
-- [docs/WINDOWS_BLE_CONTROL_RUNBOOK.md](docs/WINDOWS_BLE_CONTROL_RUNBOOK.md)
+### 5. 快速排查
 
-### 5. Quick troubleshooting
-
-1. Confirm the phone and PC are on the same subnet.
-2. Use the app's displayed `Server Address`; do not guess the IP manually.
-3. On Windows, verify the WebSocket port:
+1. 确认手机和电脑在同一网段。
+2. 使用 App 显示的 `Server Address`，不要手动猜 IP。
+3. Windows 上检查 WebSocket 端口：
 
 ```powershell
 Test-NetConnection -ComputerName <phone_ip> -Port 8765
 ```
 
-4. If `PingSucceeded=True` but `TcpTestSucceeded=False`, disable VPN/proxy/TUN and retry.
-5. On iOS, check:
-   `Settings -> Privacy & Security -> Local Network -> OpenBene = ON`
+4. 如果 `PingSucceeded=True` 但 `TcpTestSucceeded=False`，关闭 VPN、代理或 TUN 后重试。
+5. iOS 上检查 `Settings -> Privacy & Security -> Local Network -> OpenBene` 是否开启。
 
-## Project Structure
+## 项目结构
 
 ```text
 OpenBene/
-- openbene_sdk/            # PC-side Python SDK
-  - src/                   #   core SDK code
-  - examples/              #   example scripts
-  - tests/                 #   SDK tests
-- openbot/                 # Firmware baseline (openbot.ino)
-- demos/                   # One folder per demo
-  - 01-gamepad/            #   Official app, gamepad driving
-  - 02-mobile-control/     #   Phone bridge for the Python SDK
-  - 03-robot-app/          #   Robot / controller Flutter app
-  - 04-follow-cam/         #   Clean follow cam for filming (iOS)
-  - 05-zenoh-capture/      #   Zenoh transport: Android, iOS, PC console
-  - 06-indoor-nav/         #   AR indoor navigation demos
-  - 07-voice-control/      #   Voice control prototype (paused)
-                           # Each demo: 1-setup / 2-app / 3-docs / 4-video
-- docs/                    # Repository-level documentation and runbooks
+- openbene_sdk/            # PC 端 Python SDK
+  - src/                   #   核心 SDK 代码
+  - examples/              #   示例脚本
+  - tests/                 #   SDK 测试
+- openbot/                 # 固件基线（openbot.ino）
+- demos/                   # 每个 Demo 一个文件夹
+  - 01-gamepad/            #   官方 App，手柄遥控
+  - 02-mobile-control/     #   手机桥接，供 Python SDK 控制
+  - 03-robot-app/          #   机器人端 / 遥控端 Flutter App
+  - 04-follow-cam/         #   纯净跟随拍摄版（iOS / Android）
+  - 05-zenoh-capture/      #   Zenoh 传输：Android、iOS、PC 控制台
+  - 06-indoor-nav/         #   AR 室内导航 Demo
+  - 07-voice-control/      #   语音控制原型（暂停中）
+                           # 每个 Demo 内：1-setup / 2-app / 3-docs / 4-video
+- docs/                    # 仓库级文档、索引与运行手册
 ```
 
-## Documentation
+## 文档
 
-- [docs/architecture.md](docs/architecture.md) - Canonical architecture and newcomer map
-- [demos/README.md](demos/README.md) - Runnable demos with launch commands and platform notes
-- [openbene_sdk/README.md](openbene_sdk/README.md) - SDK documentation
-- [demos/03-robot-app/2-app/README.md](demos/03-robot-app/2-app/README.md) - Imported robot app documentation
-- [demos/02-mobile-control/2-app/releases/README.md](demos/02-mobile-control/2-app/releases/README.md) - Android build and release notes
-- [docs/WINDOWS_BLE_CONTROL_RUNBOOK.md](docs/WINDOWS_BLE_CONTROL_RUNBOOK.md) - Windows BLE control workflow
-- [docs/OPENBENE_SCOPE.md](docs/OPENBENE_SCOPE.md) - Public scope boundary
-- [docs/MOBILITY_SYNC_RULES.md](docs/MOBILITY_SYNC_RULES.md) - Rules for promoting internal mobility work into public OpenBene
-- [demos/05-zenoh-capture/2-app/android/README.md](demos/05-zenoh-capture/2-app/android/README.md) - Android Zenoh SDK, probe app and Windows console launcher
-- [demos/05-zenoh-capture/2-app/ios/README.md](demos/05-zenoh-capture/2-app/ios/README.md) - iOS Zenoh SDK, demo app and PC console
-- [docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - Why Zenoh, the tradeoffs and the migration plan
-- [demos/06-indoor-nav/2-app/README.md](demos/06-indoor-nav/2-app/README.md) - AR indoor navigation demos for Android and iOS
-- [demos/04-follow-cam/2-app/README.md](demos/04-follow-cam/2-app/README.md) - Clean full-screen follow app (person / dog / cat) for filming
-- [demos/01-gamepad/3-docs/README.md](demos/01-gamepad/3-docs/README.md) - Six illustrated steps from unboxing to gamepad driving (Chinese)
-- [docs/guides/](docs/guides/) - Guides for every app and demo, AI reading versions (Chinese)
-- [docs/showcase/video-shooting-plan.zh-CN.md](docs/showcase/video-shooting-plan.zh-CN.md) - Shot-by-shot plan for the four showcase videos (Chinese)
-- [demos/07-voice-control/2-app/README.md](demos/07-voice-control/2-app/README.md) - Standalone PC-side voice control project
-- [docs/product/](docs/product/) - RTR product brief, positioning, and fleet roadmap
-- [docs/BRANCH_CONSOLIDATION_PLAN.md](docs/BRANCH_CONSOLIDATION_PLAN.md) - How the branches were merged into one layout
-- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) - Compatibility pointer
-- [CHANGELOG.md](CHANGELOG.md) - Changelog
+- [新手入门教程](docs/新手入门教程.md) - 从开箱到用官方 App 手柄遥控
+- [官方 App 六步图文教程](demos/01-gamepad/3-docs/README.md) - 每步的详细说明、配图和故障排查
+- [Demos 索引](demos/README.md) - 全部可运行 Demo、平台与目录说明
+- [教程索引](docs/guides/README.md) - 按目标选择学习路线
+- [仓库结构与边界](docs/architecture.md) - 架构约定和新手地图
+- [Python SDK](openbene_sdk/README.md) - PC 端控制、传感器、视频与录制
+- [公共范围边界](docs/OPENBENE_SCOPE.md) - 哪些内容属于 OpenBene 公开主线
+- [Windows BLE 控制流程](docs/WINDOWS_BLE_CONTROL_RUNBOOK.md) - Windows 手动控制链路
+- [Zenoh 传输评估与计划](docs/ZENOH_TRANSPORT_ASSESSMENT_AND_PLAN.md) - 为什么使用 Zenoh、取舍和迁移步骤
+- [产品资料](docs/product/) - 产品定位、简报与车队路线图
+- [变更记录](CHANGELOG.md) - 版本变化
 
-## Contributing
+## 参与贡献
 
-We welcome contributions.
+欢迎提交问题和改进：
 
-- [Report Bug](https://github.com/HeyBene/OpenBene/issues/new?template=bug_report.yml)
-- [Feature Request](https://github.com/HeyBene/OpenBene/issues/new?template=feature_request.yml)
-- [Contributing Guide](CONTRIBUTING.md)
+- [报告 Bug](https://github.com/HeyBene/OpenBene/issues/new?template=bug_report.yml)
+- [功能建议](https://github.com/HeyBene/OpenBene/issues/new?template=feature_request.yml)
+- [贡献指南](CONTRIBUTING.md)
 - [GitHub Discussions](https://github.com/HeyBene/OpenBene/discussions)
 
-## Acknowledgments
+## 致谢
 
-This project builds on:
+本项目基于 [OpenBot](https://github.com/isl-org/OpenBot) 构建，感谢 Intel ISL 的开源机器人平台。
 
-- [OpenBot](https://github.com/isl-org/OpenBot) - open-source robot platform by Intel ISL
+## 许可证
 
-## License
-
-MIT License. See [LICENSE](LICENSE).
+MIT License。详见 [LICENSE](LICENSE)。

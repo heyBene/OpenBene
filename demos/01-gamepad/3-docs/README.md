@@ -1,5 +1,9 @@
 # OpenBot 入门：从开箱到用手柄开动
 
+<p align="center"><strong>语言：</strong> <strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
+<p align="center"><a href="../../../README.md">主页</a> · <a href="../../../docs/新手入门教程.md">新手教程</a> · <a href="../../README.md">Demos</a> · <a href="../../../docs/guides/README.md">教程索引</a></p>
+
 拿到车之后，从上到下做完这六步，就能用手柄把车开动。下面把开箱、充电、可选固件、连接、运动测试和手柄控制放在同一篇教程里，可以按顺序做完，也可以直接跳到需要的那一步。
 
 > 适用：官方 OpenBot App，Android 和 iOS 都行。底盘是 RTR_TT 还是 RTR_520，差别写在对应步骤里。
