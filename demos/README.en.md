@@ -27,6 +27,17 @@ New here? Start with the [guides index](../docs/guides/README.en.md) and choose 
 | 06 AR navigation | Map, node-chain, and ARKit anchor approaches | Android / iOS | [1-setup](06-indoor-nav/1-setup/README.md) | [2-app](06-indoor-nav/2-app/) | [3-docs](06-indoor-nav/3-docs/README.md) | [4-video](06-indoor-nav/4-video/README.md) |
 | 07 Voice control | Voice-to-command prototype, currently paused | Python | [1-setup](07-voice-control/1-setup/README.md) | [2-app](07-voice-control/2-app/README.md) | [3-docs](07-voice-control/3-docs/README.md) | [4-video](07-voice-control/4-video/README.md) |
 
+## Planned demos
+
+These four demos have detailed designs. Code and footage are still in progress. Each design document covers scope, architecture, interfaces, milestones, acceptance criteria, and a shot plan.
+
+| Demo | In one sentence | Target platform | Design |
+| --- | --- | --- | --- |
+| 08 Find + Follow | Import or take a photo, find that cat/dog/person, and follow at a safe distance | Android first; iPhone Vision/LiDAR optional | [DESIGN.md](08-find-follow/3-docs/DESIGN.md) |
+| 09 PhotoBot | A robot photographer that frames, waits for the moment, and picks the best burst frame | Android first; iOS later | [DESIGN.md](09-photo-bot/3-docs/DESIGN.md) |
+| 10 Dual-camera Photo | Two robots, one wide and one close-up, fire together and pair the results | Two Android phones | [DESIGN.md](10-dual-camera-photo/3-docs/DESIGN.md) |
+| 11 3DGS Scan | Drive around an object, then reconstruct a rotatable 3DGS scene on a PC | Android + Windows/NVIDIA PC | [DESIGN.md](11-3dgs-scan/3-docs/DESIGN.md) |
+
 ## Which demo should I use?
 
 | What you want to do | Demo to open |

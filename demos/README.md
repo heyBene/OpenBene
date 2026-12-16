@@ -27,6 +27,19 @@
 | 06 AR 导航 | 地图、节点链、ARKit 锚点三种走法 | Android / iOS | [1-setup](06-indoor-nav/1-setup/README.md) | [2-app](06-indoor-nav/2-app/) | [3-docs](06-indoor-nav/3-docs/README.md) | [4-video](06-indoor-nav/4-video/README.md) |
 | 07 语音控制 | 语音到指令的原型（暂停中） | Python | [1-setup](07-voice-control/1-setup/README.md) | [2-app](07-voice-control/2-app/README.md) | [3-docs](07-voice-control/3-docs/README.md) | [4-video](07-voice-control/4-video/README.md) |
 
+## 规划中的 Demo
+
+下面四条已经完成详细设计，代码和拍摄素材还在开发中。设计文档里包含范围、架构、接口、里程碑、验收标准和拍摄脚本。
+
+| Demo | 一句话 | 目标平台 | 设计文档 |
+| --- | --- | --- | --- |
+| 08 寻找跟随 | 导入或拍一张照片，找到照片里的猫/狗/人并保持安全距离跟随 | Android 先行，iPhone 增强 | [DESIGN.md](08-find-follow/3-docs/DESIGN.md) |
+| 09 拍照小车 | 会走位、会等瞬间、会从连拍里挑片的摄影师 | Android 先行，iOS 后续 | [DESIGN.md](09-photo-bot/3-docs/DESIGN.md) |
+| 10 双机位拍照 | 两台车一台广角一台特写，同步按下快门并成对展示 | Android 双机 | [DESIGN.md](10-dual-camera-photo/3-docs/DESIGN.md) |
+| 11 3DGS 扫描 | 小车绕物体拍一圈，在电脑上重建可旋转的 3DGS 场景 | Android + Windows/NVIDIA PC | [DESIGN.md](11-3dgs-scan/3-docs/DESIGN.md) |
+
+建议开发顺序是 **09 → 08 → 10 → 11**：09 单机、复用最多，最快能拍出“会选片”的视频；08 先做类别模式，再做实例匹配；10 依赖 09 的拍摄核心和双机时钟同步；11 依赖 PC、COLMAP 和训练时间，适合放在最后。
+
 ## 怎么选
 
 | 你想做的事 | 去哪个 Demo |
