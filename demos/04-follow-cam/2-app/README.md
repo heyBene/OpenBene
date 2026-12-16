@@ -1,6 +1,6 @@
 # FollowCam · 纯净跟随拍摄版
 
-> 版本 0.1.0 · iOS 16+ · 独立 App，不改动 `demos/06-indoor-nav/2-app` 和 `demos/03-robot-app/2-app`
+> 版本 0.1.0 · iOS 16+ / Android 11+ · 独立 App，不改动 `demos/06-indoor-nav/2-app` 和 `demos/03-robot-app/2-app`
 
 给拍摄用的一版跟随界面：横屏全屏只显示相机画面，**不画跟随框，不显示遥测和按钮**。
 点一下屏幕叫出底部控制条，五秒后自动消失。
@@ -28,6 +28,17 @@ open OpenBeneFollowCam.xcodeproj
 
 在 Xcode 里选自己的 Team，真机运行。首次启动允许相机和蓝牙权限。
 
+Android 版在 [`android/`](android/README.md)，用 Camera2 + TFLite（SSD MobileNet）实现同样的交互：
+
+```bash
+cd demos/04-follow-cam/2-app/android
+./gradlew assembleDebug
+# Windows: .\gradlew.bat assembleDebug
+```
+
+APK 输出在 `android/app/build/outputs/apk/debug/app-debug.apk`，或直接用 Android Studio
+打开 `android/` 运行。首次启动允许相机和蓝牙（附近的设备）权限。
+
 ## 用法
 
 1. 手机横着固定在车头，和 V3 的机位一致：离地 10–15 cm，镜头略向下压。
@@ -40,6 +51,8 @@ open OpenBeneFollowCam.xcodeproj
 
 - 只有 iPhone 12 Pro 及以上的 LiDAR 机型能测距离，`距离停车` 才生效；其它机型会连续跟随，
   靠手动停车。设置页会显示当前是否支持。
+- Android 版没有场景深度，同样连续跟随、靠手动停车；检测模型是随 App 打包的 SSD MobileNet
+  300（人 / 狗 / 猫），与 iOS 版共用同一套跟随内核逻辑和蓝牙协议。
 - 画面里没有框，是因为程序不绘制它；跟随仍依赖检测结果。
 - 取景是全屏裁切，横屏时上下会有少量裁边。
 - 如果车往反方向转，打开设置里的「左右反向」；那是横竖屏映射反了，不是算法问题。

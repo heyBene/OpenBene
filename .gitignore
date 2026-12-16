@@ -41,6 +41,9 @@ demos/02-mobile-control/2-app/build/
 demos/02-mobile-control/2-app/android/.gradle/
 demos/02-mobile-control/2-app/android/app/build/
 demos/02-mobile-control/2-app/android/local.properties
+demos/04-follow-cam/2-app/android/.gradle/
+demos/04-follow-cam/2-app/android/app/build/
+demos/04-follow-cam/2-app/android/local.properties
 
 # Xcode (LiDAR capture iOS app)
 openbene-lidar-capture-ios/**/*.xcodeproj/xcuserdata/
