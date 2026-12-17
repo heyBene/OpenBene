@@ -1,5 +1,7 @@
 # 08 目标寻找与跟随（Find + Follow）详细设计
 
+> 当前实现见 [README.md](README.md)。首版只包含选图识别类别并复用 04 跟随，主动扫描、实例匹配和距离保持待实现。
+>
 > 状态：设计稿 · 目标平台：Android 先行（类别模式 + TFLite 实例匹配），iPhone Vision 可作为增强 · 预计：Android 类别版 2–4 天，实例匹配版 8–12 天
 > 复用：04 FollowCam、06 OpenBotNavKit、05 Zenoh（可选 PC 算力）
 

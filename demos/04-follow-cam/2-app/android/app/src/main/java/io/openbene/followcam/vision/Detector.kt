@@ -57,9 +57,30 @@ class Detector(context: Context) : Closeable {
     fun detect(frame: YuvFrame): List<Detection> {
         val letterbox = VisionMath.letterbox(frame.width, frame.height, frame.rotationDegrees, INPUT_SIZE)
         fillInput(frame, letterbox)
+        return infer(letterbox)
+    }
+
+    fun detect(bitmap: android.graphics.Bitmap): List<Detection> {
+        val box = VisionMath.letterbox(bitmap.width, bitmap.height, 0, INPUT_SIZE)
+        val canvasImage = android.graphics.Bitmap.createBitmap(INPUT_SIZE, INPUT_SIZE, android.graphics.Bitmap.Config.ARGB_8888)
+        val left = box.padX.toFloat()
+        val top = box.padY.toFloat()
+        android.graphics.Canvas(canvasImage).drawBitmap(bitmap, null,
+            android.graphics.RectF(left, top, left + box.scaledWidth, top + box.scaledHeight),
+            android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
         inputBuffer.rewind()
-        interpreter.run(
-            inputBuffer,
+        for (y in 0 until INPUT_SIZE) for (x in 0 until INPUT_SIZE) {
+            val pixel = canvasImage.getPixel(x, y)
+            inputBuffer.put((pixel shr 16).toByte()).put((pixel shr 8).toByte()).put(pixel.toByte())
+        }
+        canvasImage.recycle()
+        return infer(box)
+    }
+
+    private fun infer(letterbox: Letterbox): List<Detection> {
+        inputBuffer.rewind()
+        interpreter.runForMultipleInputsOutputs(
+            arrayOf(inputBuffer),
             mapOf(
                 locationIndex to locations,
                 categoryIndex to categories,

@@ -23,7 +23,8 @@ import android.widget.Switch
 import android.widget.TextView
 import java.util.Locale
 
-class MainActivity : Activity() {
+open class MainActivity : Activity() {
+    protected open fun addTargetActions(strip: LinearLayout) = Unit
     private lateinit var textureView: TextureView
     private lateinit var controls: LinearLayout
     private lateinit var statusPill: TextView
@@ -32,7 +33,7 @@ class MainActivity : Activity() {
     private lateinit var connectPill: TextView
     private val targetPills = linkedMapOf<TargetClass, TextView>()
 
-    private lateinit var session: FollowSession
+    protected lateinit var session: FollowSession
     private var destroyed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,6 +100,7 @@ class MainActivity : Activity() {
             targetPills[target] = pill
             strip.addView(pill)
         }
+        addTargetActions(strip)
         startPill = pill("开始") {
             if (isFollowing() || pendingState) session.stopFollowing() else session.startFollowing()
         }
@@ -125,7 +127,7 @@ class MainActivity : Activity() {
 
     private fun isFollowing(): Boolean = followingState
 
-    private fun pill(label: String, action: () -> Unit): TextView =
+    protected fun pill(label: String, action: () -> Unit): TextView =
         TextView(this).apply {
             text = label
             textSize = 14f
