@@ -1,5 +1,7 @@
 # 11 3DGS 场景扫描（3DGS Scan）详细设计
 
+> 当前最小实现与环境阻塞见 [README.md](README.md)。下文为完整设计，不能视为已完成训练或导出。
+>
 > 状态：设计稿 · 目标平台：Android 采集 + Windows/NVIDIA PC 训练 + 浏览器查看 · 预计：现有数据跑通 1–2 天，手机采集到成片 5–8 天
 > 复用：09 PhotoBot 的清晰度筛选与多视角采集思路、05 Zenoh 的数据回传、现有 `openbene_local/artifacts/.venv-nerfstudio`
 

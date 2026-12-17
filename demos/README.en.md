@@ -27,16 +27,11 @@ New here? Start with the [guides index](../docs/guides/README.en.md) and choose 
 | 06 AR navigation | Map, node-chain, and ARKit anchor approaches | Android / iOS | [1-setup](06-indoor-nav/1-setup/README.md) | [2-app](06-indoor-nav/2-app/) | [3-docs](06-indoor-nav/3-docs/README.md) | [4-video](06-indoor-nav/4-video/README.md) |
 | 07 Voice control | Voice-to-command prototype, currently paused | Python | [1-setup](07-voice-control/1-setup/README.md) | [2-app](07-voice-control/2-app/README.md) | [3-docs](07-voice-control/3-docs/README.md) | [4-video](07-voice-control/4-video/README.md) |
 | 08 Find + Follow | Photo-based category selection and following | Android | [1-setup](08-find-follow/1-setup/README.md) | [2-app](08-find-follow/2-app/README.md) | [3-docs](08-find-follow/3-docs/README.md) | — |
+| 09 PhotoBot | Group countdown, three-frame burst and sharpest-frame selection | Android | [1-setup](09-photo-bot/1-setup/README.md) | [2-app](09-photo-bot/2-app/README.md) | [3-docs](09-photo-bot/3-docs/README.md) | — |
+| 10 Dual-camera Photo | LAN scheduled preview capture with paired save confirmation | Two Android phones | [1-setup](10-dual-camera-photo/1-setup/README.md) | [2-app](10-dual-camera-photo/2-app/README.md) | [3-docs](10-dual-camera-photo/3-docs/README.md) | — |
+| 11 3DGS Scan | Nerfstudio pipeline, training environment needs repair | PC / NVIDIA | [1-setup](11-3dgs-scan/1-setup/README.md) | [2-app](11-3dgs-scan/2-app/README.md) | [3-docs](11-3dgs-scan/3-docs/README.md) | — |
 
-## Planned demos
-
-The following three demos have detailed designs. Code and footage are still in progress. Each design document covers scope, architecture, interfaces, milestones, acceptance criteria, and a shot plan.
-
-| Demo | In one sentence | Target platform | Design |
-| --- | --- | --- | --- |
-| 09 PhotoBot | A robot photographer that frames, waits for the moment, and picks the best burst frame | Android first; iOS later | [DESIGN.md](09-photo-bot/3-docs/DESIGN.md) |
-| 10 Dual-camera Photo | Two robots, one wide and one close-up, fire together and pair the results | Two Android phones | [DESIGN.md](10-dual-camera-photo/3-docs/DESIGN.md) |
-| 11 3DGS Scan | Drive around an object, then reconstruct a rotatable 3DGS scene on a PC | Android + Windows/NVIDIA PC | [DESIGN.md](11-3dgs-scan/3-docs/DESIGN.md) |
+Demos 09–10 are fixed-camera preview prototypes. Demo 11 includes the pipeline and checks, while local CUDA training remains blocked. Current limits and manual acceptance steps are in each demo’s docs.
 
 ## Which demo should I use?
 

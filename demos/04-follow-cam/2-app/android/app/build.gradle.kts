@@ -4,13 +4,15 @@ plugins {
 }
 
 val demo = providers.gradleProperty("cameraDemo").orNull
-require(demo == null || demo == "08") { "cameraDemo currently supports 08 only" }
+val demos = mapOf("08" to "08-find-follow", "09" to "09-photo-bot", "10" to "10-dual-camera-photo")
+require(demo == null || demo in demos) { "cameraDemo must be 08, 09 or 10" }
 
 android {
     if (demo != null) {
-        val folder = rootProject.file("../../../08-find-follow/2-app")
+        val folder = rootProject.file("../../../${demos.getValue(demo)}/2-app")
         sourceSets["main"].apply {
             java.srcDir(folder.resolve("src"))
+            if (demo in listOf("09", "10")) java.srcDir(rootProject.file("../../../09-photo-bot/2-app/shared"))
             manifest.srcFile(folder.resolve("AndroidManifest.xml"))
         }
         sourceSets["test"].java.srcDir(folder.resolve("tests"))

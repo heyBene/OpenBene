@@ -1,5 +1,7 @@
 # 10 双机位拍照（Dual-Camera Photo）详细设计
 
+> 当前最小实现与边界见 [README.md](README.md)，下文为完整设计，不能视为已交付功能。
+>
 > 状态：设计稿 · 目标平台：Android 先行（两台同型号手机 + 两台 OpenBot） · 预计：同步双拍 MVP 3–4 天，完整版 8–12 天
 > 复用：09 PhotoBot 的跟踪/构图/选片、04 FollowCam 的 BLE 与运动控制、05 Zenoh 的链路与消息序列化
 
