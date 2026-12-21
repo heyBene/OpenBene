@@ -1,0 +1,24 @@
+{
+  "components": 85,
+  "connected_symbol_pins_verified": 262,
+  "network_count": 55,
+  "exported_kicad_netlist_matches_design": true,
+  "pcb_pad_map_verified_by_make_board": true,
+  "routing": "routed; see check.txt",
+  "hardware": "NOT TESTED",
+  "vias": 145,
+  "segments": 603,
+  "footprints": 89,
+  "layers": 4,
+  "pad_distance_mm": {
+    "U6-C15": 2.36,
+    "U7-C17": 2.36,
+    "U6-R12": 2.86,
+    "U7-R15": 2.86,
+    "U4-C13": 2.31,
+    "U4-C12": 3.04,
+    "U1-C3": 1.43,
+    "U2-C6": 1.43,
+    "U3-C9": 1.43
+  }
+}

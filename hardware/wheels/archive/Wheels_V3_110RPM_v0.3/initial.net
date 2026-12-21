@@ -1,0 +1,4756 @@
+(export
+	(version "E")
+	(design
+		(source "C:\\Users\\jiken\\.codex\\visualizations\\2026\\12\\18\\01a2874e-48c5-7483-83af-b5936eec6743\\Wheels_V3_110RPM_v0.3\\Wheels_V3.kicad_sch")
+		(date "2026-12-21T11:55:36")
+		(tool "Eeschema 10.0.9")
+		(textvar
+			(name "DESIGN_STATUS") "PLACEMENT DRAFT - NOT FOR FABRICATION")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Wheels V3 - component placement review")
+				(company "HeyBene / Wheels")
+				(rev "0.3 PLACEMENT")
+				(date "2026-12-19")
+				(source "Wheels_V3.kicad_sch")
+				(comment
+					(number "1")
+					(value "NO NETS - NO FOOTPRINTS - NOT FOR FABRICATION")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/01 - 主控与外设/")
+			(tstamps "/a7601e94-39d2-5c3a-8d1f-82f874b24d69/")
+			(title_block
+				(title "Controller, existing servo converter and interfaces")
+				(company "HeyBene / Wheels")
+				(rev "0.3 PLACEMENT")
+				(date "2026-12-19")
+				(source "01_Controller_Interfaces.kicad_sch")
+				(comment
+					(number "1")
+					(value "NO NETS - NO FOOTPRINTS - NOT FOR FABRICATION")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
+			(name "/02 - 双电机驱动/")
+			(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			(title_block
+				(title "Two DRV8870 motor drivers and encoder interfaces")
+				(company "HeyBene / Wheels")
+				(rev "0.3 PLACEMENT")
+				(date "2026-12-19")
+				(source "02_Motor_Drivers.kicad_sch")
+				(comment
+					(number "1")
+					(value "NO NETS - NO FOOTPRINTS - NOT FOR FABRICATION")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "4")
+			(name "/03 - 电源与电量检测/")
+			(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			(title_block
+				(title "Power entry, current monitor and regulator placeholders")
+				(company "HeyBene / Wheels")
+				(rev "0.3 PLACEMENT")
+				(date "2026-12-19")
+				(source "03_Power_Monitor.kicad_sch")
+				(comment
+					(number "1")
+					(value "NO NETS - NO FOOTPRINTS - NOT FOR FABRICATION")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C10")
+			(value "TBD / HALL FILTER")
+			(fields
+				(field
+					(name "Design_Status") "参数待确认")
+				(field
+					(name "Role") "霍尔 ADC 滤波电容候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "参数待确认")
+			)
+			(property
+				(name "Role")
+				(value "霍尔 ADC 滤波电容候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "01 - 主控与外设")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Controller_Interfaces.kicad_sch")
+			)
+			(sheetpath
+				(names "/01 - 主控与外设/")
+				(tstamps "/a7601e94-39d2-5c3a-8d1f-82f874b24d69/")
+			)
+			(tstamps "fb035e94-33d9-53f5-b34d-0e12b851f0ef")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "URT1_UART_LOGIC / ORDER_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "信号集合 TX/RX/GND/逻辑电源；逻辑电源接法及针序待确认")
+				(field
+					(name "Role") "舵机转换模块逻辑接口")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_4P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "信号集合 TX/RX/GND/逻辑电源；逻辑电源接法及针序待确认")
+			)
+			(property
+				(name "Role")
+				(value "舵机转换模块逻辑接口")
+			)
+			(property
+				(name "Sheetname")
+				(value "01 - 主控与外设")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Controller_Interfaces.kicad_sch")
+			)
+			(sheetpath
+				(names "/01 - 主控与外设/")
+				(tstamps "/a7601e94-39d2-5c3a-8d1f-82f874b24d69/")
+			)
+			(tstamps "56404dee-c75d-5167-89ba-fe61b30eeb8a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "URT1_SERVO_POWER / TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "VSERVO 电压、电流及针序待确认")
+				(field
+					(name "Role") "URT-1 V1 动力供电接口")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_2P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "VSERVO 电压、电流及针序待确认")
+			)
+			(property
+				(name "Role")
+				(value "URT-1 V1 动力供电接口")
+			)
+			(property
+				(name "Sheetname")
+				(value "01 - 主控与外设")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Controller_Interfaces.kicad_sch")
+			)
+			(sheetpath
+				(names "/01 - 主控与外设/")
+				(tstamps "/a7601e94-39d2-5c3a-8d1f-82f874b24d69/")
+			)
+			(tstamps "09d06eee-e027-5a29-8acc-18e4fe4e6ad2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "HALL / ORDER_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "传感器供电、GND、ADC 输出；针序及输出电压待确认")
+				(field
+					(name "Role") "iPad 在位模拟霍尔接口")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_3P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "传感器供电、GND、ADC 输出；针序及输出电压待确认")
+			)
+			(property
+				(name "Role")
+				(value "iPad 在位模拟霍尔接口")
+			)
+			(property
+				(name "Sheetname")
+				(value "01 - 主控与外设")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Controller_Interfaces.kicad_sch")
+			)
+			(sheetpath
+				(names "/01 - 主控与外设/")
+				(tstamps "/a7601e94-39d2-5c3a-8d1f-82f874b24d69/")
+			)
+			(tstamps "64cf937f-a191-550e-b278-44845f469479")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "RELAY_CTRL / ORDER_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "模块供电、控制电平和触点控制对象待确认；不直接驱动线圈")
+				(field
+					(name "Role") "外部继电器模块控制接口")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_3P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "模块供电、控制电平和触点控制对象待确认；不直接驱动线圈")
+			)
+			(property
+				(name "Role")
+				(value "外部继电器模块控制接口")
+			)
+			(property
+				(name "Sheetname")
+				(value "01 - 主控与外设")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Controller_Interfaces.kicad_sch")
+			)
+			(sheetpath
+				(names "/01 - 主控与外设/")
+				(tstamps "/a7601e94-39d2-5c3a-8d1f-82f874b24d69/")
+			)
+			(tstamps "2c61eafe-9ec7-5932-b614-8242080fbcdc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "TBD / HALL SERIES")
+			(fields
+				(field
+					(name "Design_Status") "阻容值依传感器输出与 ADC 条件决定")
+				(field
+					(name "Role") "霍尔输入串联保护电阻候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "阻容值依传感器输出与 ADC 条件决定")
+			)
+			(property
+				(name "Role")
+				(value "霍尔输入串联保护电阻候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "01 - 主控与外设")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Controller_Interfaces.kicad_sch")
+			)
+			(sheetpath
+				(names "/01 - 主控与外设/")
+				(tstamps "/a7601e94-39d2-5c3a-8d1f-82f874b24d69/")
+			)
+			(tstamps "d4f355df-3a0c-5d70-b4bb-5d7ee787d5be")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "ESP32-S3-DEV-KIT-NXR8 (existing)")
+			(datasheet "https://files.waveshare.com/upload/e/e1/ESP32-S3-DEV-KIT-N8R8-schematic.pdf")
+			(description "Existing plug-in development board. P1/P2 numbering follows the reference schematic. Verify actual header orientation/spacing before footprint creation.")
+			(fields
+				(field
+					(name "Design_Status") "P1/P2 参考原厂图；实物方向、排距及封装待确认")
+				(field
+					(name "Role") "保留现有主控开发板")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://files.waveshare.com/upload/e/e1/ESP32-S3-DEV-KIT-N8R8-schematic.pdf")
+				(field
+					(name "Description") "Existing plug-in development board. P1/P2 numbering follows the reference schematic. Verify actual header orientation/spacing before footprint creation.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "ESP32_S3_DEVKIT_NXR8")
+				(description "Existing plug-in development board. P1/P2 numbering follows the reference schematic. Verify actual header orientation/spacing before footprint creation.")
+			)
+			(property
+				(name "Design_Status")
+				(value "P1/P2 参考原厂图；实物方向、排距及封装待确认")
+			)
+			(property
+				(name "Role")
+				(value "保留现有主控开发板")
+			)
+			(property
+				(name "Sheetname")
+				(value "01 - 主控与外设")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Controller_Interfaces.kicad_sch")
+			)
+			(sheetpath
+				(names "/01 - 主控与外设/")
+				(tstamps "/a7601e94-39d2-5c3a-8d1f-82f874b24d69/")
+			)
+			(tstamps "81041847-e3e7-5617-b067-267d4c1a0bc1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P1_01")
+						)
+						(pin
+							(num "P1_02")
+						)
+						(pin
+							(num "P1_03")
+						)
+						(pin
+							(num "P1_04")
+						)
+						(pin
+							(num "P1_05")
+						)
+						(pin
+							(num "P1_06")
+						)
+						(pin
+							(num "P1_07")
+						)
+						(pin
+							(num "P1_08")
+						)
+						(pin
+							(num "P1_09")
+						)
+						(pin
+							(num "P1_10")
+						)
+						(pin
+							(num "P1_11")
+						)
+						(pin
+							(num "P1_12")
+						)
+						(pin
+							(num "P1_13")
+						)
+						(pin
+							(num "P1_14")
+						)
+						(pin
+							(num "P1_15")
+						)
+						(pin
+							(num "P1_16")
+						)
+						(pin
+							(num "P1_17")
+						)
+						(pin
+							(num "P1_18")
+						)
+						(pin
+							(num "P1_19")
+						)
+						(pin
+							(num "P1_20")
+						)
+						(pin
+							(num "P1_21")
+						)
+						(pin
+							(num "P1_22")
+						)
+						(pin
+							(num "P2_01")
+						)
+						(pin
+							(num "P2_02")
+						)
+						(pin
+							(num "P2_03")
+						)
+						(pin
+							(num "P2_04")
+						)
+						(pin
+							(num "P2_05")
+						)
+						(pin
+							(num "P2_06")
+						)
+						(pin
+							(num "P2_07")
+						)
+						(pin
+							(num "P2_08")
+						)
+						(pin
+							(num "P2_09")
+						)
+						(pin
+							(num "P2_10")
+						)
+						(pin
+							(num "P2_11")
+						)
+						(pin
+							(num "P2_12")
+						)
+						(pin
+							(num "P2_13")
+						)
+						(pin
+							(num "P2_14")
+						)
+						(pin
+							(num "P2_15")
+						)
+						(pin
+							(num "P2_16")
+						)
+						(pin
+							(num "P2_17")
+						)
+						(pin
+							(num "P2_18")
+						)
+						(pin
+							(num "P2_19")
+						)
+						(pin
+							(num "P2_20")
+						)
+						(pin
+							(num "P2_21")
+						)
+						(pin
+							(num "P2_22")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C1")
+			(value "100n / VOLTAGE_TBD")
+			(fields
+				(field
+					(name "Design_Status") "100n 按驱动手册；介质、耐压及封装待定")
+				(field
+					(name "Role") "左驱动 VM 去耦电容")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "100n 按驱动手册；介质、耐压及封装待定")
+			)
+			(property
+				(name "Role")
+				(value "左驱动 VM 去耦电容")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "641ce2d1-e9b1-5a35-b73f-a5145ab402c7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "TBD / VM BULK")
+			(fields
+				(field
+					(name "Design_Status") "容量、耐压、ESR 与纹波能力待定")
+				(field
+					(name "Role") "左驱动母线储能电容")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "容量、耐压、ESR 与纹波能力待定")
+			)
+			(property
+				(name "Role")
+				(value "左驱动母线储能电容")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "b34398a0-9af3-5ebb-84b9-bdc044507c03")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100n / VOLTAGE_TBD")
+			(fields
+				(field
+					(name "Design_Status") "100n 按驱动手册；介质、耐压及封装待定")
+				(field
+					(name "Role") "右驱动 VM 去耦电容")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "100n 按驱动手册；介质、耐压及封装待定")
+			)
+			(property
+				(name "Role")
+				(value "右驱动 VM 去耦电容")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "7a037b04-bcd7-5b91-9d2d-e715177a2c6f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "TBD / VM BULK")
+			(fields
+				(field
+					(name "Design_Status") "容量、耐压、ESR 与纹波能力待定")
+				(field
+					(name "Role") "右驱动母线储能电容")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "容量、耐压、ESR 与纹波能力待定")
+			)
+			(property
+				(name "Role")
+				(value "右驱动母线储能电容")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "312754a4-2e56-5df1-94b4-ebf9e369a0b0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "MOTOR_L / 110 RPM / 6P TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "90:1，编码器优先验证 3.3 V，针序、型号和电平待确认")
+				(field
+					(name "Role") "左 JGB37-520 12 V 110 RPM 电机及编码器六线接口")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_6P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "90:1，编码器优先验证 3.3 V，针序、型号和电平待确认")
+			)
+			(property
+				(name "Role")
+				(value "左 JGB37-520 12 V 110 RPM 电机及编码器六线接口")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "a05ec561-9304-5e91-983d-d5eec850f422")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "MOTOR_R / 110 RPM / 6P TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "90:1，编码器优先验证 3.3 V，针序、型号和电平待确认")
+				(field
+					(name "Role") "右 JGB37-520 12 V 110 RPM 电机及编码器六线接口")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_6P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "90:1，编码器优先验证 3.3 V，针序、型号和电平待确认")
+			)
+			(property
+				(name "Role")
+				(value "右 JGB37-520 12 V 110 RPM 电机及编码器六线接口")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "6f2aa721-c6ce-527c-8ec5-d24ce7a09ea0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "TBD / L ISEN")
+			(fields
+				(field
+					(name "Design_Status") "不能仅凭旧 BOM 定值；需结合启动/堵转及 VREF 核定")
+				(field
+					(name "Role") "左驱动限流采样电阻")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "不能仅凭旧 BOM 定值；需结合启动/堵转及 VREF 核定")
+			)
+			(property
+				(name "Role")
+				(value "左驱动限流采样电阻")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "52b316a7-20c8-52f2-b804-4ec2e34ef9fa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "TBD / L VREF TOP")
+			(fields
+				(field
+					(name "Design_Status") "VREF 来源及限流阈值待定")
+				(field
+					(name "Role") "左驱动 VREF 网络上臂候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "VREF 来源及限流阈值待定")
+			)
+			(property
+				(name "Role")
+				(value "左驱动 VREF 网络上臂候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "dccc0e7a-8ac6-513a-837e-88eb076d4845")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "TBD / L VREF BOTTOM")
+			(fields
+				(field
+					(name "Design_Status") "VREF 来源及限流阈值待定")
+				(field
+					(name "Role") "左驱动 VREF 网络下臂候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "VREF 来源及限流阈值待定")
+			)
+			(property
+				(name "Role")
+				(value "左驱动 VREF 网络下臂候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "3b44032e-6122-51f6-b4f0-349798ced6f4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "TBD / R ISEN")
+			(fields
+				(field
+					(name "Design_Status") "不能仅凭旧 BOM 定值；需结合启动/堵转及 VREF 核定")
+				(field
+					(name "Role") "右驱动限流采样电阻")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "不能仅凭旧 BOM 定值；需结合启动/堵转及 VREF 核定")
+			)
+			(property
+				(name "Role")
+				(value "右驱动限流采样电阻")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "98475d54-7d56-5b18-92dd-6c4e01b28078")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "TBD / R VREF TOP")
+			(fields
+				(field
+					(name "Design_Status") "VREF 来源及限流阈值待定")
+				(field
+					(name "Role") "右驱动 VREF 网络上臂候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "VREF 来源及限流阈值待定")
+			)
+			(property
+				(name "Role")
+				(value "右驱动 VREF 网络上臂候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "2ca237e1-d54f-5048-8641-4a682b4bd547")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "TBD / R VREF BOTTOM")
+			(fields
+				(field
+					(name "Design_Status") "VREF 来源及限流阈值待定")
+				(field
+					(name "Role") "右驱动 VREF 网络下臂候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "VREF 来源及限流阈值待定")
+			)
+			(property
+				(name "Role")
+				(value "右驱动 VREF 网络下臂候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "8ebe99c8-344f-5697-9c61-47737e41a780")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "DRV8870DDAR / L")
+			(datasheet "https://www.ti.com/lit/ds/symlink/drv8870.pdf")
+			(description "DDA package. Symbol pad 9 denotes the exposed thermal pad; confirm numbering against selected footprint. No production footprint assigned.")
+			(fields
+				(field
+					(name "Design_Status") "引脚表已对照 TI DDA 数据手册；功率及散热仍需核定")
+				(field
+					(name "Role") "左电机 H 桥驱动")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/drv8870.pdf")
+				(field
+					(name "Description") "DDA package. Symbol pad 9 denotes the exposed thermal pad; confirm numbering against selected footprint. No production footprint assigned.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "DRV8870_DDA")
+				(description "DDA package. Symbol pad 9 denotes the exposed thermal pad; confirm numbering against selected footprint. No production footprint assigned.")
+			)
+			(property
+				(name "Design_Status")
+				(value "引脚表已对照 TI DDA 数据手册；功率及散热仍需核定")
+			)
+			(property
+				(name "Role")
+				(value "左电机 H 桥驱动")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "89b8db0d-e2c1-5abd-b070-39938838724b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "DRV8870DDAR / R")
+			(datasheet "https://www.ti.com/lit/ds/symlink/drv8870.pdf")
+			(description "DDA package. Symbol pad 9 denotes the exposed thermal pad; confirm numbering against selected footprint. No production footprint assigned.")
+			(fields
+				(field
+					(name "Design_Status") "引脚表已对照 TI DDA 数据手册；功率及散热仍需核定")
+				(field
+					(name "Role") "右电机 H 桥驱动")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/drv8870.pdf")
+				(field
+					(name "Description") "DDA package. Symbol pad 9 denotes the exposed thermal pad; confirm numbering against selected footprint. No production footprint assigned.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "DRV8870_DDA")
+				(description "DDA package. Symbol pad 9 denotes the exposed thermal pad; confirm numbering against selected footprint. No production footprint assigned.")
+			)
+			(property
+				(name "Design_Status")
+				(value "引脚表已对照 TI DDA 数据手册；功率及散热仍需核定")
+			)
+			(property
+				(name "Role")
+				(value "右电机 H 桥驱动")
+			)
+			(property
+				(name "Sheetname")
+				(value "02 - 双电机驱动")
+			)
+			(property
+				(name "Sheetfile")
+				(value "02_Motor_Drivers.kicad_sch")
+			)
+			(sheetpath
+				(names "/02 - 双电机驱动/")
+				(tstamps "/5f685539-a67c-58fb-8680-1ff11918c156/")
+			)
+			(tstamps "e3ce0021-1d49-512f-9526-a44d15c9ed5e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "100n / VOLTAGE_TBD")
+			(fields
+				(field
+					(name "Design_Status") "耐压及封装待定")
+				(field
+					(name "Role") "INA219 逻辑供电去耦")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "耐压及封装待定")
+			)
+			(property
+				(name "Role")
+				(value "INA219 逻辑供电去耦")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "8fd3e799-9708-5bb2-8c0f-997cf39c81a9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "TBD / LOGIC INPUT")
+			(fields
+				(field
+					(name "Design_Status") "依最终稳压器数据手册选型")
+				(field
+					(name "Role") "逻辑电源输入电容候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "依最终稳压器数据手册选型")
+			)
+			(property
+				(name "Role")
+				(value "逻辑电源输入电容候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "832aceec-5592-528a-bb31-c2ee9457b611")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "TBD / LOGIC OUTPUT")
+			(fields
+				(field
+					(name "Design_Status") "依最终稳压器数据手册选型")
+				(field
+					(name "Role") "逻辑电源输出电容候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "依最终稳压器数据手册选型")
+			)
+			(property
+				(name "Role")
+				(value "逻辑电源输出电容候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "390e1544-d6b4-591a-a662-c29aadd6a64c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "TBD / SERVO INPUT")
+			(fields
+				(field
+					(name "Design_Status") "依最终稳压器数据手册选型")
+				(field
+					(name "Role") "舵机电源输入电容候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "依最终稳压器数据手册选型")
+			)
+			(property
+				(name "Role")
+				(value "舵机电源输入电容候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "1bc2f010-9497-5c73-901c-2395d2d593ea")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "TBD / SERVO OUTPUT")
+			(fields
+				(field
+					(name "Design_Status") "依最终稳压器数据手册选型")
+				(field
+					(name "Role") "舵机电源输出电容候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "依最终稳压器数据手册选型")
+			)
+			(property
+				(name "Role")
+				(value "舵机电源输出电容候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "1b2f508c-31a8-5fb9-a549-8587b622ace3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "TBD / BUS TVS")
+			(fields
+				(field
+					(name "Design_Status") "抑制形式、钳位电压、能量及封装待定")
+				(field
+					(name "Role") "电池母线瞬态保护候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "TVS_TBD")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "抑制形式、钳位电压、能量及封装待定")
+			)
+			(property
+				(name "Role")
+				(value "电池母线瞬态保护候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "32ff81e4-4e64-57e5-ad6a-44b991b990b3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "TBD / INPUT FUSE")
+			(fields
+				(field
+					(name "Design_Status") "额定电流、熔断特性及封装待电流预算确认")
+				(field
+					(name "Role") "输入过流保护候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Fuse_TBD")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "额定电流、熔断特性及封装待电流预算确认")
+			)
+			(property
+				(name "Role")
+				(value "输入过流保护候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "73deaa13-fcb7-507f-9050-34bd7092c921")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J7")
+			(value "BATTERY / ORDER_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "正负、额定电流及接法未冻结；目前不连接任何电源网络")
+				(field
+					(name "Role") "原电池输入")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_2P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "正负、额定电流及接法未冻结；目前不连接任何电源网络")
+			)
+			(property
+				(name "Role")
+				(value "原电池输入")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "bad2fedc-eead-5327-a9e8-a642da2ff253")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J8")
+			(value "SWITCH / FUNCTION_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "正负、额定电流及接法未冻结；目前不连接任何电源网络")
+				(field
+					(name "Role") "外部开关接口")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_2P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "正负、额定电流及接法未冻结；目前不连接任何电源网络")
+			)
+			(property
+				(name "Role")
+				(value "外部开关接口")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "629492c4-494d-5aa4-b1ff-92200a3c6cbf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J9")
+			(value "DOCK / PATH_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Design_Status") "正负、额定电流及接法未冻结；目前不连接任何电源网络")
+				(field
+					(name "Role") "外部充电电极接口")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "Connector_2P_TBD")
+				(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(property
+				(name "Design_Status")
+				(value "正负、额定电流及接法未冻结；目前不连接任何电源网络")
+			)
+			(property
+				(name "Role")
+				(value "外部充电电极接口")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "4e935098-cb7f-5b1a-9056-5ad23e759ce5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "TBD / TOTAL SHUNT")
+			(fields
+				(field
+					(name "Design_Status") "阻值、功率及 Kelvin 采样待核定；不能照搬旧 R100")
+				(field
+					(name "Role") "整机电流采样电阻")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "阻值、功率及 Kelvin 采样待核定；不能照搬旧 R100")
+			)
+			(property
+				(name "Role")
+				(value "整机电流采样电阻")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "6ace0aea-f169-538b-a422-9b81a991db8c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "TBD / SDA PULLUP")
+			(fields
+				(field
+					(name "Design_Status") "核对现有总线上拉后选值")
+				(field
+					(name "Role") "INA219 SDA 上拉候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "核对现有总线上拉后选值")
+			)
+			(property
+				(name "Role")
+				(value "INA219 SDA 上拉候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "f64d9470-103a-5776-ab69-3d739129ba77")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "TBD / SCL PULLUP")
+			(fields
+				(field
+					(name "Design_Status") "核对现有总线上拉后选值")
+				(field
+					(name "Role") "INA219 SCL 上拉候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Design_Status")
+				(value "核对现有总线上拉后选值")
+			)
+			(property
+				(name "Role")
+				(value "INA219 SCL 上拉候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "16aae28e-5f1e-5244-bdc5-f54114310c5d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "INA219AIDR (PROPOSED)")
+			(datasheet "https://www.ti.com/lit/ds/symlink/ina219.pdf")
+			(description "SOIC-8 pin map, not SOT-23 pin map. Candidate INA219AIDR. Shunt, filtering, address straps and calibration pending.")
+			(fields
+				(field
+					(name "Design_Status") "采用 SOIC-8 引脚；保留 INA219 功能，地址目标 0x40 尚未连线")
+				(field
+					(name "Role") "板载电池电流与电压检测 IC 候选")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/ina219.pdf")
+				(field
+					(name "Description") "SOIC-8 pin map, not SOT-23 pin map. Candidate INA219AIDR. Shunt, filtering, address straps and calibration pending.")
+			)
+			(libsource
+				(lib "WheelsDraft")
+				(part "INA219_SOIC8")
+				(description "SOIC-8 pin map, not SOT-23 pin map. Candidate INA219AIDR. Shunt, filtering, address straps and calibration pending.")
+			)
+			(property
+				(name "Design_Status")
+				(value "采用 SOIC-8 引脚；保留 INA219 功能，地址目标 0x40 尚未连线")
+			)
+			(property
+				(name "Role")
+				(value "板载电池电流与电压检测 IC 候选")
+			)
+			(property
+				(name "Sheetname")
+				(value "03 - 电源与电量检测")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_Power_Monitor.kicad_sch")
+			)
+			(sheetpath
+				(names "/03 - 电源与电量检测/")
+				(tstamps "/ffc0992a-2a1b-5358-8dca-bde88c2f1376/")
+			)
+			(tstamps "f1201da1-f72b-5548-911d-6861e3520ff9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "WheelsDraft")
+			(part "BUCK_FUNCTION_ONLY")
+			(description "Functional block only, NOT a selected regulator or physical module pin map. Excluded from PCB and purchase BOM.")
+			(fields
+				(field
+					(name "Reference") "M")
+				(field
+					(name "Value") "BUCK_FUNCTION_ONLY")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Functional block only, NOT a selected regulator or physical module pin map. Excluded from PCB and purchase BOM.")
+			)
+			(pins
+				(pin
+					(num "IN+")
+					(name "IN+")
+					(type "passive")
+				)
+				(pin
+					(num "IN-")
+					(name "IN-")
+					(type "passive")
+				)
+				(pin
+					(num "OUT+")
+					(name "OUT+")
+					(type "passive")
+				)
+				(pin
+					(num "OUT-")
+					(name "OUT-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "Connector_2P_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Connector_2P_TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "Connector_3P_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Connector_3P_TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "Connector_4P_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Connector_4P_TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "Connector_6P_TBD")
+			(description "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Connector_6P_TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector. Physical pin order, current rating, pitch and footprint are TBD.")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "DRV8870_DDA")
+			(description "DDA package. Symbol pad 9 denotes the exposed thermal pad; confirm numbering against selected footprint. No production footprint assigned.")
+			(docs "https://www.ti.com/lit/ds/symlink/drv8870.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "DRV8870_DDA")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/drv8870.pdf")
+				(field
+					(name "Description") "DDA package. Symbol pad 9 denotes the exposed thermal pad; confirm numbering against selected footprint. No production footprint assigned.")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "IN2")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "IN1")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "VREF")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "VM")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "OUT1")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "ISEN")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "OUT2")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "EP_GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "ESP32_S3_DEVKIT_NXR8")
+			(description "Existing plug-in development board. P1/P2 numbering follows the reference schematic. Verify actual header orientation/spacing before footprint creation.")
+			(docs "https://files.waveshare.com/upload/e/e1/ESP32-S3-DEV-KIT-N8R8-schematic.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ESP32_S3_DEVKIT_NXR8")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://files.waveshare.com/upload/e/e1/ESP32-S3-DEV-KIT-N8R8-schematic.pdf")
+				(field
+					(name "Description") "Existing plug-in development board. P1/P2 numbering follows the reference schematic. Verify actual header orientation/spacing before footprint creation.")
+			)
+			(pins
+				(pin
+					(num "P1_01")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P1_02")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P1_03")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "P1_04")
+					(name "GPIO4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_05")
+					(name "GPIO5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_06")
+					(name "GPIO6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_07")
+					(name "GPIO7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_08")
+					(name "GPIO15")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_09")
+					(name "GPIO16")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_10")
+					(name "GPIO17")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_11")
+					(name "GPIO18")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_12")
+					(name "GPIO8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_13")
+					(name "GPIO3_STRAP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_14")
+					(name "GPIO46_STRAP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_15")
+					(name "GPIO9")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_16")
+					(name "GPIO10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_17")
+					(name "GPIO11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_18")
+					(name "GPIO12")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_19")
+					(name "GPIO13")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_20")
+					(name "GPIO14")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P1_21")
+					(name "5V")
+					(type "passive")
+				)
+				(pin
+					(num "P1_22")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P2_01")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P2_02")
+					(name "GPIO43_TXD0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_03")
+					(name "GPIO44_RXD0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_04")
+					(name "GPIO1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_05")
+					(name "GPIO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_06")
+					(name "GPIO42")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_07")
+					(name "GPIO41")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_08")
+					(name "GPIO40")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_09")
+					(name "GPIO39")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_10")
+					(name "GPIO38_RGB")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_11")
+					(name "NC_R8_IO37")
+					(type "no_connect")
+				)
+				(pin
+					(num "P2_12")
+					(name "NC_R8_IO36")
+					(type "no_connect")
+				)
+				(pin
+					(num "P2_13")
+					(name "NC_R8_IO35")
+					(type "no_connect")
+				)
+				(pin
+					(num "P2_14")
+					(name "GPIO0_STRAP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_15")
+					(name "GPIO45_STRAP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_16")
+					(name "GPIO48")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_17")
+					(name "GPIO47")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_18")
+					(name "GPIO21")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_19")
+					(name "GPIO20_USB_DP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_20")
+					(name "GPIO19_USB_DM")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2_21")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P2_22")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "Fuse_TBD")
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse_TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "INA219_SOIC8")
+			(description "SOIC-8 pin map, not SOT-23 pin map. Candidate INA219AIDR. Shunt, filtering, address straps and calibration pending.")
+			(docs "https://www.ti.com/lit/ds/symlink/ina219.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "INA219_SOIC8")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/ina219.pdf")
+				(field
+					(name "Description") "SOIC-8 pin map, not SOT-23 pin map. Candidate INA219AIDR. Shunt, filtering, address straps and calibration pending.")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A1")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "A0")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "VS")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "IN-")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "IN+")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "TVS_TBD")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "TVS_TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "WheelsDraft")
+			(part "URT1_OFFBOARD_FUNCTION")
+			(description "Existing external URT-1. Functional ports only, not its physical pin order. Excluded from PCB and purchase BOM.")
+			(docs "https://files.seeedstudio.com/products/Feetech/URT-1%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.pdf")
+			(fields
+				(field
+					(name "Reference") "M")
+				(field
+					(name "Value") "URT1_OFFBOARD_FUNCTION")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://files.seeedstudio.com/products/Feetech/URT-1%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.pdf")
+				(field
+					(name "Description") "Existing external URT-1. Functional ports only, not its physical pin order. Excluded from PCB and purchase BOM.")
+			)
+			(pins
+				(pin
+					(num "GND")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "RX")
+					(name "UART_RX")
+					(type "passive")
+				)
+				(pin
+					(num "S")
+					(name "SCS_BUS")
+					(type "passive")
+				)
+				(pin
+					(num "SG")
+					(name "SERVO_GND")
+					(type "passive")
+				)
+				(pin
+					(num "TX")
+					(name "UART_TX")
+					(type "passive")
+				)
+				(pin
+					(num "V1")
+					(name "V1_SERVO")
+					(type "passive")
+				)
+				(pin
+					(num "VCC")
+					(name "LOGIC_VCC")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "WheelsDraft")
+			(uri "${KIPRJMOD}/WheelsDraft.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "unconnected-(C1-Pad1)")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "unconnected-(C1-Pad2)")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "unconnected-(C2-Pad1)")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "unconnected-(C2-Pad2)")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "unconnected-(C3-Pad1)")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "unconnected-(C3-Pad2)")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "unconnected-(C4-Pad1)")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "unconnected-(C4-Pad2)")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "unconnected-(C5-Pad1)")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "unconnected-(C5-Pad2)")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "unconnected-(C6-Pad1)")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "unconnected-(C6-Pad2)")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "unconnected-(C7-Pad1)")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "unconnected-(C7-Pad2)")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "unconnected-(C8-Pad1)")
+			(class "Default")
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "unconnected-(C8-Pad2)")
+			(class "Default")
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "unconnected-(C9-Pad1)")
+			(class "Default")
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "unconnected-(C9-Pad2)")
+			(class "Default")
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "unconnected-(C10-Pad1)")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "unconnected-(C10-Pad2)")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "unconnected-(D1-Pad1)")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "unconnected-(D1-Pad2)")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "unconnected-(F1-Pad1)")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "unconnected-(F1-Pad2)")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "unconnected-(J1-Pad1)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "unconnected-(J1-Pad2)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "unconnected-(J1-Pad3)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "unconnected-(J1-Pad4)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "unconnected-(J1-Pad5)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "unconnected-(J1-Pad6)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "6_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "unconnected-(J2-Pad1)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "unconnected-(J2-Pad2)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "unconnected-(J2-Pad3)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "unconnected-(J2-Pad4)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "unconnected-(J2-Pad5)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "unconnected-(J2-Pad6)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "6_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "unconnected-(J3-Pad1)")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "unconnected-(J3-Pad2)")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "unconnected-(J3-Pad3)")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "unconnected-(J3-Pad4)")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "unconnected-(J4-Pad1)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "unconnected-(J4-Pad2)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "unconnected-(J5-Pad1)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "unconnected-(J5-Pad2)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "unconnected-(J5-Pad3)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "unconnected-(J6-Pad1)")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "unconnected-(J6-Pad2)")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "unconnected-(J6-Pad3)")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "unconnected-(J7-Pad1)")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "unconnected-(J7-Pad2)")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "unconnected-(J8-Pad1)")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "unconnected-(J8-Pad2)")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "unconnected-(J9-Pad1)")
+			(class "Default")
+			(node
+				(ref "J9")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "unconnected-(J9-Pad2)")
+			(class "Default")
+			(node
+				(ref "J9")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "70")
+			(name "unconnected-(R1-Pad1)")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "71")
+			(name "unconnected-(R1-Pad2)")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "72")
+			(name "unconnected-(R2-Pad1)")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "73")
+			(name "unconnected-(R2-Pad2)")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "74")
+			(name "unconnected-(R3-Pad1)")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "75")
+			(name "unconnected-(R3-Pad2)")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "76")
+			(name "unconnected-(R4-Pad1)")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "77")
+			(name "unconnected-(R4-Pad2)")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "78")
+			(name "unconnected-(R5-Pad1)")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "79")
+			(name "unconnected-(R5-Pad2)")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "80")
+			(name "unconnected-(R6-Pad1)")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "81")
+			(name "unconnected-(R6-Pad2)")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "82")
+			(name "unconnected-(R7-Pad1)")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "83")
+			(name "unconnected-(R7-Pad2)")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "84")
+			(name "unconnected-(R8-Pad1)")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "85")
+			(name "unconnected-(R8-Pad2)")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "86")
+			(name "unconnected-(R9-Pad1)")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "87")
+			(name "unconnected-(R9-Pad2)")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "88")
+			(name "unconnected-(R10-Pad1)")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "89")
+			(name "unconnected-(R10-Pad2)")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "90")
+			(name "unconnected-(U1-3V3-PadP1_01)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_01")
+				(pinfunction "3V3_P1_01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "91")
+			(name "unconnected-(U1-3V3-PadP1_02)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_02")
+				(pinfunction "3V3_P1_02")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "92")
+			(name "unconnected-(U1-5V-PadP1_21)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_21")
+				(pinfunction "5V_P1_21")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "93")
+			(name "unconnected-(U1-EN-PadP1_03)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_03")
+				(pinfunction "EN_P1_03")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "94")
+			(name "unconnected-(U1-GND-PadP1_22)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_22")
+				(pinfunction "GND_P1_22")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "95")
+			(name "unconnected-(U1-GND-PadP2_01)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_01")
+				(pinfunction "GND_P2_01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "96")
+			(name "unconnected-(U1-GND-PadP2_21)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_21")
+				(pinfunction "GND_P2_21")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "97")
+			(name "unconnected-(U1-GND-PadP2_22)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_22")
+				(pinfunction "GND_P2_22")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "98")
+			(name "unconnected-(U1-GPIO0_STRAP-PadP2_14)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_14")
+				(pinfunction "GPIO0_STRAP_P2_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "99")
+			(name "unconnected-(U1-GPIO1-PadP2_04)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_04")
+				(pinfunction "GPIO1_P2_04")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "100")
+			(name "unconnected-(U1-GPIO2-PadP2_05)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_05")
+				(pinfunction "GPIO2_P2_05")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "101")
+			(name "unconnected-(U1-GPIO3_STRAP-PadP1_13)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_13")
+				(pinfunction "GPIO3_STRAP_P1_13")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "102")
+			(name "unconnected-(U1-GPIO4-PadP1_04)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_04")
+				(pinfunction "GPIO4_P1_04")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "103")
+			(name "unconnected-(U1-GPIO5-PadP1_05)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_05")
+				(pinfunction "GPIO5_P1_05")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "104")
+			(name "unconnected-(U1-GPIO6-PadP1_06)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_06")
+				(pinfunction "GPIO6_P1_06")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "105")
+			(name "unconnected-(U1-GPIO7-PadP1_07)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_07")
+				(pinfunction "GPIO7_P1_07")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "106")
+			(name "unconnected-(U1-GPIO8-PadP1_12)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_12")
+				(pinfunction "GPIO8_P1_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "107")
+			(name "unconnected-(U1-GPIO9-PadP1_15)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_15")
+				(pinfunction "GPIO9_P1_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "108")
+			(name "unconnected-(U1-GPIO10-PadP1_16)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_16")
+				(pinfunction "GPIO10_P1_16")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "109")
+			(name "unconnected-(U1-GPIO11-PadP1_17)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_17")
+				(pinfunction "GPIO11_P1_17")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "110")
+			(name "unconnected-(U1-GPIO12-PadP1_18)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_18")
+				(pinfunction "GPIO12_P1_18")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "111")
+			(name "unconnected-(U1-GPIO13-PadP1_19)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_19")
+				(pinfunction "GPIO13_P1_19")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "112")
+			(name "unconnected-(U1-GPIO14-PadP1_20)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_20")
+				(pinfunction "GPIO14_P1_20")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "113")
+			(name "unconnected-(U1-GPIO15-PadP1_08)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_08")
+				(pinfunction "GPIO15_P1_08")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "114")
+			(name "unconnected-(U1-GPIO16-PadP1_09)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_09")
+				(pinfunction "GPIO16_P1_09")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "115")
+			(name "unconnected-(U1-GPIO17-PadP1_10)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_10")
+				(pinfunction "GPIO17_P1_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "116")
+			(name "unconnected-(U1-GPIO18-PadP1_11)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_11")
+				(pinfunction "GPIO18_P1_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "117")
+			(name "unconnected-(U1-GPIO19_USB_DM-PadP2_20)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_20")
+				(pinfunction "GPIO19_USB_DM_P2_20")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "118")
+			(name "unconnected-(U1-GPIO20_USB_DP-PadP2_19)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_19")
+				(pinfunction "GPIO20_USB_DP_P2_19")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "119")
+			(name "unconnected-(U1-GPIO21-PadP2_18)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_18")
+				(pinfunction "GPIO21_P2_18")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "120")
+			(name "unconnected-(U1-GPIO38_RGB-PadP2_10)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_10")
+				(pinfunction "GPIO38_RGB_P2_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "121")
+			(name "unconnected-(U1-GPIO39-PadP2_09)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_09")
+				(pinfunction "GPIO39_P2_09")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "122")
+			(name "unconnected-(U1-GPIO40-PadP2_08)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_08")
+				(pinfunction "GPIO40_P2_08")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "123")
+			(name "unconnected-(U1-GPIO41-PadP2_07)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_07")
+				(pinfunction "GPIO41_P2_07")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "124")
+			(name "unconnected-(U1-GPIO42-PadP2_06)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_06")
+				(pinfunction "GPIO42_P2_06")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "125")
+			(name "unconnected-(U1-GPIO43_TXD0-PadP2_02)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_02")
+				(pinfunction "GPIO43_TXD0_P2_02")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "126")
+			(name "unconnected-(U1-GPIO44_RXD0-PadP2_03)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_03")
+				(pinfunction "GPIO44_RXD0_P2_03")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "127")
+			(name "unconnected-(U1-GPIO45_STRAP-PadP2_15)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_15")
+				(pinfunction "GPIO45_STRAP_P2_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "128")
+			(name "unconnected-(U1-GPIO46_STRAP-PadP1_14)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P1_14")
+				(pinfunction "GPIO46_STRAP_P1_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "129")
+			(name "unconnected-(U1-GPIO47-PadP2_17)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_17")
+				(pinfunction "GPIO47_P2_17")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "130")
+			(name "unconnected-(U1-GPIO48-PadP2_16)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_16")
+				(pinfunction "GPIO48_P2_16")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "131")
+			(name "unconnected-(U1-NC_R8_IO35-PadP2_13)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_13")
+				(pinfunction "NC_R8_IO35_P2_13")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "132")
+			(name "unconnected-(U1-NC_R8_IO36-PadP2_12)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_12")
+				(pinfunction "NC_R8_IO36_P2_12")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "133")
+			(name "unconnected-(U1-NC_R8_IO37-PadP2_11)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "P2_11")
+				(pinfunction "NC_R8_IO37_P2_11")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "134")
+			(name "unconnected-(U2-EP_GND-Pad9)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "9")
+				(pinfunction "EP_GND_9")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "135")
+			(name "unconnected-(U2-GND-Pad1)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "136")
+			(name "unconnected-(U2-IN1-Pad3)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "IN1_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "137")
+			(name "unconnected-(U2-IN2-Pad2)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "IN2_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "138")
+			(name "unconnected-(U2-ISEN-Pad7)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "ISEN_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "139")
+			(name "unconnected-(U2-OUT1-Pad6)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "OUT1_6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "140")
+			(name "unconnected-(U2-OUT2-Pad8)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "OUT2_8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "141")
+			(name "unconnected-(U2-VM-Pad5)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "VM_5")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "142")
+			(name "unconnected-(U2-VREF-Pad4)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "VREF_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "143")
+			(name "unconnected-(U3-EP_GND-Pad9)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "9")
+				(pinfunction "EP_GND_9")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "144")
+			(name "unconnected-(U3-GND-Pad1)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "145")
+			(name "unconnected-(U3-IN1-Pad3)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "IN1_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "146")
+			(name "unconnected-(U3-IN2-Pad2)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "IN2_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "147")
+			(name "unconnected-(U3-ISEN-Pad7)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "ISEN_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "148")
+			(name "unconnected-(U3-OUT1-Pad6)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "OUT1_6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "149")
+			(name "unconnected-(U3-OUT2-Pad8)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "OUT2_8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "150")
+			(name "unconnected-(U3-VM-Pad5)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "VM_5")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "151")
+			(name "unconnected-(U3-VREF-Pad4)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "VREF_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "152")
+			(name "unconnected-(U4-A0-Pad2)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "A0_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "153")
+			(name "unconnected-(U4-A1-Pad1)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "154")
+			(name "unconnected-(U4-GND-Pad6)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "155")
+			(name "unconnected-(U4-IN+-Pad8)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "IN+_8")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "156")
+			(name "unconnected-(U4-IN--Pad7)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "IN-_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "157")
+			(name "unconnected-(U4-SCL-Pad4)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "SCL_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "158")
+			(name "unconnected-(U4-SDA-Pad3)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "SDA_3")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "159")
+			(name "unconnected-(U4-VS-Pad5)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "VS_5")
+				(pintype "power_in")
+			)
+		)
+	)
+)

@@ -1,0 +1,39 @@
+﻿Sheet,Reference,Value,Role,Design_Status,PCB_BOM_Status,Footprint
+01_Controller_Interfaces.kicad_sch,U1,ESP32-S3-DEV-KIT-NXR8 (existing),保留现有主控开发板,P1/P2 参考原厂图；实物方向、排距及封装待确认,DRAFT: not an order list,UNASSIGNED
+01_Controller_Interfaces.kicad_sch,J3,URT1_UART_LOGIC / ORDER_TBD,舵机转换模块逻辑接口,信号集合 TX/RX/GND/逻辑电源；逻辑电源接法及针序待确认,DRAFT: not an order list,UNASSIGNED
+01_Controller_Interfaces.kicad_sch,J4,URT1_SERVO_POWER / TBD,URT-1 V1 动力供电接口,VSERVO 电压、电流及针序待确认,DRAFT: not an order list,UNASSIGNED
+01_Controller_Interfaces.kicad_sch,M1,URT-1 (EXISTING / OFFBOARD),外置舵机转换板，仅功能参考,不是主板采购件；不代表 URT-1 物理针序,EXCLUDED: functional/external block,UNASSIGNED
+01_Controller_Interfaces.kicad_sch,J5,HALL / ORDER_TBD,iPad 在位模拟霍尔接口,传感器供电、GND、ADC 输出；针序及输出电压待确认,DRAFT: not an order list,UNASSIGNED
+01_Controller_Interfaces.kicad_sch,R10,TBD / HALL SERIES,霍尔输入串联保护电阻候选,阻容值依传感器输出与 ADC 条件决定,DRAFT: not an order list,UNASSIGNED
+01_Controller_Interfaces.kicad_sch,C10,TBD / HALL FILTER,霍尔 ADC 滤波电容候选,参数待确认,DRAFT: not an order list,UNASSIGNED
+01_Controller_Interfaces.kicad_sch,J6,RELAY_CTRL / ORDER_TBD,外部继电器模块控制接口,模块供电、控制电平和触点控制对象待确认；不直接驱动线圈,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,U2,DRV8870DDAR / L,左电机 H 桥驱动,引脚表已对照 TI DDA 数据手册；功率及散热仍需核定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,R1,TBD / L ISEN,左驱动限流采样电阻,不能仅凭旧 BOM 定值；需结合启动/堵转及 VREF 核定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,R2,TBD / L VREF TOP,左驱动 VREF 网络上臂候选,VREF 来源及限流阈值待定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,R3,TBD / L VREF BOTTOM,左驱动 VREF 网络下臂候选,VREF 来源及限流阈值待定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,C1,100n / VOLTAGE_TBD,左驱动 VM 去耦电容,100n 按驱动手册；介质、耐压及封装待定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,C2,TBD / VM BULK,左驱动母线储能电容,容量、耐压、ESR 与纹波能力待定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,J1,MOTOR_L / 110 RPM / 6P TBD,左 JGB37-520 12 V 110 RPM 电机及编码器六线接口,90:1，编码器优先验证 3.3 V，针序、型号和电平待确认,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,U3,DRV8870DDAR / R,右电机 H 桥驱动,引脚表已对照 TI DDA 数据手册；功率及散热仍需核定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,R4,TBD / R ISEN,右驱动限流采样电阻,不能仅凭旧 BOM 定值；需结合启动/堵转及 VREF 核定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,R5,TBD / R VREF TOP,右驱动 VREF 网络上臂候选,VREF 来源及限流阈值待定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,R6,TBD / R VREF BOTTOM,右驱动 VREF 网络下臂候选,VREF 来源及限流阈值待定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,C3,100n / VOLTAGE_TBD,右驱动 VM 去耦电容,100n 按驱动手册；介质、耐压及封装待定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,C4,TBD / VM BULK,右驱动母线储能电容,容量、耐压、ESR 与纹波能力待定,DRAFT: not an order list,UNASSIGNED
+02_Motor_Drivers.kicad_sch,J2,MOTOR_R / 110 RPM / 6P TBD,右 JGB37-520 12 V 110 RPM 电机及编码器六线接口,90:1，编码器优先验证 3.3 V，针序、型号和电平待确认,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,J7,BATTERY / ORDER_TBD,原电池输入,正负、额定电流及接法未冻结；目前不连接任何电源网络,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,J8,SWITCH / FUNCTION_TBD,外部开关接口,正负、额定电流及接法未冻结；目前不连接任何电源网络,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,J9,DOCK / PATH_TBD,外部充电电极接口,正负、额定电流及接法未冻结；目前不连接任何电源网络,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,F1,TBD / INPUT FUSE,输入过流保护候选,额定电流、熔断特性及封装待电流预算确认,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,D1,TBD / BUS TVS,电池母线瞬态保护候选,抑制形式、钳位电压、能量及封装待定,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,U4,INA219AIDR (PROPOSED),板载电池电流与电压检测 IC 候选,采用 SOIC-8 引脚；保留 INA219 功能，地址目标 0x40 尚未连线,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,R7,TBD / TOTAL SHUNT,整机电流采样电阻,阻值、功率及 Kelvin 采样待核定；不能照搬旧 R100,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,R8,TBD / SDA PULLUP,INA219 SDA 上拉候选,核对现有总线上拉后选值,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,R9,TBD / SCL PULLUP,INA219 SCL 上拉候选,核对现有总线上拉后选值,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,C5,100n / VOLTAGE_TBD,INA219 逻辑供电去耦,耐压及封装待定,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,M2,5V_LOGIC REGULATOR / TBD,5V 逻辑电源功能占位,未选芯片或模块，无物理脚位定义；排除采购 BOM,EXCLUDED: functional/external block,UNASSIGNED
+03_Power_Monitor.kicad_sch,C6,TBD / LOGIC INPUT,逻辑电源输入电容候选,依最终稳压器数据手册选型,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,C7,TBD / LOGIC OUTPUT,逻辑电源输出电容候选,依最终稳压器数据手册选型,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,M3,VSERVO REGULATOR / TBD,舵机电源功能占位,输出电压和动态电流待舵机型号确认；无物理脚位定义,EXCLUDED: functional/external block,UNASSIGNED
+03_Power_Monitor.kicad_sch,C8,TBD / SERVO INPUT,舵机电源输入电容候选,依最终稳压器数据手册选型,DRAFT: not an order list,UNASSIGNED
+03_Power_Monitor.kicad_sch,C9,TBD / SERVO OUTPUT,舵机电源输出电容候选,依最终稳压器数据手册选型,DRAFT: not an order list,UNASSIGNED
