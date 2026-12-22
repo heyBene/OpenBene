@@ -1,0 +1,12 @@
+R2 Q1 polarity function screening - generic PMOS, NOT AO4407A vendor model
+Vbattery pack 0 16.8
+Rpack pack drain 0.1
+M1 drain gate protected protected PGEN L=1u W=1u
+Rgate gate 0 100k
+Dgate gate protected Z12
+Rload protected 0 10
+.model PGEN PMOS (LEVEL=1 VTO=-2 KP=10 LAMBDA=0 RD=0.003 RS=0.003 IS=1n)
+.model Z12 D (IS=1n N=1.5 BV=12 IBV=1m RS=5)
+.save v(pack) v(protected) v(gate) i(vbattery)
+.dc Vbattery -16.8 16.8 0.1
+.end

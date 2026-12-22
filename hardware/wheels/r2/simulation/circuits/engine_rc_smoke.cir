@@ -1,0 +1,7 @@
+RC engine smoke test, unrelated to PCB performance
+V1 in 0 PULSE(0 1 0 1n 1n 5m 10m)
+R1 in out 1k
+C1 out 0 1u
+.save v(in) v(out)
+.tran 10u 4m
+.end

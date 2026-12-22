@@ -1,6 +1,14 @@
 # Wheels 主板
 
-当前设计为 R2，支持两个 12 V、110 RPM 的 520 电机和一个俯仰总线舵机。板框为 66 × 88 mm，四层板，使用外置整包 BMS 的 4S 电池。
+## R2.1 当前评审版
+
+[工程](r21/kicad/Wheels_R21.kicad_pro) · [联合测试与限制](r21/README.md) · [评审包](releases/Wheels_R21_Review.zip)
+
+J2 经 F2 转接 J10，必须外接充电保护。R10 默认不装，电池采样不可用。低电量重载仍会掉压，未放行生产。
+
+## R2 历史基线
+
+R2 支持两个 12 V、110 RPM 的 520 电机和一个俯仰总线舵机。板框为 66 × 88 mm，四层板，使用外置整包 BMS 的 4S 电池。
 
 从 [KiCad 工程入口](r2/kicad/Wheels_R2.kicad_pro)打开工程。首次评审请先阅读[验收说明](r2/docs/验收说明.md)。该版本已经布线并通过所配置的 KiCad 检查，尚未进行实物验证，部分料号与实物接口仍需确认。
 
@@ -10,7 +18,9 @@
 |[r2/docs](r2/docs/)|验收说明、原理图 PDF、PCB 分层 PDF|
 |[r2/bom](r2/bom/)|BOM 元器件清单|
 |[r2/reports](r2/reports/)|ERC、DRC、网络表及引脚核对记录|
-|[releases/Wheels_R2_Review.zip](releases/Wheels_R2_Review.zip)|当前 R2 验收资料压缩包|
+|[r2/simulation](r2/simulation/README.md)|电路仿真输入、模型、波形和结果，结论见[仿真报告](r2/simulation/仿真报告.md)|
+|[releases/Wheels_R2_Review.zip](releases/Wheels_R2_Review.zip)|R2 仿真前的原始验收快照|
+|[releases/Wheels_R2_Simulation_Review.zip](releases/Wheels_R2_Simulation_Review.zip)|含第一轮仿真结果与当前工程的评审包，已标注充电保护待整改项|
 |[archive](archive/)|历史方案、旧工程、生成脚本、中间文件和原始压缩包|
 
 后续设计修改以 `r2/kicad` 为准，并同步更新 BOM、说明、检查报告和验收压缩包。保留 `Wheels.pretty`、`WheelsDraft.kicad_sym` 和两个库表，库表通过 `${KIPRJMOD}` 引用本地库。

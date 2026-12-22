@@ -1,0 +1,11 @@
+R2 charging-path reversed-pack screening - generic Schottky, NOT vendor SS54 model
+Vset setpoint 0 16.8
+Bcharger 0 charger I={min(1,max(0,(v(setpoint)-v(charger))/0.15))}
+Roff charger 0 1Meg
+Rwire charger charge 0.10
+D7 charge battery SCHOTTKY
+Vbattery battery 0 16.8
+.model SCHOTTKY D (IS=10u N=1.3 RS=0.025 BV=40 IBV=100u)
+.save v(battery) v(charge) v(charger) i(vbattery)
+.dc Vbattery -16.8 16.8 0.1
+.end

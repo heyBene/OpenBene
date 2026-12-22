@@ -1,0 +1,20 @@
+Wheels R2 U1 3.3V startup, TI unencrypted device model, nominal components
+.include "../models/ti-original/TPS54302_PSPICE_TRANS/TPS54302_TRANS.LIB"
+Vsource battery 0 PWL(0 0 100u 16.8)
+Rsource battery vin 0.10
+Cin vin 0 10u
+CinHF vin 0 100n
+XU1 boot en 0 sw vin fb TPS54302_TRANS PARAMS: STEADY_STATE=0
+Ren en 0 1G
+Cboot boot sw 100n
+L1 sw lind 10u
+Rdcr lind out 0.018
+Resr out cap 0.005
+Cout cap 0 44u
+Rtop out fb 45.3k
+Rbottom fb 0 10k
+Iload out 0 DC 0.3
+.options reltol=0.003 abstol=1n vntol=10u
+.save v(vin) v(out) v(sw) v(en) v(fb) i(l1) i(vsource)
+.tran 1u 12m 0 100n
+.end

@@ -1,0 +1,22 @@
+u2_12v_step steady-state load transient; nominal caps; TI model with external EN IC portability fix
+.include "../models/TPS54302_ngspice.LIB"
+Vsource battery 0 DC 16.8
+Rsource battery vin 0.10
+Cin vin 0 10u
+CinHF vin 0 100n
+XU1 boot en 0 sw vin fb TPS54302_TRANS PARAMS: STEADY_STATE=1
+Ren en 0 1G
+Cboot boot sw 100n
+L1 sw lind 10u
+Rdcr lind out 0.018
+Resr out cap 0.005
+Cout cap 0 244u
+Rtop out fb 191k
+Rbottom fb 0 10k
+Rload out 0 39.932
+Istep out 0 PWL(0 0 500u 0 510u 2.1 1m 2.1 1010u 0)
+.ic v(en)=3 v(out)=11.9796 v(cap)=11.9796 v(fb)=0.596
+.options klu rshunt=1e12 method=gear reltol=0.005 abstol=1n vntol=10u
+.save v(vin) v(out) v(sw) v(en) v(fb) i(l1) i(vsource)
+.tran 500n 1.5m 0 500n uic
+.end

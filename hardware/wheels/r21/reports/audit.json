@@ -1,0 +1,18 @@
+{
+  "components": 85,
+  "pads": 281,
+  "nets": 75,
+  "charge_island": true,
+  "r2_baseline": true,
+  "sha256": {
+    "kicad\\01_Power.kicad_sch": "23c704bac8aaceddacdde620e65a1203a50d232489a3025b8f7dfad9182bbd15",
+    "kicad\\02_Control.kicad_sch": "282c3393e00c2e7918e415836a41957b42d3f6f71b3df90e43e44ef5d6a87b44",
+    "kicad\\03_Motors.kicad_sch": "81f8988e0a39047eeeb3684bffb0c4731174f40e6008745817440cdaf0085a9c",
+    "kicad\\04_Servo.kicad_sch": "c615f3ef838009823657f9daefd7c8c6c41f290adff61df706b77d77eacadd6c",
+    "kicad\\WheelsDraft.kicad_sym": "ec289441759ce333b044766b617898032c04bbbeb7274786b1d31a42c0ed66cd",
+    "kicad\\Wheels_R21.kicad_pcb": "fce02531e4662de4b7b9df1e943d007528d13c64e7f5aa2fd53583ff73008935",
+    "kicad\\Wheels_R21.kicad_pro": "913312205e0b24b9e7bf103069dfa2c30aaa07d3686800c04beec08b0a6c6e26",
+    "kicad\\Wheels_R21.kicad_sch": "6d778a394d522beeaa2a29396c27c713ba3ce5fb4449b4d6ab549c4b16e3f102",
+    "bom\\BOM_R21.csv": "161147679c052603c09c1c12f1fab95b1f02dc1db83e5950db14ac9527969bcd"
+  }
+}

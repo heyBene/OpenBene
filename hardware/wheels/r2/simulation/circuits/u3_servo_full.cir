@@ -1,0 +1,24 @@
+u3_servo_full startup then load-step; 27C; generic parasitics; no PCB extraction
+.include "../models/TPS54302_ngspice.LIB"
+Vsource battery 0 PWL(0 0 100u 16.8)
+Rsource battery vin 0.10
+Cin vin 0 10u
+CinHF vin 0 100n
+XU1 boot en 0 sw vin fb TPS54302_TRANS PARAMS: STEADY_STATE=0
+Ren en 0 1G
+Cboot boot sw 100n
+L1 sw lind 10u
+Rdcr lind out 0.018
+Resr out cap 0.005
+Cout cap 0 44u
+Rbulk out bulk 0.1
+Cbulk bulk 0 100u
+Rtop out fb 107k
+Rbottom fb 0 10k
+Rload out 0 69.732
+Istep out 0 PWL(0 0 6m 0 6.01m 1.4 7m 1.4 7.01m 0)
+.ic v(en)=0
+.options klu rshunt=1e12 method=gear reltol=0.005 abstol=1n vntol=10u
+.save v(vin) v(out) v(sw) v(en) v(fb) i(l1) i(vsource)
+.tran 1u 8m 0 500n
+.end

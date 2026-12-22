@@ -1,0 +1,6 @@
+braking_open_bound
+Crail rail 0 244u IC=12
+Iregen 0 rail PWL(0 0 1u 1 501u 1 502u 0)
+.save v(rail)
+.tran 1u 600u uic
+.end

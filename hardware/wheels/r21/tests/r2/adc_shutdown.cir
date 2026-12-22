@@ -1,0 +1,10 @@
+adc_shutdown
+Vbat bat 0 16.8
+R10 bat adc 100k
+R11 adc 0 20k
+Dclamp adc sink diode
+.model diode D(Is=1n N=1)
+Vclamp sink 0 0
+.save i(vclamp)
+.dc Vbat 0 16.8 .1
+.end

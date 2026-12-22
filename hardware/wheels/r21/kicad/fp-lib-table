@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Wheels")(type "KiCad")(uri "${KIPRJMOD}/Wheels.pretty")(options "")(descr "R2 variants")))
