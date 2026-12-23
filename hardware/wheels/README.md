@@ -4,6 +4,13 @@
 
 [工程](r21/kicad/Wheels_R21.kicad_pro) · [联合测试与限制](r21/README.md) · [评审包](releases/Wheels_R21_Review.zip)
 
+可交接审核资料如下。
+
+- [工程师审核 PDF](r21/handoff/Wheels_R21_Engineer_Review.pdf)，含已知问题、5 页原理图和 PCB 正面图。
+- [完整 I/O 分配 PDF](r21/docs/io/Wheels_R21_All_IO.pdf)，包含全部模组引脚及外接插座。
+- [可编辑 I/O 表格 CSV](r21/docs/io/Wheels_R21_IO.csv)。
+- [硬件工程师交接包](r21/handoff/Wheels_R21_Engineer_Handoff.zip)，含工程、BOM、I/O 文件、检查与仿真资料。
+
 J2 经 F2 转接 J10，必须外接充电保护。R10 默认不装，电池采样不可用。低电量重载仍会掉压，未放行生产。
 
 ## R2 历史基线

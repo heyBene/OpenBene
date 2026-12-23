@@ -1,0 +1,13 @@
+{
+  "scope": "R2.1 current wiring, no board changes",
+  "gpio_count": 36,
+  "free": 14,
+  "uart": 4,
+  "board_allocated_including_inactive_adc": 15,
+  "internal_psram": 3,
+  "source_sha256": {
+    "bom\\BOM_R21.csv": "161147679c052603c09c1c12f1fab95b1f02dc1db83e5950db14ac9527969bcd",
+    "kicad\\02_Control.kicad_sch": "282c3393e00c2e7918e415836a41957b42d3f6f71b3df90e43e44ef5d6a87b44",
+    "reports\\net.xml": "613167d7e12c52ecf16fc3d3117dff1b0bb951b9878107a084d03ecc6bb670e5"
+  }
+}
