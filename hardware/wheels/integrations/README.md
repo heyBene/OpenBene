@@ -4,6 +4,7 @@
 
 | 文档 | 内容 |
 |---|---|
+| [原板完整接线表](port_reuse/wiring/OpenBot_520_完整接线表.md) | CN8 接 ToF、两个空余电机口接舵机串口、电池分支稳压，附 PDF、CSV 和针脚定位图 |
 | [OpenBot V1C 底板复用](openbot_baseboard_v1c/README.md) | 四路 DRV8870、ESP32 型号、两轮适配、四串供电差异及工程资料缺口 |
 | [舵机与 ToF 扩展](openbot_baseboard_v1c/扩展舵机与ToF评估.md) | 底板与 CH340G 前板接口占用、独立 UART/I2C、供电及引线需求 |
 | [前部超声波板](openbot_front_sensor/README.md) | CH340G/CP2102N 两版组成、主要元器件和 Gerber 查看方式 |

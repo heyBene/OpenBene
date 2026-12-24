@@ -1,0 +1,849 @@
+{
+  "scope": "Static geometric checks on unchanged original Gerbers, not physical measurements. Connector numbers derived from official placement and pitch; verify housing orientation before making cables.",
+  "checks": [
+    {
+      "check": "MCU ground and 3V3 are distinct",
+      "pass": true
+    },
+    {
+      "check": "CN1 pin4 equals GPIO21",
+      "pass": true
+    },
+    {
+      "check": "CN1 pin5 equals ground",
+      "pass": true
+    },
+    {
+      "check": "CN2 pin4 equals GPIO35",
+      "pass": true
+    },
+    {
+      "check": "CN2 pin5 equals ground",
+      "pass": true
+    },
+    {
+      "check": "CN3 pin4 equals GPIO23",
+      "pass": true
+    },
+    {
+      "check": "CN3 pin5 equals ground",
+      "pass": true
+    },
+    {
+      "check": "CN4 pin4 equals GPIO36",
+      "pass": true
+    },
+    {
+      "check": "CN4 pin5 equals ground",
+      "pass": true
+    },
+    {
+      "check": "CN5 pin2 equals ESP32 UART0 RX GPIO3",
+      "pass": true
+    },
+    {
+      "check": "CN5 pin3 equals ESP32 UART0 TX GPIO1",
+      "pass": true
+    },
+    {
+      "check": "CN9 pin1 equals 3V3",
+      "pass": true
+    },
+    {
+      "check": "CN9 pin2 equals input-only GPIO34",
+      "pass": true
+    },
+    {
+      "check": "U4 pin1 ground",
+      "pass": true
+    },
+    {
+      "check": "U4 VM pin5 equals LED CN12 pin1",
+      "pass": true
+    },
+    {
+      "check": "U5 pin1 ground",
+      "pass": true
+    },
+    {
+      "check": "U5 VM pin5 equals LED CN12 pin1",
+      "pass": true
+    },
+    {
+      "check": "U6 pin1 ground",
+      "pass": true
+    },
+    {
+      "check": "U6 VM pin5 equals LED CN12 pin1",
+      "pass": true
+    },
+    {
+      "check": "U7 pin1 ground",
+      "pass": true
+    },
+    {
+      "check": "U7 VM pin5 equals LED CN12 pin1",
+      "pass": true
+    },
+    {
+      "check": "LED CN12 pin2 is not ground",
+      "pass": true
+    },
+    {
+      "check": "LED CN12 pin2 reaches Q6 collector pad",
+      "pass": true
+    },
+    {
+      "check": "Front CN1 CN2 CN3 pin1 shared",
+      "pass": true
+    },
+    {
+      "check": "Front CN1 CN2 CN3 pin2 shared",
+      "pass": true
+    },
+    {
+      "check": "Front CN1 CN2 CN3 pin3 shared",
+      "pass": true
+    },
+    {
+      "check": "Six contacts on CN2/CN3 provide only 3 copper nets",
+      "pass": true
+    }
+  ],
+  "module_signal_net_groups": {
+    "GND": [
+      4
+    ],
+    "3V3": [
+      88
+    ],
+    "EN": [
+      17
+    ],
+    "GPIO36": [
+      89
+    ],
+    "GPIO39": [
+      65
+    ],
+    "GPIO34": [
+      47
+    ],
+    "GPIO35": [
+      67
+    ],
+    "GPIO32": [
+      55
+    ],
+    "GPIO33": [
+      56
+    ],
+    "GPIO25": [
+      57
+    ],
+    "GPIO26": [
+      46
+    ],
+    "GPIO27": [
+      45
+    ],
+    "GPIO14": [
+      18
+    ],
+    "GPIO12": [
+      19
+    ],
+    "GPIO0": [
+      14
+    ],
+    "GPIO4": [
+      40
+    ],
+    "GPIO16": [
+      42
+    ],
+    "GPIO17": [
+      41
+    ],
+    "GPIO5": [
+      52
+    ],
+    "GPIO18": [
+      51
+    ],
+    "GPIO19": [
+      54
+    ],
+    "GPIO21": [
+      63
+    ],
+    "GPIO3": [
+      15
+    ],
+    "GPIO1": [
+      16
+    ],
+    "GPIO22": [
+      60
+    ],
+    "GPIO23": [
+      120
+    ],
+    "GPIO13": [
+      32
+    ],
+    "GPIO15": [
+      25
+    ],
+    "GPIO2": [
+      24
+    ]
+  },
+  "base_connectors": {
+    "CN1": [
+      {
+        "pin": 1,
+        "x_mm": 34.99993,
+        "y_mm": 4.99999,
+        "net": [
+          72
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 34.99993,
+        "y_mm": 6.99999,
+        "net": [
+          88
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 34.99993,
+        "y_mm": 8.99998,
+        "net": [
+          82
+        ]
+      },
+      {
+        "pin": 4,
+        "x_mm": 34.99993,
+        "y_mm": 10.99998,
+        "net": [
+          63
+        ]
+      },
+      {
+        "pin": 5,
+        "x_mm": 34.99993,
+        "y_mm": 12.99997,
+        "net": [
+          4
+        ]
+      },
+      {
+        "pin": 6,
+        "x_mm": 34.99993,
+        "y_mm": 14.99997,
+        "net": [
+          74
+        ]
+      }
+    ],
+    "CN2": [
+      {
+        "pin": 1,
+        "x_mm": 19.99996,
+        "y_mm": 59.99988,
+        "net": [
+          69
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 19.99996,
+        "y_mm": 57.99988,
+        "net": [
+          88
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 19.99996,
+        "y_mm": 55.99989,
+        "net": [
+          68
+        ]
+      },
+      {
+        "pin": 4,
+        "x_mm": 19.99996,
+        "y_mm": 53.99989,
+        "net": [
+          67
+        ]
+      },
+      {
+        "pin": 5,
+        "x_mm": 19.99996,
+        "y_mm": 51.9999,
+        "net": [
+          4
+        ]
+      },
+      {
+        "pin": 6,
+        "x_mm": 19.99996,
+        "y_mm": 49.9999,
+        "net": [
+          76
+        ]
+      }
+    ],
+    "CN3": [
+      {
+        "pin": 1,
+        "x_mm": 55.50002,
+        "y_mm": 4.99999,
+        "net": [
+          109
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 55.50002,
+        "y_mm": 6.99999,
+        "net": [
+          88
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 55.50002,
+        "y_mm": 8.99998,
+        "net": [
+          119
+        ]
+      },
+      {
+        "pin": 4,
+        "x_mm": 55.50002,
+        "y_mm": 10.99998,
+        "net": [
+          120
+        ]
+      },
+      {
+        "pin": 5,
+        "x_mm": 55.50002,
+        "y_mm": 12.99997,
+        "net": [
+          4
+        ]
+      },
+      {
+        "pin": 6,
+        "x_mm": 55.50002,
+        "y_mm": 14.99997,
+        "net": [
+          96
+        ]
+      }
+    ],
+    "CN4": [
+      {
+        "pin": 1,
+        "x_mm": 39.99992,
+        "y_mm": 59.99988,
+        "net": [
+          104
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 39.99992,
+        "y_mm": 57.99988,
+        "net": [
+          88
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 39.99992,
+        "y_mm": 55.99989,
+        "net": [
+          90
+        ]
+      },
+      {
+        "pin": 4,
+        "x_mm": 39.99992,
+        "y_mm": 53.99989,
+        "net": [
+          89
+        ]
+      },
+      {
+        "pin": 5,
+        "x_mm": 39.99992,
+        "y_mm": 51.9999,
+        "net": [
+          4
+        ]
+      },
+      {
+        "pin": 6,
+        "x_mm": 39.99992,
+        "y_mm": 49.9999,
+        "net": [
+          102
+        ]
+      }
+    ],
+    "CN5": [
+      {
+        "pin": 1,
+        "x_mm": 4.75005,
+        "y_mm": 27.31541,
+        "net": [
+          4
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 4.75005,
+        "y_mm": 28.57864,
+        "net": [
+          15
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 4.75005,
+        "y_mm": 29.84187,
+        "net": [
+          16
+        ]
+      },
+      {
+        "pin": 4,
+        "x_mm": 4.75005,
+        "y_mm": 31.10509,
+        "net": [
+          4
+        ]
+      },
+      {
+        "pin": 5,
+        "x_mm": 4.75005,
+        "y_mm": 32.36832,
+        "net": [
+          14
+        ]
+      },
+      {
+        "pin": 6,
+        "x_mm": 4.75005,
+        "y_mm": 33.63155,
+        "net": [
+          17
+        ]
+      },
+      {
+        "pin": 7,
+        "x_mm": 4.75005,
+        "y_mm": 34.89477,
+        "net": [
+          18
+        ]
+      },
+      {
+        "pin": 8,
+        "x_mm": 4.75005,
+        "y_mm": 36.158,
+        "net": [
+          19
+        ]
+      },
+      {
+        "pin": 9,
+        "x_mm": 4.75005,
+        "y_mm": 37.42123,
+        "net": [
+          20
+        ]
+      },
+      {
+        "pin": 10,
+        "x_mm": 4.75005,
+        "y_mm": 38.68445,
+        "net": [
+          20
+        ]
+      }
+    ],
+    "CN8": [
+      {
+        "pin": 1,
+        "x_mm": 43.58716,
+        "y_mm": 23.3172,
+        "net": [
+          97
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 42.33718,
+        "y_mm": 23.3172,
+        "net": [
+          88
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 41.08719,
+        "y_mm": 23.3172,
+        "net": [
+          4
+        ]
+      },
+      {
+        "pin": 4,
+        "x_mm": 39.83721,
+        "y_mm": 23.3172,
+        "net": [
+          25
+        ]
+      },
+      {
+        "pin": 5,
+        "x_mm": 38.58722,
+        "y_mm": 23.3172,
+        "net": [
+          24
+        ]
+      },
+      {
+        "pin": 6,
+        "x_mm": 37.33724,
+        "y_mm": 23.3172,
+        "net": [
+          14
+        ]
+      }
+    ],
+    "CN9": [
+      {
+        "pin": 1,
+        "x_mm": 14.39291,
+        "y_mm": 46.13173,
+        "net": [
+          88
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 14.39291,
+        "y_mm": 44.88155,
+        "net": [
+          47
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 14.39291,
+        "y_mm": 43.63136,
+        "net": [
+          4
+        ]
+      }
+    ],
+    "CN12": [
+      {
+        "pin": 1,
+        "x_mm": 69.9991,
+        "y_mm": 11.99972,
+        "net": [
+          97
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 69.9991,
+        "y_mm": 13.99972,
+        "net": [
+          140
+        ]
+      }
+    ]
+  },
+  "driver_pin_net_groups": {
+    "U4": {
+      "1": [
+        4
+      ],
+      "2": [
+        42
+      ],
+      "3": [
+        41
+      ],
+      "4": [
+        88
+      ],
+      "5": [
+        97
+      ],
+      "6": [
+        72
+      ],
+      "7": [
+        73
+      ],
+      "8": [
+        74
+      ]
+    },
+    "U5": {
+      "1": [
+        4
+      ],
+      "2": [
+        46
+      ],
+      "3": [
+        57
+      ],
+      "4": [
+        88
+      ],
+      "5": [
+        97
+      ],
+      "6": [
+        69
+      ],
+      "7": [
+        77
+      ],
+      "8": [
+        76
+      ]
+    },
+    "U6": {
+      "1": [
+        4
+      ],
+      "2": [
+        51
+      ],
+      "3": [
+        54
+      ],
+      "4": [
+        88
+      ],
+      "5": [
+        97
+      ],
+      "6": [
+        109
+      ],
+      "7": [
+        95
+      ],
+      "8": [
+        96
+      ]
+    },
+    "U7": {
+      "1": [
+        4
+      ],
+      "2": [
+        55
+      ],
+      "3": [
+        56
+      ],
+      "4": [
+        88
+      ],
+      "5": [
+        97
+      ],
+      "6": [
+        104
+      ],
+      "7": [
+        103
+      ],
+      "8": [
+        102
+      ]
+    }
+  },
+  "front_bump_connectors": {
+    "CN1": [
+      {
+        "pin": 1,
+        "x_mm": 41.9006,
+        "y_mm": -1.76987,
+        "net": [
+          50
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 43.15028,
+        "y_mm": -1.76987,
+        "net": [
+          11
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 44.39996,
+        "y_mm": -1.76987,
+        "net": [
+          1
+        ]
+      }
+    ],
+    "CN2": [
+      {
+        "pin": 1,
+        "x_mm": 8.34898,
+        "y_mm": -29.8003,
+        "net": [
+          50
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 7.09905,
+        "y_mm": -29.8003,
+        "net": [
+          11
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 5.84911,
+        "y_mm": -29.8003,
+        "net": [
+          1
+        ]
+      }
+    ],
+    "CN3": [
+      {
+        "pin": 1,
+        "x_mm": 60.44946,
+        "y_mm": -29.8003,
+        "net": [
+          50
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 59.19927,
+        "y_mm": -29.8003,
+        "net": [
+          11
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 57.94908,
+        "y_mm": -29.8003,
+        "net": [
+          1
+        ]
+      }
+    ],
+    "CN4": [
+      {
+        "pin": 1,
+        "x_mm": 27.52496,
+        "y_mm": -28.98394,
+        "net": [
+          1
+        ]
+      },
+      {
+        "pin": 2,
+        "x_mm": 28.77498,
+        "y_mm": -28.98394,
+        "net": [
+          28
+        ]
+      },
+      {
+        "pin": 3,
+        "x_mm": 30.025,
+        "y_mm": -28.98394,
+        "net": [
+          29
+        ]
+      },
+      {
+        "pin": 4,
+        "x_mm": 31.27502,
+        "y_mm": -28.98394,
+        "net": [
+          1
+        ]
+      },
+      {
+        "pin": 5,
+        "x_mm": 32.52504,
+        "y_mm": -28.98394,
+        "net": [
+          37
+        ]
+      },
+      {
+        "pin": 6,
+        "x_mm": 33.77506,
+        "y_mm": -28.98394,
+        "net": [
+          36
+        ]
+      },
+      {
+        "pin": 7,
+        "x_mm": 35.02508,
+        "y_mm": -28.98394,
+        "net": [
+          35
+        ]
+      },
+      {
+        "pin": 8,
+        "x_mm": 36.27509,
+        "y_mm": -28.98394,
+        "net": [
+          42
+        ]
+      },
+      {
+        "pin": 9,
+        "x_mm": 37.52511,
+        "y_mm": -28.98394,
+        "net": [
+          43
+        ]
+      },
+      {
+        "pin": 10,
+        "x_mm": 38.77513,
+        "y_mm": -28.98394,
+        "net": [
+          43
+        ]
+      }
+    ]
+  },
+  "passed": 27
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "openbot_baseboard_v1c/gerber/Drill_NPTH_Through.DRL",
+    "sha256": "d8ec402b88a99f69504f8f39a54f17838eeec5b70877a48fae339f15f841c2ce"
+  },
+  {
+    "file": "openbot_baseboard_v1c/gerber/Drill_PTH_Through.DRL",
+    "sha256": "7856222bc6a95b411df49e853e6ce5ffebb20d9c36af2d9e87e7df9634775190"
+  },
+  {
+    "file": "openbot_baseboard_v1c/gerber/Gerber_BottomLayer.GBL",
+    "sha256": "5e1127406e3c1ef3694538d506a96f34058fbccc6d05523ea116d015e79eee65"
+  },
+  {
+    "file": "openbot_baseboard_v1c/gerber/Gerber_InnerLayer1.G1",
+    "sha256": "3fdea0e068b84dbebed089aad7129dc70adbe118c2010a771894c1de8c62b8a4"
+  },
+  {
+    "file": "openbot_baseboard_v1c/gerber/Gerber_InnerLayer2.G2",
+    "sha256": "85b12157041716b01a2cedca038c0b85fd2d85e24d290ccedc821fed2cf54059"
+  },
+  {
+    "file": "openbot_baseboard_v1c/gerber/Gerber_TopLayer.GTL",
+    "sha256": "8f827dd209f45acca9fbf60f83ab47b6a3bc1d03ca0882537ddf29df1a0d26bd"
+  },
+  {
+    "file": "openbot_front_sensor/CH340G/gerber/Drill_NPTH_Through.DRL",
+    "sha256": "c2f87eb807eb2a1df3f4eb47a2323fcf8366fe23372989bec62d7d88531a2559"
+  },
+  {
+    "file": "openbot_front_sensor/CH340G/gerber/Drill_PTH_Through.DRL",
+    "sha256": "609f1169b126b43002795f7fbbb2aacb1bcc3860c2351c98a00ae4fea4ea50ae"
+  },
+  {
+    "file": "openbot_front_sensor/CH340G/gerber/Gerber_BottomLayer.GBL",
+    "sha256": "36ad3fdd8bd3998adac4a320da598131d78f773a83dc380c326a4a5a2440c214"
+  },
+  {
+    "file": "openbot_front_sensor/CH340G/gerber/Gerber_TopLayer.GTL",
+    "sha256": "9f2d336ce4531b284afd5b88de1ab622f16f457f70b8d4d7a8dfac5065c30a53"
+  }
+]
