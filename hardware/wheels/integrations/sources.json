@@ -1,0 +1,72 @@
+{
+  "scope": "Reference files inspected for hardware documentation. Source files remain local and are not distributed in this documentation commit.",
+  "references": [
+    {
+      "file": "BOM_BaseBoard_ESP32_V1C.csv",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/BOM_BaseBoard_ESP32_V1C.csv",
+      "bytes": 7154,
+      "sha256": "d4721e45960b45742f0641d39fe869c8fb716ddf7bddf7d97f1ef711849ae929"
+    },
+    {
+      "file": "Gerber_BaseBoard_ESP32_V1C.zip",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/Gerber_BaseBoard_ESP32_V1C.zip",
+      "bytes": 247975,
+      "sha256": "905be8633db21487a3deb0bad939a57d7dd118836d49d0aefd1bfdfa32d6513f"
+    },
+    {
+      "file": "openbot.ino",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/firmware/openbot/openbot.ino",
+      "bytes": 78518,
+      "sha256": "3993646640827a0c8187c54852d7d03b13746493236bebfad2571543cef8e8b5"
+    },
+    {
+      "file": "PickAndPlace_BaseBoard_ESP32_V1C.csv",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/PickAndPlace_BaseBoard_ESP32_V1C.csv",
+      "bytes": 16662,
+      "sha256": "e57267d4ed2d60d1009d311cffe03f08f27bbbf601bcde89d6c6d84653985a6a"
+    },
+    {
+      "file": "Gerber_SensorBoardFront_CP2102N_V1.zip",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/Gerber_SensorBoardFront_CP2102N_V1.zip",
+      "bytes": 101783,
+      "sha256": "59d1c869d3fdb35f9ac65b6d21c1cb4e972cf1e77b89318fc30a37d6f4192b43"
+    },
+    {
+      "file": "BOM_SensorBoardFront_CP2102N_V1.csv",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/BOM_SensorBoardFront_CP2102N_V1.csv",
+      "bytes": 5738,
+      "sha256": "4653d1833e59da5a9f81758a01886886ca250484b0e1b7b99fafc287e3a4f9ca"
+    },
+    {
+      "file": "PickAndPlace_SensorBoardFront_CP2102N_V1.csv",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/PickAndPlace_SensorBoardFront_CP2102N_V1.csv",
+      "bytes": 10148,
+      "sha256": "a04c81bf8330bb638a4e01cf80b08a03300b0048ccd6d440742a5501a69f0ccf"
+    },
+    {
+      "file": "Gerber_SensorBoardFront_CH340G_V1.zip",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/Gerber_SensorBoardFront_CH340G_V1.zip",
+      "bytes": 104945,
+      "sha256": "ee8aa2b20be1e2dd76501b814e41b4a74b25c5224dc7d527e3191f5c58bfd568"
+    },
+    {
+      "file": "BOM_SensorBoardFront_CH340G_V1.csv",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/BOM_SensorBoardFront_CH340G_V1.csv",
+      "bytes": 5204,
+      "sha256": "30dde19f54b88b7f5421f95fe7a7f8773835f0e281005ebdcbe4b975ab33de71"
+    },
+    {
+      "file": "PickAndPlace_SensorBoardFront_CH340G_V1.csv",
+      "source_url": "https://raw.githubusercontent.com/ob-f/OpenBot/master/body/rtr/pcb/PickAndPlace_SensorBoardFront_CH340G_V1.csv",
+      "bytes": 10060,
+      "sha256": "0350f24540b3577c2e8cd6fe225931333463af4ea15404e013d400e573031995"
+    },
+    {
+      "file": "VL53L8资料.rar",
+      "source": "user-provided local archive",
+      "bytes": 162989818,
+      "sha256": "8ae7339347619a375ec4047ea91f3e180d566047fce0d4c1818d4e540b43eb41",
+      "archive_entries": 444
+    }
+  ]
+}

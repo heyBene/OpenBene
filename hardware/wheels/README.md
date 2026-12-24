@@ -1,5 +1,9 @@
 # Wheels 主板
 
+## 外部板卡复用与传感器接入
+
+[资料评估入口](integrations/README.md)包含 OpenBot RTR-520 底板、CH340G/CP2102N 前部超声波板、舵机与 ToF 扩展方案，以及 VL53L8CX 九针模块资料核对。当前属于静态评估，尚未形成最终接线表或完成上电验证。
+
 ## R2.1 当前评审版
 
 [工程](r21/kicad/Wheels_R21.kicad_pro) · [联合测试与限制](r21/README.md) · [评审包](releases/Wheels_R21_Review.zip)
