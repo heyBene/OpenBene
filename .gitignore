@@ -105,6 +105,24 @@ nerfcapture2nerf.py
 # Release binaries should not be tracked in git
 demos/02-mobile-control/2-app/releases/*.apk
 
+# Large media, archives & 3D print bundles
+# Do NOT commit large binaries into Git history:
+# - Demo videos (.mp4/.mov): use GitHub-hosted video embeds (drag-and-drop into an issue/PR to get a user-attachments URL) or YouTube/Bilibili.
+# - Print profiles & release bundles (.3mf/.zip/.apk): attach to GitHub Releases (and MakerWorld/Printables).
+# - Sensor recordings (.mcap/.bag): keep local or attach to Releases.
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.3mf
+*.mcap
+*.bag
+
 # ROS2 / autonomy is kept local here and tracked in BeneMobility
 openbene_mobility/
 openbene_ros2/

@@ -47,6 +47,18 @@ pip install -e ".[dev]"
 - **Flutter/Dart**: 遵循 Dart 官方风格指南
 - **Arduino**: 使用 2 空格缩进
 
+##### 大文件与媒体资产规范（重要）
+
+为保持仓库轻量、避免 `git clone` 过慢，**禁止直接向 Git 历史提交大体积二进制文件（单文件上限 `5 MB`）**：
+
+| 文件类型 | 正确托管方式 | 禁止操作 |
+| :--- | :--- | :--- |
+| **演示视频**（`.mp4` / `.mov` / `.webm`） | 使用 **GitHub 自带视频托管链接**（将视频拖入任意 Issue/PR 编辑器生成 `https://github.com/user-attachments/assets/...` 后粘贴进 README），或放 YouTube / B 站链接 | 禁止 `git add` 提交 `.mp4` |
+| **打包文件与切片包**（`.3mf` / `.zip` / `.7z` / `.apk`） | 挂载至 **GitHub Releases** 附件（拓竹 `.3mf` 同步发 MakerWorld / Printables） | 禁止把压缩包或切片包提交进代码树 |
+| **采集数据包**（`.mcap` / `.bag`） | 仅保留在本地，或作为样例挂载到 GitHub Releases | 禁止提交原始录制数据 |
+
+> 仓库已配置 CI 自动检查（`.github/workflows/check-large-files.yml`），超出限制的 PR/Push 会自动提醒拦截。
+
 ##### 提交流程
 
 1. **Fork 仓库** - 点击右上角 Fork 按钮
@@ -224,6 +236,18 @@ pip install -e ".[dev]"
 - **Python**: Follow PEP 8
 - **Flutter/Dart**: Follow Dart style guide
 - **Arduino**: Use 2-space indentation
+
+##### Large Assets & Binary Policy (Important)
+
+To keep `git clone` fast and the repository history clean, **do not commit large binaries (single-file limit: `5 MB`) directly into Git**:
+
+| Asset Type | Where to Host | Do Not |
+| :--- | :--- | :--- |
+| **Demo Videos** (`.mp4` / `.mov` / `.webm`) | Use **GitHub-hosted video embeds** (drag-and-drop into an Issue/PR editor to obtain a `https://github.com/user-attachments/assets/...` URL and embed it in Markdown), or link to YouTube | Do not commit `.mp4` files into Git |
+| **Release & Print Bundles** (`.3mf` / `.zip` / `.7z` / `.apk`) | Attach to **GitHub Releases** (and publish `.3mf` print profiles on MakerWorld / Printables) | Do not commit archives or `.3mf` bundles into Git |
+| **Sensor Recordings** (`.mcap` / `.bag`) | Keep local or attach sample recordings to GitHub Releases | Do not commit raw recording bags |
+
+> Enforced automatically via `.github/workflows/check-large-files.yml` on pull requests and pushes to `main`.
 
 ##### Contribution Workflow
 

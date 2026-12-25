@@ -1,0 +1,64 @@
+name: Check Large Files & Blocked Binaries
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  check-large-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Verify changed files comply with Large Asset Policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAX_BYTES=$((5 * 1024 * 1024)) # 5 MB
+
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            git fetch origin "${GITHUB_BASE_REF}" --depth=1
+            FILES=$(git diff --name-only --diff-filter=AM "origin/${GITHUB_BASE_REF}...HEAD")
+          else
+            if git rev-parse HEAD~1 >/dev/null 2>&1; then
+              FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD)
+            else
+              FILES=$(git ls-files)
+            fi
+          fi
+
+          FAILED=0
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            [ ! -f "$file" ] && continue
+
+            ext="${file##*.}"
+            ext_lower=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+
+            case "$ext_lower" in
+              mp4|mov|avi|mkv|webm|zip|7z|rar|3mf|mcap|bag|apk)
+                echo "::error file=$file::Blocked binary type (.$ext_lower). Host videos via GitHub user-attachments/YouTube and .3mf/.zip/.apk bundles on GitHub Releases (see CONTRIBUTING.md)."
+                FAILED=1
+                continue
+                ;;
+            esac
+
+            size=$(stat -c%s "$file" 2>/dev/null || stat -f%z "$file")
+            if [ "$size" -gt "$MAX_BYTES" ]; then
+              mb=$(awk "BEGIN {printf \"%.2f\", $size/1048576}")
+              echo "::error file=$file::File size (${mb} MB) exceeds the 5 MB Git limit. Host large assets on GitHub Releases instead (see CONTRIBUTING.md)."
+              FAILED=1
+            fi
+          done <<< "$FILES"
+
+          if [ "$FAILED" -ne 0 ]; then
+            echo ""
+            echo "Policy: Keep Git lean. See CONTRIBUTING.md -> Large Assets & Binary Policy."
+            exit 1
+          fi
+          echo "All added/modified files passed large-asset checks."
