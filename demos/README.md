@@ -2,7 +2,7 @@
 
 <p align="center"><strong>语言：</strong> <strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-<p align="center"><a href="../README.md">主页</a> · <a href="../docs/新手入门教程.md">新手教程</a> · <strong>Demos</strong> · <a href="../docs/guides/README.md">教程索引</a></p>
+<p align="center"><a href="../README.zh-CN.md">主页</a> · <a href="../docs/getting-started.zh-CN.md">新手教程</a> · <strong>Demos</strong> · <a href="../docs/guides/README.md">教程索引</a></p>
 
 每个 Demo 一个文件夹，文件夹里固定四层，编号就是顺序：
 

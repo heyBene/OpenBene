@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Language:</strong> <a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-<p align="center"><a href="../README.en.md">Home</a> · <a href="../docs/新手入门教程.en.md">Beginner Guide</a> · <strong>Demos</strong> · <a href="../docs/guides/README.en.md">Guides</a></p>
+<p align="center"><a href="../README.md">Home</a> · <a href="../docs/getting-started.md">Beginner Guide</a> · <strong>Demos</strong> · <a href="../docs/guides/README.en.md">Guides</a></p>
 
 Each demo has its own folder with the same four layers. The numbers show the intended order:
 

@@ -1,8 +1,8 @@
 # 🤖 OpenBene Beginner Guide
 
-<p align="center"><strong>Language:</strong> <a href="新手入门教程.md">简体中文</a> · <strong>English</strong></p>
+<p align="center"><strong>Language:</strong> <a href="getting-started.zh-CN.md">简体中文</a> · <strong>English</strong></p>
 
-<p align="center"><a href="../README.en.md">Home</a> · <strong>Beginner Guide</strong> · <a href="../demos/README.en.md">Demos</a> · <a href="guides/README.en.md">Guides</a></p>
+<p align="center"><a href="../README.md">Home</a> · <strong>Beginner Guide</strong> · <a href="../demos/README.en.md">Demos</a> · <a href="guides/README.en.md">Guides</a></p>
 
 > For a first-time OpenBot owner with no prior experience
 >

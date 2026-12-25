@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Language:</strong> <a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-<p align="center"><a href="../../README.en.md">Home</a> · <a href="../新手入门教程.en.md">Beginner Guide</a> · <a href="../../demos/README.en.md">Demos</a> · <strong>Guides</strong></p>
+<p align="center"><a href="../../README.md">Home</a> · <a href="../getting-started.md">Beginner Guide</a> · <a href="../../demos/README.en.md">Demos</a> · <strong>Guides</strong></p>
 
 > This index is organized by the result you want, rather than by a list of buttons.
 > Each guide follows the same structure: what this is → what to prepare → step by step → what success looks like → troubleshooting.
@@ -35,7 +35,7 @@ Terms used throughout the guides:
 
 | What you want to do | Start here | Time | Difficulty |
 | --- | --- | --- | --- |
-| First time with the robot; just want it moving | [OpenBot Beginner Guide](../新手入门教程.en.md) · [Detailed illustrated version](../../demos/01-gamepad/3-docs/README.en.md) | 20–30 min | ★ |
+| First time with the robot; just want it moving | [OpenBot Beginner Guide](../getting-started.md) · [Detailed illustrated version](../../demos/01-gamepad/3-docs/README.en.md) | 20–30 min | ★ |
 | Use another phone as a remote and see live video | [Robot app guide](../../demos/03-robot-app/3-docs/README.md) | 40–60 min | ★★ |
 | Control the car from code on a PC | [Phone-control app guide](../../demos/02-mobile-control/3-docs/README.md) | 30–40 min | ★★ |
 | Film the car following a person, dog, or cat with a clean image | [FollowCam guide](../../demos/04-follow-cam/3-docs/README.md) | Install the app first | ★★ |
@@ -87,7 +87,7 @@ Terms used throughout the guides:
 
 | App | Location | Platform | Guide |
 | --- | --- | --- | --- |
-| Official OpenBot App | `org.openbot.app.robot` | Android / iOS | [Beginner guide](../新手入门教程.en.md) · [Detailed illustrated version](../../demos/01-gamepad/3-docs/README.en.md) |
+| Official OpenBot App | `org.openbot.app.robot` | Android / iOS | [Beginner guide](../getting-started.md) · [Detailed illustrated version](../../demos/01-gamepad/3-docs/README.en.md) |
 | Phone-control app | `demos/02-mobile-control/2-app/` | Flutter (Android / iOS) | [mobile-control-guide.zh-CN.md](../../demos/02-mobile-control/3-docs/README.md) |
 | Robot / controller app | `demos/03-robot-app/2-app/` | Flutter (Android / iOS) | [robot-app-guide.zh-CN.md](../../demos/03-robot-app/3-docs/README.md) |
 | Clean follow cam | `demos/04-follow-cam/2-app/` | iOS 16+ / Android 11+ | [follow-cam-guide.zh-CN.md](../../demos/04-follow-cam/3-docs/README.md) |
