@@ -1,8 +1,0 @@
-R2 reversed battery, charge-contact passive-load screening, no charger electronics model
-Vbattery battery 0 -16.8
-D7 charge battery SCHOTTKY
-Rcontact charge 0 10
-.model SCHOTTKY D (IS=10u N=1.3 RS=0.025 BV=40 IBV=100u)
-.save v(battery) v(charge) i(vbattery)
-.dc Vbattery -16.8 16.8 0.1
-.end

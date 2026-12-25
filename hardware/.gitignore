@@ -1,9 +1,0 @@
-# Keep the Wheels hardware design despite the repository's Python wheels/ rule.
-!wheels/
-!*.pdf
-
-# KiCad local session state and transient locks
-*.kicad_prl
-*.lck
-*-backups/
-fp-info-cache

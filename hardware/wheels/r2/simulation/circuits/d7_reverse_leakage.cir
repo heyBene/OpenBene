@@ -1,8 +1,0 @@
-R2 D7 disconnected charger screening - generic Schottky
-Vbattery battery 0 16.8
-D7 charge battery SCHOTTKY
-Rcontact charge 0 1Meg
-.model SCHOTTKY D (IS=10u N=1.3 RS=0.025 BV=40 IBV=100u)
-.save v(charge) i(vbattery)
-.dc Vbattery 0 16.8 0.1
-.end

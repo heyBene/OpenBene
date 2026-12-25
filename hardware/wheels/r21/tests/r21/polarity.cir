@@ -1,9 +1,0 @@
-polarity
-Vbat pack 0 0
-Rport contact ret 10
-Rf contact f .05
-Ropen f 0 1T
-Rref ret 0 1G
-.save v(contact) v(ret) v(pack)
-.dc Vbat -16.8 16.8 .1
-.end

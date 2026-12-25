@@ -1,7 +1,0 @@
-servo_release
-Vcc supply 0 5
-R21 supply sig 4700
-Cwire sig 0 500p IC=0
-.save v(sig)
-.tran 10n 10u uic
-.end

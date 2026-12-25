@@ -1,8 +1,0 @@
-charging_path
-Vcharger pos 0 16.8
-Rpath pos f .05
-Rreturn ret 0 .05
-Rfixture f ret 16.7
-.save v(f) v(ret) i(vcharger)
-.dc Vcharger 0 16.8 .1
-.end

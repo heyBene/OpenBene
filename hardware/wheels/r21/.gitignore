@@ -1,5 +1,0 @@
-# Rendered document inspection images
-/handoff/preview/
-/docs/io/preview_*.png
-__pycache__/
-*.pyc
