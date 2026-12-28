@@ -1,0 +1,28 @@
+{
+  "units": "mm",
+  "orientation": "sensor native order, installation not calibrated",
+  "invalid": -1,
+  "strict_valid_status": 5,
+  "sessions": [
+    {
+      "file": "20261228_tof_after_voltage_check.log",
+      "complete_frames": 143,
+      "errors": [],
+      "first_ms": 11323,
+      "last_ms": 39718,
+      "fps": 5.001,
+      "maximum_gap_ms": 330,
+      "median_valid_zones": 61
+    },
+    {
+      "file": "20261228_tof_stability_60s.log",
+      "complete_frames": 301,
+      "errors": [],
+      "first_ms": 44693,
+      "last_ms": 104408,
+      "fps": 5.024,
+      "maximum_gap_ms": 200,
+      "median_valid_zones": 41
+    }
+  ]
+}

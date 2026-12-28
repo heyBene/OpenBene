@@ -1,0 +1,8 @@
+{
+  "port": "COM11",
+  "capture_seconds": 60.0,
+  "frames_observed": 301,
+  "errors": [],
+  "stages": [],
+  "raw_log": "logs/20261228_tof_stability_60s.log"
+}

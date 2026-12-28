@@ -1,0 +1,10 @@
+{
+  "port": "COM11",
+  "capture_seconds": 40.0,
+  "frames_observed": 0,
+  "errors": [
+    "FAIL,BUS_HELD_LOW,check power/pullups/wiring/module-mode"
+  ],
+  "stages": [],
+  "raw_log": "logs/20261228_tof_connected.log"
+}

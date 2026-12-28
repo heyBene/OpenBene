@@ -1,0 +1,15 @@
+{
+  "port": "COM11",
+  "capture_seconds": 40.0,
+  "frames_observed": 143,
+  "errors": [],
+  "stages": [
+    "STAGE,begin,0",
+    "STAGE,is_alive,0",
+    "STAGE,init,0",
+    "STAGE,8x8,0",
+    "STAGE,5Hz,0",
+    "STAGE,start,0"
+  ],
+  "raw_log": "logs/20261228_tof_after_voltage_check.log"
+}

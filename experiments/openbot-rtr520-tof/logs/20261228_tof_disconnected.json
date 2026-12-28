@@ -1,0 +1,10 @@
+{
+  "port": "COM11",
+  "capture_seconds": 12.0,
+  "frames_observed": 0,
+  "errors": [
+    "FAIL,NO_ACK,check VIN/GND/SDA/SCL and module LPn/I2C defaults"
+  ],
+  "stages": [],
+  "raw_log": "logs/20261228_tof_disconnected.log"
+}

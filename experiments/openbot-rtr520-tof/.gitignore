@@ -1,0 +1,5 @@
+.cache/
+build/
+backups/
+__pycache__/
+logs/live_*

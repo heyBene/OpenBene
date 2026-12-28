@@ -1,0 +1,11 @@
+OPENBENE_TOF_DIAGNOSTIC,1.0,CN8,SDA=15,SCL=2,100kHz
+Motors disabled. Robot BLE/drive/servo application is not running.
+BUS_IDLE,SDA=0,SCL=1
+FAIL,BUS_HELD_LOW,check power/pullups/wiring/module-mode
+HALTED,see preceding diagnostic; power off before rewiring
+HALTED,see preceding diagnostic; power off before rewiring
+HALTED,see preceding diagnostic; power off before rewiring
+HALTED,see preceding diagnostic; power off before rewiring
+HALTED,see preceding diagnostic; power off before rewiring
+HALTED,see preceding diagnostic; power off before rewiring
+HALTED,see preceding diagnostic; power off before rewiring

@@ -1,0 +1,23 @@
+{
+  "board": "esp32:esp32:esp32",
+  "core": "esp32 2.0.17",
+  "driver_commit": "a93a9d6796f2a74835a4088f225daec343153c62",
+  "files": {
+    "tof_diagnostic\\tof_diagnostic.ino": {
+      "bytes": 3914,
+      "sha256": "f0d0b52d03f4f5a1d6b6dccae6b942da7a2a7efb79e524a6b5c995075af27e86"
+    },
+    "build\\tof_diagnostic.ino.bin": {
+      "bytes": 378128,
+      "sha256": "78d41ab04e6fd0ec0c54869245ae608d3f1203894a14b01be4cba86e7ccb4d82"
+    },
+    "build\\tof_diagnostic.ino.bootloader.bin": {
+      "bytes": 18992,
+      "sha256": "3d97b71a61331ebaddef2a74e090c35299650f395f1387f85130010e84e46563"
+    },
+    "build\\tof_diagnostic.ino.partitions.bin": {
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    }
+  }
+}
