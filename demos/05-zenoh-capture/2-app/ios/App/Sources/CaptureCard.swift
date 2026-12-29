@@ -58,7 +58,8 @@ struct CaptureCard: View {
 
                 VStack(spacing: 2) {
                     toggleRow("RGB 画面", detail: "JPEG 主图", isOn: $link.settings.includeRGB)
-                    toggleRow("深度图", detail: "LiDAR 16 位毫米", isOn: $link.settings.includeDepth)
+                    toggleRow("底盘 ToF", detail: link.useToF ? link.tofStatus : "BeneToF · BLE 8×8", isOn: $link.useToF)
+                    toggleRow("深度图", detail: "LiDAR 16 位毫米", isOn: $link.settings.includeDepth).disabled(link.useToF)
                     toggleRow("置信度", detail: "0 / 1 / 2 三档", isOn: $link.settings.includeConfidence)
                     toggleRow("位姿", detail: "camera-to-world + 内参", isOn: $link.settings.includePose)
                     toggleRow("IMU", detail: "加速度 + 角速度 @50Hz", isOn: $link.settings.includeIMU)

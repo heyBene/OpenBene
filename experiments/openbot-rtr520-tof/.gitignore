@@ -1,0 +1,7 @@
+.cache/
+build/
+ble_logs/
+backups/
+__pycache__/
+logs/live_*
+logs/map_*/
