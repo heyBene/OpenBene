@@ -21,6 +21,7 @@
 		C1CB2CF8D65CC77DBF5091AF /* CaptureSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52EDC0D05D67E169D7B7310D /* CaptureSettings.swift */; };
 		DAAC8A470F695B77265A40F8 /* OpenBotCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFF9CA6C79C9E0404C5E1B9 /* OpenBotCard.swift */; };
 		E860139313233859F69D190A /* ZenohLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = B584F80B34AFDE7F410C0ACF /* ZenohLink.swift */; };
+		AABBCC112233445566778899 /* ToFRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC112233445566778898 /* ToFRelay.swift */; };
 		EABD04EB640BE33F79C1825D /* SyntheticCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = C56A4D2883BCEB81E01BEBFF /* SyntheticCapture.swift */; };
 		EF42F8CF2B0DCED50E317391 /* DrivePad.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B9B684B9BF7EB30F6C6624 /* DrivePad.swift */; };
 /* End PBXBuildFile section */
@@ -39,6 +40,7 @@
 		AC8CE41F66A7EE32EE443965 /* NetworkInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInfo.swift; sourceTree = "<group>"; };
 		AFFF9CA6C79C9E0404C5E1B9 /* OpenBotCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenBotCard.swift; sourceTree = "<group>"; };
 		B584F80B34AFDE7F410C0ACF /* ZenohLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZenohLink.swift; sourceTree = "<group>"; };
+		AABBCC112233445566778898 /* ToFRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToFRelay.swift; sourceTree = "<group>"; };
 		C56A4D2883BCEB81E01BEBFF /* SyntheticCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntheticCapture.swift; sourceTree = "<group>"; };
 		F997354F4B673CB0B45DDA7F /* CaptureCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureCard.swift; sourceTree = "<group>"; };
 		FAF7FA9E66E82B0EACE8B87C /* zenoh_ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = zenoh_ios; path = ..; sourceTree = SOURCE_ROOT; };
@@ -92,6 +94,7 @@
 				C56A4D2883BCEB81E01BEBFF /* SyntheticCapture.swift */,
 				72E7B3BC3E6ECE50DDCA847E /* Theme.swift */,
 				B584F80B34AFDE7F410C0ACF /* ZenohLink.swift */,
+				AABBCC112233445566778898 /* ToFRelay.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -183,6 +186,7 @@
 				EABD04EB640BE33F79C1825D /* SyntheticCapture.swift in Sources */,
 				11F830B2A3A793DF71393733 /* Theme.swift in Sources */,
 				E860139313233859F69D190A /* ZenohLink.swift in Sources */,
+				AABBCC112233445566778899 /* ToFRelay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -18,6 +18,25 @@ final class ZenohLink: ObservableObject {
         didSet { UserDefaults.standard.set(robotID, forKey: Self.robotKey) }
     }
     @Published var useARKit = true
+    @Published var useToF = false {
+        didSet {
+            if useToF { settings.includeDepth = false }
+            updateToF()
+        }
+    }
+    @Published private(set) var tofStatus = "连接 Zenoh 后启动"
+    private var tofRelay: ToFRelay?
+    private var tofSession: PicoZenohSession?
+
+    private func updateToF() {
+        tofRelay?.stop()
+        tofRelay = nil
+        tofStatus = "连接 Zenoh 后启动"
+        guard useToF, let session = tofSession else { return }
+        tofRelay = ToFRelay(status: { [weak self] in self?.tofStatus = $0 }) { data in
+            try session.put(key: "openbene/rtr520/tof/raw", payload: data)
+        }
+    }
     @Published var settings: CaptureSettings {
         didSet {
             settings.save()
@@ -137,6 +156,8 @@ final class ZenohLink: ObservableObject {
             return
         }
         self.transport = transport
+        tofSession = session
+        updateToF()
         connected = true
         statusText = "已连接 \(config.endpoint)（zenoh-pico \(PicoZenohSession.zenohVersion)）"
         startCapture(on: transport)
@@ -152,6 +173,8 @@ final class ZenohLink: ObservableObject {
         telemetryTimer?.invalidate()
         telemetryTimer = nil
         motion.stop()
+        tofSession = nil
+        updateToF()
         transport?.stop()
         transport = nil
         connected = false
@@ -186,6 +209,12 @@ final class ZenohLink: ObservableObject {
                     }
                 }
             )
+            controller.onCameraPose = { [weak self, weak controller] time, pose, state in
+                Task { @MainActor in
+                    guard let self, let controller, self.capture === controller else { return }
+                    self.tofRelay?.notePose(time, pose, state)
+                }
+            }
             capture = controller
             controller.start()
             checkCameraPermission()
@@ -227,6 +256,7 @@ final class ZenohLink: ObservableObject {
     }
 
     private func stopCapture() {
+        tofRelay?.clearPoses()
         capture?.stop()
         capture = nil
         synthetic?.stop()

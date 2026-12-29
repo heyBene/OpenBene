@@ -91,7 +91,13 @@ final class ARCaptureController: NSObject, ARSessionDelegate {
         session.delegate = nil
     }
 
+    var onCameraPose: ((Double, [Float], String) -> Void)?
+
     func session(_ session: ARSession, didUpdate frame: ARFrame) {
+        if settings.includePose {
+            onCameraPose?(frame.timestamp, Self.poseArray(frame.camera.transform),
+                          Self.trackingStateName(frame.camera.trackingState))
+        }
         let now = CACurrentMediaTime()
         let interval = settings.frameInterval
         let elapsed = lastDelegate > 0 ? now - lastDelegate : interval
@@ -231,7 +237,7 @@ final class ARCaptureController: NSObject, ARSessionDelegate {
 
         let capture = CaptureFrame(
             frameID: frameID,
-            timestampNs: UInt64(Date().timeIntervalSince1970 * 1_000_000_000),
+            timestampNs: UInt64((Date().timeIntervalSince1970 + (frame.timestamp - CACurrentMediaTime())) * 1_000_000_000),
             rgbJPEG: camera?.jpeg,
             depthPNG: depthPNG,
             confidencePNG: confidencePNG,
