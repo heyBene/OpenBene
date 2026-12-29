@@ -1,4 +1,4 @@
-﻿"""Zenoh relay for tof_usb JSON lines. stdout of sub feeds tof_ros."""
+"""Zenoh relay for tof_usb JSON lines. stdout of sub feeds tof_ros."""
 import argparse
 import json
 import sys
@@ -58,4 +58,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
