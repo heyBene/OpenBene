@@ -345,6 +345,12 @@ send-cmd.sh 发来的命令也能直接让小车动起来。
 - 本机链路：zenohd 1.1.0 + `openbene-zenoh-demo publish` → `openbene-recv`，
   12 帧 / 12 个兼容视频帧 / 65 条 MCAP 消息，`gaps=0`。
 
+## 底盘 ToF 蓝牙实验
+
+本目录原生 App 安装后显示为 **Zenoh Link**。`main` 包含「采集设置 → 底盘 ToF」开关，位于 RGB 画面下方；连接 Zenoh 后自动搜索 BeneToF。需要重新通过 Xcode 构建安装，旧安装包不会自动增加入口。详见 [ToF 安装说明](../../../../experiments/openbot-rtr520-tof/BLE.zh-CN.md)和[数据对齐说明](../../../../experiments/openbot-rtr520-tof/ALIGNMENT.zh-CN.md)。
+
+已实现手机与 ESP32 对时、ToF 时间戳换算及 50 ms 窗口内最近 ARKit 位姿匹配。ToF 到相机的安装外参和 RGB 配准尚未完成，iOS 真机同步精度尚未验证。
+
 ## 已知限制
 
 - 仅支持 Apple 平台；zenoh-pico 以 xcframework 形式内置，Linux/Android 路径未包含在本工程。
